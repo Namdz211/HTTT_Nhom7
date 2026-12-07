@@ -1,0 +1,204 @@
+Yêu cầu chi tiết chuẩn bị bài tập lớn
+1. Mục đích và hình thức thi
+Bài tập lớn là nền tảng của kỳ thi kết thúc học phần. Mỗi nhóm xây dựng một hệ thống thông tin (HTTT)
+theo chủ đề được giao, nộp một quyển báo cáo Word và một chương trình chạy được. Khi đi thi, mỗi
+nhóm mang theo cả quyển báo cáo (bản in) lẫn chương trình (máy tính đã cài sẵn, chạy được).
+    •   Hình thức: vấn đáp trên nền bài tập lớn.
+    •   Thời lượng: Theo quy định.
+    •   Mỗi học viên phải nắm toàn bộ bài tập lớn của nhóm, không chỉ phần mình phụ trách. Giảng viên
+        có thể hỏi bất kỳ phần nào, kể cả phần của thành viên khác, và yêu cầu thao tác trực tiếp trên
+        chương trình.
+    •   Điểm thi dự kiến phân bố 50% chương trình và 50% quyển báo cáo.
+
+2. Bài tập lớn phải đáp ứng những chuẩn đầu ra nào
+CLO      Nội dung                                               Phần bài tập lớn minh chứng
+
+CLO1     Khảo sát, phân tích nghiệp vụ; xây dựng BFD, DFD,      Phần 1, 2, 3
+         mô hình ER, mô hình quan hệ
+
+CLO2     Xây dựng ứng dụng đáp ứng yêu cầu cơ bản của bài       Phần 5, 7 và chương trình
+         toán quản lý
+
+CLO3     Đánh giá điểm mạnh, yếu của các HTTT quản lý; tác      Phần 1, 9, 11
+         động lên các đối tượng sử dụng
+CLO4     Vận dụng AI và công nghệ mới (đám mây, low-            Phần 4, 10, 11, 12
+         code/no-code); phản biện kết quả do AI sinh ra; đánh
+         giá an toàn hệ thống
+Ngoài ra, bài tập lớn thể hiện mức độ tự chủ, trách nhiệm: chủ động khai thác công cụ số, không sao chép
+máy móc kết quả AI, tuân thủ đạo đức sử dụng AI trong học thuật (mục 7).
+
+3. Sản phẩm phải có
+    1. Quyển báo cáo (Word), in và đóng quyển, gồm đủ các phần ở mục 4.
+    2. Chương trình chạy được trên máy của nhóm, kèm dữ liệu mẫu. Nên có bản backup (video quay
+       màn hình hoặc ảnh chụp các chức năng chính) phòng khi sự cố kỹ thuật.
+    3. Bảng phân chia công việc trong nội bộ nhóm (mục 6).
+    4. Nhật ký sử dụng AI của nhóm (mục 5.12 và 7).
+
+4. Nội dung quyển báo cáo
+Cột “Tối thiểu phải có” là mức sàn để được xem là hoàn thành.
+4.1. Khảo sát và đánh giá các hệ thống tương tự hiện có
+   •   Khảo sát chi tiết hoạt động nghiệp vụ của đơn vị/chủ đề được giao: cơ cấu tổ chức, quy trình, biểu
+       mẫu, người dùng, luồng thông tin.
+   •   Đưa vào quyển các tài liệu khảo sát: phiếu/biên bản phỏng vấn, bảng hỏi, mẫu biểu, ảnh chụp
+       màn hình hệ thống hiện có. Đây là minh chứng của việc khảo sát thật, không chỉ liệt kê tài liệu
+       tham khảo.
+   •   Đánh giá ít nhất 2–3 hệ thống tương tự theo cùng một bộ tiêu chí (chức năng, người dùng, bảo
+       mật, khả năng mở rộng, ưu điểm, nhược điểm).
+   •   Tối thiểu phải có: bảng so sánh các hệ thống, danh sách điểm hạn chế làm cơ sở cho yêu cầu của
+       hệ thống nhóm.
+
+4.2. Phân tích chức năng
+   •   Sơ đồ phân rã chức năng (BFD) nhiều mức.
+   •   Sơ đồ luồng dữ liệu (DFD) mức ngữ cảnh, mức 0 và mức 1 cho các chức năng chính; tên tác
+       nhân, tiến trình, kho dữ liệu, luồng dữ liệu nhất quán giữa các mức.
+   •   Mô tả các chức năng kỳ vọng của hệ thống: mã chức năng, tên, đối tượng sử dụng, đầu vào, xử
+       lý, đầu ra.
+   •   Tối thiểu phải có: BFD khớp với DFD và với danh sách chức năng.
+
+4.3. Thiết kế cơ sở dữ liệu (lần 1)
+   •   Lược đồ ER và mô hình quan hệ.
+   •   Từ điển dữ liệu chi tiết đến từng bảng, từng trường: tên trường, kiểu dữ liệu, kích thước, khóa,
+       ràng buộc, ý nghĩa.
+   •   Đánh giá dung lượng sử dụng của toàn bộ CSDL sau n ngày. Nêu giả định rõ (số người dùng,
+       số bản ghi phát sinh mỗi ngày mỗi bảng, kích thước bản ghi), công thức và kết quả. Gợi ý công
+       thức: dung lượng = Σ(số bản ghi/ngày × kích thước bản ghi × n) nhân hệ số chỉ mục/dư (ví dụ
+       1,3–1,5), cộng dung lượng nhật ký và bản sao lưu. Nên tính ít nhất hai mốc n (ví dụ 365 ngày và
+       5 năm).
+   •   Tối thiểu phải có: bảng dung lượng theo từng bảng và tổng.
+
+4.4. Thiết kế tổng thể và thiết kế kiểm soát
+   •   Hoàn thiện thiết kế tổng thể của HTTT.
+   •   Thiết kế kiểm soát theo ba bước: (1) xác định các điểm hở của hệ thống; (2) xác định các trạng
+       thái phát sinh đe dọa; (3) lựa chọn giải pháp kiểm soát tương ứng. Trình bày dạng bảng liên kết
+       điểm hở – đe dọa – giải pháp.
+   •   Hoàn thiện lại thiết kế CSDL sau thiết kế kiểm soát, chỉ rõ các bảng, trường được bổ sung để
+       kiểm soát (ví dụ nhật ký truy cập, phân quyền, trạng thái duyệt, dấu thời gian, mã kiểm tra toàn
+       vẹn). Cần có bản so sánh trước/sau.
+   •   Tối thiểu phải có: mỗi giải pháp kiểm soát đều truy ngược được tới một thay đổi cụ thể trong
+       CSDL hoặc chương trình.
+
+4.5. Mô đun chương trình
+   •   Liệt kê các mô đun chính mà nhóm đánh giá cần xây dựng để thỏa mãn các chức năng kỳ vọng ở
+       mục 4.2.
+   •   Liệt kê các mô đun đã xây dựng được, kèm mức hoàn thành (đầy đủ / một phần / chưa làm) và
+       lý do với phần chưa làm.
+   •   Tối thiểu phải có: bảng đối chiếu chức năng – mô đun – trạng thái; trung thực về phần chưa làm
+       xong.
+
+4.6. ISR cho hệ thống
+   •   Xây dựng ISR cho hệ thống nhóm đã lựa chọn, theo cách hiểu đã được giảng viên thống nhất trên
+       lớp.
+   •   Bổ sung các phần I, S, R. Với mỗi phần cần trả lời: làm thế nào để thực hiện được; tích hợp vào
+       đâu trong hệ thống; thiết kế CSDL thay đổi ra sao; thiết kế chương trình thay đổi ra sao.
+   •   Tối thiểu phải có: mỗi phần I, S, R có mô tả, vị trí tích hợp, thay đổi CSDL và thay đổi chương
+       trình.
+
+4.7. Mô đun hỗ trợ ra quyết định
+   •   Bổ sung các mô đun hỗ trợ ra quyết định (cảnh báo, thống kê, so sánh kế hoạch với thực tế, đề
+       xuất phương án…), nêu rõ dữ liệu đầu vào, quy tắc/thuật toán, người ra quyết định và quyết định
+       được hỗ trợ.
+   •   Gợi ý của yêu cầu: tách hệ thống thành hai phân hệ, Lên kế hoạch thực hiện và Thực tế tiến
+       trình/kết quả thực hiện. Mô đun hỗ trợ ra quyết định có thể dựa trên độ lệch giữa hai phân hệ
+       này.
+
+4.8. Phương án tự động hóa chỉ huy toàn bộ
+   •   Giả sử đã có dữ liệu lõi về nhân sự của đơn vị. Đề xuất phương án tự động hóa chỉ huy toàn bộ,
+       không có can thiệp của con người.
+   •   Minh họa bằng một tình huống sử dụng giả định có đầu vào, các bước hệ thống tự xử lý và kết
+       quả.
+   •   Kèm phần phản biện: phương án này có điểm yếu, rủi ro gì (sai dữ liệu, thiếu bối cảnh, trách
+       nhiệm, an ninh), và những điểm nào vẫn cần con người xác nhận trong thực tế.
+
+4.9. Đánh giá tính khả thi, ưu nhược điểm của các hệ thống liên quan
+   •   Đánh giá tính khả thi (kỹ thuật, tổ chức, nhân lực, chi phí) và ưu/nhược điểm của các hệ thống
+       liên quan.
+   •   Đưa ra tình huống và cách thức khai thác nhược điểm, minh họa trong phần mềm của nhóm (ví
+       dụ chỉ ra một lỗ hổng/hạn chế của hệ thống tương tự và chứng minh nhóm đã xử lý trong sản
+       phẩm của mình).
+
+4.10. Khả năng lỗi, chịu tải và vận hành khi mất kết nối
+   •   Đánh giá khả năng xảy ra lỗi và khả năng chịu tải của HTTT nhóm xây dựng, với giả định tần
+       suất sử dụng cao.
+   •   Nêu giải pháp đảm bảo tốc độ nhập liệu (chỉ mục, nhập theo lô, xử lý bất đồng bộ, bộ nhớ
+       đệm…) và khả năng vận hành khi lỗi kết nối (chế độ offline, hàng đợi đồng bộ, xử lý xung đột dữ
+       liệu).
+   •   Nên có số liệu thử nghiệm đơn giản (thời gian phản hồi, số thao tác đồng thời) hoặc kịch bản thử
+       nghiệm.
+4.11. Quyền riêng tư
+   •     Nhận định các vi phạm quyền riêng tư mà hệ thống có thể gây ra cho người sử dụng, đặc biệt
+         người bị quản lý.
+   •     Đưa ra giải pháp bảo đảm quyền riêng tư, kể cả khi CSDL bị lộ (ví dụ mã hóa trường nhạy cảm,
+         băm, ẩn danh/giả danh hóa, phân quyền theo nhu cầu biết, giới hạn lưu trữ).
+   •     Minh họa trên hệ quản trị CSDL hoặc bằng công cụ bên thứ ba (chụp màn hình dữ liệu trước và
+         sau khi bảo vệ).
+
+4.12. Ứng dụng AI và công nghệ mới trong dự án
+Phần này trực tiếp minh chứng CLO4.
+   •     Nêu những công đoạn nhóm đã dùng AI (thu thập yêu cầu, đặc tả, vẽ sơ đồ, sinh mã, kiểm
+         thử…), công cụ nào, prompt chính.
+   •     Với mỗi lần dùng quan trọng, ghi: kết quả AI đưa ra; chỗ nhóm phát hiện sai hoặc chưa phù hợp;
+         nhóm sửa như thế nào.
+   •     Nêu việc triển khai thử nghiệm hoặc đánh giá trên nền tảng đám mây/low-code (nếu có) và các
+         vấn đề an toàn thông tin phát sinh, nhất là khi dữ liệu liên quan quân đội.
+   •     Nhóm không dùng AI vẫn phải nêu lý do và cách đảm bảo chất lượng thay thế.
+
+5. Yêu cầu với chương trình
+   •     Chạy được trên máy mang đi thi, không phụ thuộc vào mạng hoặc dịch vụ mà nhóm không kiểm
+         soát. Nếu dùng dịch vụ đám mây thì chuẩn bị phương án dự phòng.
+   •     Có dữ liệu mẫu đủ để minh họa các tình huống: nhập liệu, kế hoạch và thực tế, cảnh báo, phân
+         quyền, quyền riêng tư, tình huống tự động hóa.
+   •     Các chức năng ghi là “đã xây dựng” trong quyển phải demo được. Chức năng không chạy được
+         thì phải ghi đúng trạng thái trong bảng ở mục 4.5.
+   •     Mỗi học viên biết mở, chạy và giải thích ít nhất một luồng nghiệp vụ hoàn chỉnh từ đầu đến cuối.
+   •     Mã nguồn và cấu trúc CSDL khớp với quyển báo cáo (tên bảng, tên trường, sơ đồ).
+
+6. Bảng phân chia công việc trong nhóm
+Quyển báo cáo phải có bảng phân công, tối thiểu gồm các cột:
+Họ tên      Phần báo cáo phụ trách    Mô đun chương trình phụ trách     Tỷ lệ đóng góp (%)    Ghi chú
+
+Tỷ lệ đóng góp cần trung thực và được cả nhóm thống nhất. Giảng viên có thể dùng bảng này để đối
+chiếu với phần trả lời vấn đáp của từng người.
+
+7. Quy định về sử dụng AI và liêm chính học thuật
+   •     Được khuyến khích dùng AI để hỗ trợ học tập và phát triển hệ thống, nhưng mọi nội dung dùng
+         phải được học viên hiểu, kiểm chứng và chịu trách nhiệm.
+   •     Phải khai báo công cụ AI đã dùng và mục đích trong nhật ký sử dụng AI. Không khai báo mà bị
+         phát hiện sẽ bị xử lý như vi phạm liêm chính học thuật.
+   •     Không đưa dữ liệu thật, nhạy cảm hoặc thông tin mật của quân đội vào công cụ AI/đám mây công
+         cộng. Dùng dữ liệu giả lập.
+   •     Sao chép nguyên văn kết quả AI hoặc tài liệu khác mà không hiểu, không giải thích được khi vấn
+         đáp, sẽ bị trừ điểm nặng.
+   •   Mọi sơ đồ, đoạn mã, số liệu trong quyển phải truy ngược được tới nguồn hoặc cách tạo ra.
+
+8. Định dạng quyển báo cáo
+   •   Bản Word, in đóng quyển, có bìa (tên học phần, chủ đề, nhóm, danh sách thành viên, giảng viên,
+       ngày nộp), mục lục, danh mục hình và bảng.
+   •   Đánh số chương, mục, hình, bảng thống nhất; sơ đồ rõ nét, đọc được khi in.
+   •   Có tài liệu tham khảo và phụ lục (phiếu khảo sát, từ điển dữ liệu chi tiết, nhật ký AI).
+   •   Nên có bảng tham chiếu nhanh “yêu cầu bài tập lớn – mục/trang trong quyển” ở đầu quyển để
+       giảng viên tra cứu.
+
+9. Cách đánh giá (tóm tắt để nhóm tự kiểm tra)
+   •   Điểm thi phân bố dự kiến: 50% chương trình, 50% quyển báo cáo.
+   •   Khi vấn đáp, giảng viên đánh giá khả năng giải thích, bảo vệ và phản biện của từng học viên; kết
+       quả này giúp xác định mức đóng góp và hiểu biết thực của từng người trong sản phẩm chung.
+   •   Các tiêu chí chính: đầy đủ so với yêu cầu; đúng và nhất quán (BFD, DFD, ER, CSDL, chương
+       trình khớp nhau); chiều sâu khảo sát và thiết kế kiểm soát; chương trình chạy được; khả năng
+       phản biện kết quả AI; trung thực về phần chưa hoàn thành.
+
+10. Danh sách kiểm tra trước khi đi thi
+   •   ☐ Quyển báo cáo in, đóng quyển, đủ các phần 4.1–4.12.
+   •   ☐ Tài liệu khảo sát nằm trong quyển hoặc phụ lục.
+   •   ☐ BFD, DFD, ER, từ điển dữ liệu khớp nhau và khớp với chương trình.
+   •   ☐ Có bảng tính dung lượng CSDL sau n ngày, nêu rõ giả định.
+   •   ☐ Bảng điểm hở – đe dọa – giải pháp và CSDL sau kiểm soát.
+   •   ☐ Bảng mô đun cần xây dựng và đã xây dựng.
+   •   ☐ ISR với đủ I, S, R.
+   •   ☐ Mô đun hỗ trợ ra quyết định; hai phân hệ kế hoạch và thực tế.
+   •   ☐ Tình huống tự động hóa chỉ huy và phần phản biện.
+   •   ☐ Minh họa nhược điểm hệ thống liên quan, chịu tải/mất kết nối, quyền riêng tư.
+   •   ☐ Bảng phân công công việc, nhật ký sử dụng AI.
+   •   ☐ Máy tính cài sẵn chương trình, dữ liệu mẫu, bản backup (video/ảnh chụp), chạy thử trước ngày
+       thi.
+   •   ☐ Mỗi thành viên đã tự chạy thử và tự trình bày được toàn bộ bài tập lớn trong 10 phút.
+

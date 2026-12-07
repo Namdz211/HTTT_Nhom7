@@ -1,0 +1,19 @@
+# Build
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Bí mật, khóa – KHÔNG đưa lên git
+*.key
+appsettings.Development.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+
+# Dữ liệu chạy
+*.bak
+*.bak.enc
+db/saoluu/
+App_Data/
