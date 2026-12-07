@@ -3,15 +3,15 @@
     ViewData["Title"] = "Đăng nhập hệ thống";
 }
 
-<div class="row justify-content-center mt-4">
+<div class="row justify-content-center mt-4 g-4">
     <div class="col-md-5 col-lg-4">
         <div class="card shadow-sm border-0">
             <div class="card-header bg-danger text-white py-3">
-                <h5 class="mb-0">Đăng nhập hệ thống</h5>
+                <h5 class="mb-0 fw-bold">Đăng nhập hệ thống</h5>
                 <small>Quản lý hồ sơ phát triển Đảng – Học viện Kỹ thuật Quân sự</small>
             </div>
             <div class="card-body p-4">
-                <form asp-action="DangNhap" method="post">
+                <form asp-action="DangNhap" method="post" id="form-dang-nhap">
                     <input type="hidden" asp-for="ReturnUrl" />
                     <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
@@ -31,34 +31,58 @@
                 </form>
             </div>
             <div class="card-footer bg-light small text-muted">
-                Tài khoản bị tạm khóa sau 5 lần nhập sai liên tiếp. Phiên làm việc tự động hết hạn sau 20 phút không hoạt động.
+                Khóa tạm sau 5 lần nhập sai liên tiếp. Tự động hết phiên sau 20 phút.
             </div>
         </div>
     </div>
 
-    <div class="col-md-6 col-lg-5 mt-4 mt-md-0">
-        <div class="card shadow-sm border-0">
-            <div class="card-header bg-white fw-semibold">Tài khoản mẫu (dữ liệu giả lập demo)</div>
-            <div class="card-body p-0">
-                <table class="table table-sm table-striped mb-0 small">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Tên đăng nhập</th>
-                            <th>Nhóm người dùng</th>
-                            <th>Phạm vi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><code>cbq01</code> / <code>cbq02</code></td><td>Cán bộ quản lý học viên</td><td>Đại đội 1 / 2</td></tr>
-                        <tr><td><code>chiuy01</code> / <code>chiuy02</code></td><td>Chi ủy</td><td>Đại đội 1 / 2</td></tr>
-                        <tr><td><code>cbt01</code></td><td>Cán bộ tổ chức</td><td>Toàn Học viện</td></tr>
-                        <tr><td><code>hocvien01</code> / <code>hocvien02</code></td><td>Học viên</td><td>HV000001 / HV000151</td></tr>
-                        <tr><td><code>quantri</code></td><td>Quản trị hệ thống</td><td>Toàn Học viện</td></tr>
-                    </tbody>
-                </table>
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                <span>Chọn nhanh vai trò để dùng thử (1 cú nhấp)</span>
+                <span class="badge bg-light text-dark">Mật khẩu chung: Nhom8@2026</span>
             </div>
-            <div class="card-footer bg-white small text-muted">
-                Mật khẩu mẫu xem trong tài liệu <code>README.md</code>.
+            <div class="card-body p-3">
+                <p class="small text-muted mb-3">
+                    Mỗi vai trò đảm nhiệm một khâu khác nhau trong quy trình phát triển Đảng. Nhấp nút <strong>Đăng nhập ngay</strong> ở vai trò bạn muốn xem:
+                </p>
+                <div class="vstack gap-2">
+                    <div class="p-2 border rounded demo-chip d-flex justify-content-between align-items-center bg-white">
+                        <div>
+                            <div class="fw-semibold"><code>cbq01</code> — Cán bộ quản lý học viên <span class="badge bg-secondary-subtle text-dark">Đại đội 1</span></div>
+                            <div class="small text-muted">Nhập học viên, điểm rèn luyện (1.1), lập DS nguồn (1.2), cấp GCN bồi dưỡng (1.4).</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger text-nowrap ms-2" onclick="dangNhapNhanh('cbq01')">Đăng nhập ngay</button>
+                    </div>
+                    <div class="p-2 border rounded demo-chip d-flex justify-content-between align-items-center bg-white">
+                        <div>
+                            <div class="fw-semibold"><code>chiuy01</code> — Chi ủy <span class="badge bg-secondary-subtle text-dark">Đại đội 1</span></div>
+                            <div class="small text-muted">Duyệt nguồn (1.3), nhận đơn/lý lịch (1.5–1.8), NQ kết nạp &amp; lễ kết nạp (2.4, 2.8), xét chính thức.</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger text-nowrap ms-2" onclick="dangNhapNhanh('chiuy01')">Đăng nhập ngay</button>
+                    </div>
+                    <div class="p-2 border rounded demo-chip d-flex justify-content-between align-items-center bg-white">
+                        <div>
+                            <div class="fw-semibold"><code>cbt01</code> — Cán bộ tổ chức <span class="badge bg-danger-subtle text-danger">Toàn Học viện</span></div>
+                            <div class="small text-muted">Thẩm tra lý lịch (2.1–2.2), thẩm định &amp; QĐ Đảng ủy (2.5–2.7, 3.5–3.6), kế hoạch, cảnh báo, báo cáo.</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger text-nowrap ms-2" onclick="dangNhapNhanh('cbt01')">Đăng nhập ngay</button>
+                    </div>
+                    <div class="p-2 border rounded demo-chip d-flex justify-content-between align-items-center bg-white">
+                        <div>
+                            <div class="fw-semibold"><code>hocvien01</code> — Học viên <span class="badge bg-info-subtle text-dark">HV000001</span></div>
+                            <div class="small text-muted">Xem hồ sơ của tôi (chỉ đọc, che kết luận nhạy cảm), xem tiến trình 8 bước &amp; gửi đính chính.</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger text-nowrap ms-2" onclick="dangNhapNhanh('hocvien01')">Đăng nhập ngay</button>
+                    </div>
+                    <div class="p-2 border rounded demo-chip d-flex justify-content-between align-items-center bg-white">
+                        <div>
+                            <div class="fw-semibold"><code>quantri</code> — Quản trị hệ thống <span class="badge bg-dark">Toàn hệ thống</span></div>
+                            <div class="small text-muted">Quản lý tài khoản, phân quyền 44 chức năng, nhật ký chuỗi băm, giám sát an ninh ISR, sao lưu.</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger text-nowrap ms-2" onclick="dangNhapNhanh('quantri')">Đăng nhập ngay</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -66,4 +90,11 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        function dangNhapNhanh(taiKhoan) {
+            document.getElementById("TenDangNhap").value = taiKhoan;
+            document.getElementById("MatKhau").value = "Nhom8@2026";
+            document.getElementById("form-dang-nhap").submit();
+        }
+    </script>
 }

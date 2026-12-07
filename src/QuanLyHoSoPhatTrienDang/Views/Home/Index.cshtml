@@ -2,17 +2,26 @@
 @using QuanLyHoSoPhatTrienDang.Services
 @inject INguoiDungHienTai NguoiDung
 @{
-    ViewData["Title"] = "Trang chủ tổng quan";
+    ViewData["Title"] = "Bảng điều khiển chính";
     var tenNhom = User.FindFirst(NguoiDungWeb.ClaimTenNhom)?.Value ?? NguoiDung.MaNhom;
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <div>
-        <h4 class="mb-0">Tổng quan hệ thống</h4>
-        <small class="text-muted">Nhóm: @tenNhom | Phạm vi: @(NguoiDung.PhamViDonVi ?? "Toàn Học viện")</small>
+        <h3 class="mb-0 fw-bold">Xin chào, @NguoiDung.TenDangNhap</h3>
+        <small class="text-muted">Vai trò: <strong>@tenNhom</strong> | Phạm vi quản lý: <strong>@(NguoiDung.PhamViDonVi ?? "Toàn Học viện")</strong></small>
     </div>
+    @if (NguoiDung.MaNhom != "HVI")
+    {
+        <form asp-controller="Home" asp-action="TraCuuHoSo" method="get" class="d-flex gap-2" style="min-width: 320px;">
+            <input type="text" name="tuKhoa" class="form-control form-control-sm"
+                   placeholder="Nhập mã HV (vd HV000001) hoặc họ tên..." />
+            <button type="submit" class="btn btn-danger btn-sm text-nowrap">Tra cứu hồ sơ 360°</button>
+        </form>
+    }
 </div>
 
+@* Thống kê tổng quan gọn nhẹ *@
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-3">
         <div class="card card-stat shadow-sm h-100">
@@ -33,7 +42,7 @@
     <div class="col-sm-6 col-xl-3">
         <div class="card card-stat shadow-sm h-100">
             <div class="card-body">
-                <div class="text-muted small">Tiêu chí xét nguồn</div>
+                <div class="text-muted small">Tiêu chí xét nguồn áp dụng</div>
                 <div class="fs-3 fw-bold text-success">@Model.SoTieuChi</div>
             </div>
         </div>
@@ -50,11 +59,112 @@
     </div>
 </div>
 
+@* Dành riêng cho Học viên: thấy ngay tiến trình 8 bước của bản thân *@
+@if (Model.TienTrinhCaNhan != null)
+{
+    var pct = (int)Math.Round(Model.TienTrinhCaNhan.BuocHienTai * 100.0 / 8.0);
+    <div class="card border-primary shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-semibold d-flex justify-content-between align-items-center">
+            <span>Tiến trình phát triển Đảng của bạn: @Model.TienTrinhCaNhan.TrangThaiHienTai</span>
+            <a asp-controller="HoSoCuaToi" asp-action="TienTrinh" class="btn btn-sm btn-light text-primary fw-semibold">Xem chi tiết 8 bước</a>
+        </div>
+        <div class="card-body">
+            <div class="progress mb-2" style="height: 22px;">
+                <div class="progress-bar bg-success" style="width: @pct%">Bước @Model.TienTrinhCaNhan.BuocHienTai / 8 (@pct%)</div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <a asp-controller="HoSoCuaToi" asp-action="Index" class="btn btn-outline-primary btn-sm">Xem hồ sơ cá nhân</a>
+                <a asp-controller="HoSoCuaToi" asp-action="GuiYeuCau" class="btn btn-outline-danger btn-sm">Gửi yêu cầu điều chỉnh sai sót</a>
+            </div>
+        </div>
+    </div>
+}
+
+@* 1. Việc cần làm ngay hôm nay *@
+@if (Model.ViecCanLam.Count > 0)
+{
+    <div class="mb-4">
+        <h5 class="fw-bold mb-2">Việc cần xử lý theo vai trò của bạn</h5>
+        <div class="row g-3">
+            @foreach (var v in Model.ViecCanLam)
+            {
+                <div class="col-md-6 col-xl-4">
+                    <a asp-controller="@v.Controller" asp-action="@v.Action" class="text-decoration-none text-dark">
+                        <div class="card shadow-sm h-100 card-action-hover border-0">
+                            <div class="card-body d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <div class="fw-semibold text-danger mb-1">@v.TieuDe</div>
+                                    <div class="small text-muted">@v.MoTa</div>
+                                </div>
+                                <span class="badge @v.MauNhan fs-6">@v.SoLuong</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@* 2. Hướng dẫn quy trình từng bước dành riêng cho vai trò đang đăng nhập *@
+@if (Model.LoTrinhVaiTro.Count > 0)
+{
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+            <span>Quy trình thao tác dành cho nhóm @tenNhom</span>
+            <span class="small text-muted fw-normal">Nhấp từng bước để mở đúng màn hình</span>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                @foreach (var b in Model.LoTrinhVaiTro)
+                {
+                    <div class="col-md-6 col-xl-3">
+                        <div class="border rounded p-3 h-100 d-flex flex-column justify-content-between bg-light">
+                            <div>
+                                <span class="badge bg-danger mb-2">Bước @b.ThuTu</span>
+                                <h6 class="fw-bold mb-1">@b.TieuDe</h6>
+                                <p class="small text-muted mb-3">@b.MoTaNgan</p>
+                            </div>
+                            <a asp-controller="@b.Controller" asp-action="@b.Action" class="btn btn-sm btn-outline-danger w-100">
+                                Mở chức năng &rarr;
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@* 3. Phân bổ hồ sơ theo giai đoạn (chỉ hiện cho cán bộ) *@
+@if (NguoiDung.MaNhom != "HVI" && Model.PhanBoTienTrinh.Count > 0)
+{
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-header bg-white fw-bold">Phân bổ hồ sơ trong phạm vi</div>
+        <div class="card-body">
+            <div class="row g-2 text-center">
+                @foreach (var moc in Model.PhanBoTienTrinh)
+                {
+                    <div class="col-6 col-md">
+                        <a asp-controller="@moc.Controller" asp-action="@moc.Action" class="text-decoration-none">
+                            <div class="p-2 rounded border bg-white card-action-hover">
+                                <div class="fs-4 fw-bold text-dark">@moc.SoLuong</div>
+                                <span class="badge @moc.MauThanh">@moc.TenGiaiDoan</span>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
 @if (Model.CanhBaoMuc3.Count > 0)
 {
     <div class="card border-danger shadow-sm mb-4">
-        <div class="card-header bg-danger text-white fw-semibold">
-            Cảnh báo mức 3 (quá hạn / lệch > 30 ngày)
+        <div class="card-header bg-danger text-white fw-semibold d-flex justify-content-between align-items-center">
+            <span>Cảnh báo mức 3 (quá hạn / lệch &gt; 30 ngày)</span>
+            <a asp-controller="CanhBao" asp-action="Index" class="btn btn-sm btn-light text-danger fw-semibold">Xử lý cảnh báo</a>
         </div>
         <div class="table-responsive">
             <table class="table table-sm table-hover mb-0">
@@ -72,7 +182,12 @@
                         <tr>
                             <td>@cb.NgayPhatSinh?.ToString("dd/MM/yyyy")</td>
                             <td><span class="badge bg-danger">@cb.LoaiCB</span></td>
-                            <td>@cb.MaHV</td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(cb.MaHV))
+                                {
+                                    <a asp-controller="Home" asp-action="TraCuuHoSo" asp-route-maHV="@cb.MaHV" class="fw-semibold">@cb.MaHV</a>
+                                }
+                            </td>
                             <td>@cb.NoiDung</td>
                         </tr>
                     }
@@ -81,14 +196,3 @@
         </div>
     </div>
 }
-
-<div class="card shadow-sm">
-    <div class="card-header bg-white fw-semibold">Hướng dẫn sử dụng nhanh</div>
-    <div class="card-body">
-        <p class="mb-2">Thực đơn bên trái hiển thị các chức năng được cấp quyền cho nhóm <strong>@tenNhom</strong> theo đúng thiết kế kiểm soát.</p>
-        <ul class="mb-0 small text-muted">
-            <li>Mọi dữ liệu danh sách đều được lọc tự động theo phạm vi đơn vị <strong>@(NguoiDung.PhamViDonVi ?? "Toàn Học viện")</strong> ở tầng xử lý.</li>
-            <li>Nhật ký thao tác lưu vết không thể sửa/xóa; bản ghi đã duyệt sẽ được khóa tự động ở cả tầng ứng dụng và trigger SQL Server.</li>
-        </ul>
-    </div>
-</div>

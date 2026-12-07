@@ -9,6 +9,7 @@
     var controllerHienTai = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     var actionHienTai = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
     var tenNhom = User.FindFirst(NguoiDungWeb.ClaimTenNhom)?.Value ?? NguoiDung.MaNhom;
+    var buocHienTai = ThucDonHeThong.LayBuocHienTai(controllerHienTai);
 }
 <!DOCTYPE html>
 <html lang="vi">
@@ -21,12 +22,22 @@
 </head>
 <body>
     <header class="navbar navbar-expand-lg navbar-dark topbar-hv shadow-sm px-3">
-        <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">
-            Quản lý hồ sơ phát triển Đảng
+        <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+            <span>Hồ sơ phát triển Đảng</span>
         </a>
         @if (NguoiDung.DaDangNhap)
         {
-            <div class="ms-auto d-flex align-items-center gap-3 text-white small flex-wrap">
+            @if (NguoiDung.MaNhom != "HVI")
+            {
+                <form asp-controller="Home" asp-action="TraCuuHoSo" method="get" class="d-none d-md-flex ms-3" style="max-width: 280px;">
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="tuKhoa" class="form-control bg-white bg-opacity-75 border-0"
+                               placeholder="Tra cứu nhanh HV (Mã/Tên)..." aria-label="Tra cứu nhanh học viên" />
+                        <button class="btn btn-light text-danger fw-semibold" type="submit">Tìm</button>
+                    </div>
+                </form>
+            }
+            <div class="ms-auto d-flex align-items-center gap-2 gap-md-3 text-white small flex-wrap">
                 <span id="trang-thai-mang" class="badge bg-success">Trực tuyến</span>
                 <span>
                     <strong>@NguoiDung.TenDangNhap</strong>
@@ -44,44 +55,82 @@
     <div class="d-flex flex-column flex-lg-row">
         @if (NguoiDung.DaDangNhap)
         {
-            <aside class="sidebar-hv flex-shrink-0">
-                <nav class="nav flex-column py-2">
-                    <a class="nav-link @(controllerHienTai == "Home" && actionHienTai == "Index" ? "active" : "")"
+            <aside class="sidebar-hv flex-shrink-0" id="thuc-don-chinh">
+                <div class="p-2 border-bottom bg-light">
+                    <input id="tim-chuc-nang" type="search" class="form-control form-control-sm"
+                           placeholder="Tìm nhanh chức năng (Ctrl+K)..." autocomplete="off" />
+                </div>
+
+                <nav class="nav flex-column pb-3">
+                    <a class="nav-link fw-semibold @(controllerHienTai == "Home" && actionHienTai == "Index" ? "active" : "")"
                        asp-controller="Home" asp-action="Index">
-                        Trang chủ tổng quan
+                        Bảng điều khiển chính
                     </a>
+                    @if (NguoiDung.MaNhom != "HVI")
+                    {
+                        <a class="nav-link fw-semibold @(controllerHienTai == "Home" && actionHienTai == "TraCuuHoSo" ? "active" : "")"
+                           asp-controller="Home" asp-action="TraCuuHoSo">
+                            Tra cứu hồ sơ 360° (8 bước)
+                        </a>
+                    }
+
+                    @{ int chiSoNhom = 0; }
                     @foreach (var nhom in nhomThucDon)
                     {
-                        <div class="nhom-muc">@nhom.Key</div>
-                        @foreach (var muc in nhom)
-                        {
-                            var dangChon = muc.DaXayDung &&
-                                string.Equals(controllerHienTai, muc.Controller, StringComparison.OrdinalIgnoreCase) &&
-                                string.Equals(actionHienTai, muc.Action, StringComparison.OrdinalIgnoreCase);
+                        chiSoNhom++;
+                        var collapseId = $"nhom-menu-{chiSoNhom}";
+                        var nhomCoActive = nhom.Any(m =>
+                            string.Equals(controllerHienTai, m.Controller, StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(actionHienTai, m.Action, StringComparison.OrdinalIgnoreCase));
+                        var moSan = nhomCoActive || chiSoNhom == 1;
 
-                            if (muc.DaXayDung)
-                            {
-                                <a class="nav-link @(dangChon ? "active" : "")"
-                                   asp-controller="@muc.Controller" asp-action="@muc.Action">
-                                    @muc.Nhan
-                                </a>
-                            }
-                            else
-                            {
-                                <a class="nav-link text-muted d-flex justify-content-between align-items-center"
-                                   asp-controller="Home" asp-action="DangXayDung"
-                                   asp-route-ma="@muc.MaQuyen" asp-route-ten="@muc.Nhan">
-                                    <span>@muc.Nhan</span>
-                                    <span class="badge bg-secondary-subtle text-secondary">Đang XD</span>
-                                </a>
-                            }
-                        }
+                        <div class="sidebar-nhom" data-mac-dinh="@(moSan ? "1" : "0")">
+                            <button class="sidebar-group-btn" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#@collapseId" aria-expanded="@(moSan ? "true" : "false")">
+                                <span>@nhom.Key <span class="badge bg-secondary-subtle text-secondary ms-1">@nhom.Count()</span></span>
+                                <span class="chevron">&#9654;</span>
+                            </button>
+                            <div class="collapse @(moSan ? "show" : "")" id="@collapseId">
+                                @foreach (var muc in nhom)
+                                {
+                                    var dangChon = muc.DaXayDung &&
+                                        string.Equals(controllerHienTai, muc.Controller, StringComparison.OrdinalIgnoreCase) &&
+                                        string.Equals(actionHienTai, muc.Action, StringComparison.OrdinalIgnoreCase);
+
+                                    <a class="nav-link @(dangChon ? "active" : "")"
+                                       data-tukhoa="@muc.TuKhoa"
+                                       asp-controller="@muc.Controller" asp-action="@muc.Action">
+                                        @muc.Nhan
+                                    </a>
+                                }
+                            </div>
+                        </div>
                     }
                 </nav>
             </aside>
         }
 
         <main class="flex-grow-1 p-3 p-md-4">
+            @if (NguoiDung.DaDangNhap && buocHienTai > 0)
+            {
+                <div class="step-ribbon shadow-sm">
+                    <span class="small fw-semibold text-muted me-1">Lộ trình 8 bước:</span>
+                    @foreach (var b in ThucDonHeThong.TamBuoc)
+                    {
+                        var cls = b.Buoc == buocHienTai ? "current" : (b.Buoc < buocHienTai ? "done" : "");
+                        <a class="step-pill @cls" asp-controller="@b.ControllerMacDinh" asp-action="@b.ActionMacDinh">
+                            @b.TenNgan
+                        </a>
+                    }
+                    @if (NguoiDung.MaNhom != "HVI")
+                    {
+                        <a class="btn btn-sm btn-outline-danger ms-auto py-0 px-2" asp-controller="Home" asp-action="TraCuuHoSo">
+                            Xem theo từng học viên
+                        </a>
+                    }
+                </div>
+            }
+
             @if (TempData["ThongBao"] is string tb)
             {
                 <div class="alert alert-success alert-dismissible fade show" role="alert">

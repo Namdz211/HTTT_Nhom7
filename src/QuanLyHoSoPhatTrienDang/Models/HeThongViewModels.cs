@@ -104,4 +104,43 @@ public class TongQuanViewModel
     public int SoCanhBaoChuaXuLy { get; set; }
     public int SoCanhBaoMuc3 { get; set; }
     public List<CANHBAO> CanhBaoMuc3 { get; set; } = [];
+
+    public List<ViecCanLamItem> ViecCanLam { get; set; } = [];
+    public List<MocPhanBoViewModel> PhanBoTienTrinh { get; set; } = [];
+    public List<BuocHuongDanVaiTro> LoTrinhVaiTro { get; set; } = [];
+    public Services.TrangThaiHoSoKetQua? TienTrinhCaNhan { get; set; }
+}
+
+public record ViecCanLamItem(
+    string TieuDe,
+    string MoTa,
+    int SoLuong,
+    string MauNhan,
+    string Controller,
+    string Action);
+
+public record MocPhanBoViewModel(
+    string TenGiaiDoan,
+    int SoLuong,
+    string MauThanh,
+    string Controller,
+    string Action);
+
+public record BuocHuongDanVaiTro(
+    int ThuTu,
+    string TieuDe,
+    string MoTaNgan,
+    string Controller,
+    string Action);
+
+public class HoSoTongHopViewModel
+{
+    public string? TuKhoa { get; set; }
+    public List<HOCVIEN> KetQuaTimKiem { get; set; } = [];
+    public HOCVIEN? HocVien { get; set; }
+    public Services.TrangThaiHoSoKetQua? TienTrinh { get; set; }
+    public string? KetLuanThamTraChe { get; set; }
+    public List<CANHBAO> CanhBaoLienQuan { get; set; } = [];
+    public List<BuocHuongDanVaiTro> HanhDongTiepTheo { get; set; } = [];
+    public string? ThongBaoLoi { get; set; }
 }

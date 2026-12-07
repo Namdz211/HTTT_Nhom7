@@ -1,0 +1,183 @@
+@model HoSoTongHopViewModel
+@{
+    ViewData["Title"] = "Tra cứu hồ sơ 360° (8 bước)";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <h3 class="mb-0 fw-bold">Tra cứu hồ sơ tổng hợp 360° theo học viên</h3>
+        <small class="text-muted">Tìm 1 học viên để xem toàn bộ tiến trình 8 bước và nhảy thẳng sang nghiệp vụ tiếp theo.</small>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Quay lại Bảng điều khiển</a>
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-4 border-0">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-9">
+            <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control"
+                   placeholder="Nhập mã học viên (vd: HV000001), họ tên hoặc lớp..." autofocus />
+        </div>
+        <div class="col-md-3 d-grid">
+            <button type="submit" class="btn btn-danger">Tìm kiếm hồ sơ</button>
+        </div>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.ThongBaoLoi))
+{
+    <div class="alert alert-warning">@Model.ThongBaoLoi</div>
+}
+
+@if (Model.HocVien != null && Model.TienTrinh != null)
+{
+    var hv = Model.HocVien;
+    var tt = Model.TienTrinh;
+    var pct = (int)Math.Round(tt.BuocHienTai * 100.0 / 8.0);
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+            <div>
+                <h5 class="mb-0 fw-bold text-danger">@hv.HoTen (@hv.MaHV)</h5>
+                <small class="text-muted">Đơn vị: <strong>@hv.DonVi</strong> | Lớp: <strong>@hv.Lop</strong> | Ngày sinh: @hv.NgaySinh.ToString("dd/MM/yyyy")</small>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-primary fs-6">Bước @tt.BuocHienTai / 8</span>
+                <div class="small fw-semibold mt-1 text-dark">@tt.TrangThaiHienTai</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="progress mb-4" style="height: 22px;">
+                <div class="progress-bar bg-success fw-semibold" style="width: @pct%">Tiến độ: @pct%</div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.KetLuanThamTraChe))
+            {
+                <div class="alert alert-light border mb-3">
+                    <strong>Kết luận thẩm tra (áp dụng che R* theo quyền):</strong> @Model.KetLuanThamTraChe
+                </div>
+            }
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 70px;">Bước</th>
+                            <th>Nội dung giai đoạn</th>
+                            <th style="width: 140px;">Tình trạng</th>
+                            <th style="width: 140px;">Ngày hoàn thành</th>
+                            <th>Thông tin chứng từ / Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in tt.CacMoc)
+                        {
+                            <tr class="@(m.DaHoanThanh ? "table-success" : (m.Buoc == tt.BuocHienTai + 1 ? "table-warning" : ""))">
+                                <td class="text-center fw-bold">@m.Buoc</td>
+                                <td class="fw-semibold">@m.TenBuoc</td>
+                                <td>
+                                    @if (m.DaHoanThanh)
+                                    {
+                                        <span class="badge bg-success">Hoàn thành</span>
+                                    }
+                                    else if (m.Buoc == tt.BuocHienTai + 1)
+                                    {
+                                        <span class="badge bg-warning text-dark">Bước kế tiếp</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Chưa tới</span>
+                                    }
+                                </td>
+                                <td>@(m.NgayHoanThanh?.ToString("dd/MM/yyyy") ?? "—")</td>
+                                <td>@m.GhiChu</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.HanhDongTiepTheo.Count > 0)
+    {
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white fw-bold">Thao tác gợi ý tiếp theo (theo quyền của bạn)</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    @foreach (var hd in Model.HanhDongTiepTheo)
+                    {
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 h-100 bg-light d-flex flex-column justify-content-between">
+                                <div>
+                                    <span class="badge bg-danger mb-1">Bước @hd.ThuTu</span>
+                                    <div class="fw-bold">@hd.TieuDe</div>
+                                    <div class="small text-muted mb-2">@hd.MoTaNgan</div>
+                                </div>
+                                <a asp-controller="@hd.Controller" asp-action="@hd.Action" class="btn btn-sm btn-danger">
+                                    Thực hiện ngay &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (Model.CanhBaoLienQuan.Count > 0)
+    {
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white fw-semibold">Cảnh báo chưa xử lý của học viên này</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var cb in Model.CanhBaoLienQuan)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><span class="badge bg-danger me-2">@cb.LoaiCB (Mức @cb.MucDo)</span> @cb.NoiDung</span>
+                        <small class="text-muted">@cb.NgayPhatSinh?.ToString("dd/MM/yyyy")</small>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+}
+else if (Model.KetQuaTimKiem.Count > 0)
+{
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold">Chọn học viên để xem hồ sơ 8 bước (@Model.KetQuaTimKiem.Count kết quả hiển thị tối đa 20)</div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã HV</th>
+                        <th>Họ và tên</th>
+                        <th>Đơn vị</th>
+                        <th>Lớp</th>
+                        <th>Ngày sinh</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model.KetQuaTimKiem)
+                    {
+                        <tr>
+                            <td><code>@h.MaHV</code></td>
+                            <td class="fw-semibold">@h.HoTen</td>
+                            <td>@h.DonVi</td>
+                            <td>@h.Lop</td>
+                            <td>@h.NgaySinh.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end">
+                                <a asp-action="TraCuuHoSo" asp-route-maHV="@h.MaHV" class="btn btn-sm btn-danger">
+                                    Xem tiến trình 8 bước &rarr;
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">Không tìm thấy học viên phù hợp trong phạm vi đơn vị của bạn.</div>
+}
