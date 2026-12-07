@@ -1,0 +1,59 @@
+@model NhatKyFilterViewModel
+@{
+    ViewData["Title"] = "Nhật ký thao tác";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Nhật ký thao tác hệ thống (Chuỗi băm toàn vẹn)</h4>
+    <a asp-action="ToanVen" class="btn btn-outline-primary btn-sm">Kiểm tra toàn vẹn dữ liệu</a>
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-2"><label class="form-label small mb-1">Mã ND</label><input type="text" name="maND" value="@Model.MaND" class="form-control form-control-sm" /></div>
+        <div class="col-md-2"><label class="form-label small mb-1">Bảng</label><input type="text" name="bangDuLieu" value="@Model.BangDuLieu" class="form-control form-control-sm" /></div>
+        <div class="col-md-2">
+            <label class="form-label small mb-1">Hành động</label>
+            <select name="hanhDong" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="I" selected="@(Model.HanhDong == "I")">Thêm (I)</option>
+                <option value="U" selected="@(Model.HanhDong == "U")">Sửa (U)</option>
+                <option value="D" selected="@(Model.HanhDong == "D")">Xóa (D)</option>
+                <option value="V" selected="@(Model.HanhDong == "V")">Xem nhạy cảm (V)</option>
+            </select>
+        </div>
+        <div class="col-md-2"><label class="form-label small mb-1">Từ ngày</label><input type="date" name="tuNgay" value="@Model.TuNgay?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" /></div>
+        <div class="col-md-2"><label class="form-label small mb-1">Đến ngày</label><input type="date" name="denNgay" value="@Model.DenNgay?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" /></div>
+        <div class="col-md-2 d-flex gap-1"><button class="btn btn-primary btn-sm flex-grow-1">Lọc</button><a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa</a></div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0 small">
+            <thead class="table-light"><tr><th>MaNK</th><th>Thời gian</th><th>Mã ND</th><th>Bảng</th><th>Khóa</th><th>HĐ</th><th>Giá trị mới (đã che nhạy cảm)</th><th>HashDong</th></tr></thead>
+            <tbody>
+                @if (Model.DanhSach.Count == 0) { <tr><td colspan="8" class="text-center text-muted py-3">Chưa có dòng nhật ký nào.</td></tr> }
+                @foreach (var n in Model.DanhSach)
+                {
+                    <tr>
+                        <td>@n.MaNK</td>
+                        <td>@n.ThoiGian.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                        <td><code>@n.MaND</code></td>
+                        <td>@n.BangDuLieu</td>
+                        <td><code>@n.KhoaBanGhi</code></td>
+                        <td><span class="badge bg-secondary">@n.HanhDong</span></td>
+                        <td class="text-truncate" style="max-width:260px" title="@n.GiaTriMoi">@n.GiaTriMoi</td>
+                        <td><code title="@n.HashDong">@n.HashDong[..Math.Min(12, n.HashDong.Length)]...</code></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center small">
+        <span>Tổng: @Model.TongSo dòng | Trang @Model.Trang / @Model.TongTrang</span>
+        <div class="btn-group btn-group-sm">
+            @if (Model.Trang > 1) { <a class="btn btn-outline-secondary" asp-action="Index" asp-route-trang="@(Model.Trang - 1)" asp-route-maND="@Model.MaND" asp-route-bangDuLieu="@Model.BangDuLieu" asp-route-hanhDong="@Model.HanhDong">Trước</a> }
+            @if (Model.Trang < Model.TongTrang) { <a class="btn btn-outline-secondary" asp-action="Index" asp-route-trang="@(Model.Trang + 1)" asp-route-maND="@Model.MaND" asp-route-bangDuLieu="@Model.BangDuLieu" asp-route-hanhDong="@Model.HanhDong">Sau</a> }
+        </div>
+    </div>
+</div>

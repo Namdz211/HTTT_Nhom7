@@ -67,6 +67,16 @@ builder.Services.AddScoped<KeHoachService>();
 builder.Services.AddScoped<CanhBaoService>();
 builder.Services.AddHostedService<QuetCanhBaoHostedService>();
 
+// Dịch vụ ISR, sao lưu, quyền riêng tư, ngoại tuyến (Bước 12, 13)
+builder.Services.AddScoped<GiamSatService>();
+builder.Services.AddScoped<PhanTichIsrService>();
+builder.Services.AddScoped<SaoLuuService>();
+builder.Services.AddScoped<YeuCauDieuChinhService>();
+builder.Services.AddScoped<GioiHanLuuTruService>();
+builder.Services.AddScoped<DongBoService>();
+builder.Services.AddHostedService<SaoLuuHostedService>();
+builder.Services.AddHostedService<GioiHanLuuTruHostedService>();
+
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {

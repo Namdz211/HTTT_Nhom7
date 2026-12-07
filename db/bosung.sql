@@ -142,3 +142,18 @@ FROM CT_KEHOACHPTD ct
 INNER JOIN KEHOACHPTD kh ON ct.MaKH = kh.MaKH
 INNER JOIN HOCVIEN hv ON ct.MaHV = hv.MaHV;
 GO
+
+-- BS14: View chỉ đọc V_TONGHOP_NGUON phục vụ phân tích ISR phần I (mục 6.2)
+CREATE OR ALTER VIEW V_TONGHOP_NGUON AS
+SELECT
+    hv.DonVi,
+    COUNT(DISTINCT hv.MaHV) AS TongHocVien,
+    COUNT(DISTINCT ct.MaHV) AS SoTrongNguon,
+    COUNT(DISTINCT ll.MaHV) AS SoCoLyLich,
+    COUNT(DISTINCT px.SoLyLich) AS SoPhaiXacMinhBoSung
+FROM HOCVIEN hv
+LEFT JOIN CT_DSNGUON ct ON hv.MaHV = ct.MaHV
+LEFT JOIN LYLICH ll ON hv.MaHV = ll.MaHV
+LEFT JOIN PHIEUXACMINH px ON ll.SoLyLich = px.SoLyLich
+GROUP BY hv.DonVi;
+GO

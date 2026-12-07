@@ -1,0 +1,50 @@
+@model List<SUKIENGIAMSAT>
+@{
+    ViewData["Title"] = "Giám sát sự kiện an ninh (ISR – S)";
+}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="mb-0">Giám sát sự kiện bất thường (ISR – S)</h4>
+    <form asp-action="QuetNgay" method="post"><button type="submit" class="btn btn-danger btn-sm">Quét quy tắc giám sát ngay</button></form>
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small mb-1">Nguồn sự kiện</label>
+            <select name="nguon" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="QuyTac" selected="@((string?)ViewBag.Nguon == "QuyTac")">QuyTac</option>
+                <option value="XungDot" selected="@((string?)ViewBag.Nguon == "XungDot")">XungDot</option>
+                <option value="SaoLuu" selected="@((string?)ViewBag.Nguon == "SaoLuu")">SaoLuu</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small mb-1">Điểm rủi ro tối thiểu</label>
+            <input type="number" name="tuDiem" value="@ViewBag.TuDiem" class="form-control form-control-sm" placeholder="Vd: 70" />
+        </div>
+        <div class="col-md-4 d-flex gap-1"><button class="btn btn-primary btn-sm flex-grow-1">Lọc</button><a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa</a></div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>MaSK</th><th>Thời gian</th><th>Nguồn</th><th>Người dùng</th><th>Điểm rủi ro</th><th>Mô tả</th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="6" class="text-center text-muted py-3">Chưa có sự kiện giám sát nào.</td></tr> }
+                @foreach (var s in Model)
+                {
+                    var badge = s.DiemRuiRo >= 70 ? "bg-danger" : (s.DiemRuiRo >= 40 ? "bg-warning text-dark" : "bg-secondary");
+                    <tr>
+                        <td>@s.MaSK</td>
+                        <td>@s.ThoiGian?.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                        <td><code>@s.NguonSK</code></td>
+                        <td><code>@(s.MaND ?? "—")</code></td>
+                        <td><span class="badge @badge">@(s.DiemRuiRo ?? 0)</span></td>
+                        <td>@s.MoTa</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

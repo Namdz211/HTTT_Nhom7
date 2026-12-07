@@ -1,0 +1,83 @@
+@model QuanLyHoSoPhatTrienDang.Models.YEUCAUDIEUCHINH
+@{
+    ViewData["Title"] = $"Xử lý yêu cầu điều chỉnh #{Model.MaYC}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Yêu cầu điều chỉnh #@Model.MaYC</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay lại danh sách</a>
+</div>
+
+<div asp-validation-summary="All" class="alert alert-danger" style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light fw-bold">Thông tin yêu cầu</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Mã học viên</dt>
+            <dd class="col-sm-9">@Model.MaHV</dd>
+            <dt class="col-sm-3">Bảng dữ liệu</dt>
+            <dd class="col-sm-9"><code>@Model.BangDuLieu</code></dd>
+            <dt class="col-sm-3">Mã bản ghi</dt>
+            <dd class="col-sm-9"><code>@Model.MaBanGhi</code></dd>
+            <dt class="col-sm-3">Trường dữ liệu</dt>
+            <dd class="col-sm-9"><code>@Model.TruongDuLieu</code></dd>
+            <dt class="col-sm-3">Nội dung đề nghị</dt>
+            <dd class="col-sm-9">@Model.NoiDungDeNghi</dd>
+            <dt class="col-sm-3">Nguồn / Ngày gửi</dt>
+            <dd class="col-sm-9">@Model.NguonYeuCau — @Model.NgayTao.ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-sm-3">Trạng thái</dt>
+            <dd class="col-sm-9">
+                @(Model.TrangThai == 0 ? "Chờ xử lý" : Model.TrangThai == 1 ? "Đã đồng ý & cập nhật" : "Đã từ chối")
+                @if (Model.NgayXuLy.HasValue)
+                {
+                    <span class="text-muted">(Xử lý lúc @Model.NgayXuLy.Value.ToString("dd/MM/yyyy HH:mm"))</span>
+                }
+            </dd>
+            @if (!string.IsNullOrWhiteSpace(Model.LyDoTuChoi ?? Model.KetQuaThuThap))
+            {
+                <dt class="col-sm-3">Lý do / Giá trị đã cập nhật</dt>
+                <dd class="col-sm-9">@(Model.LyDoTuChoi ?? Model.KetQuaThuThap)</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+@if (Model.TrangThai == 0)
+{
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card border-success shadow-sm">
+                <div class="card-header bg-success text-white fw-bold">Đồng ý &amp; Cập nhật giá trị mới</div>
+                <div class="card-body">
+                    <form asp-action="DongY" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="maYC" value="@Model.MaYC" />
+                        <div class="mb-3">
+                            <label for="giaTriMoi" class="form-label">Giá trị mới chính xác để ghi vào CSDL</label>
+                            <input id="giaTriMoi" name="giaTriMoi" class="form-control" required placeholder="Nhập giá trị mới cho @Model.TruongDuLieu" />
+                            <div class="form-text">Nếu bản ghi đã khóa (TrangThaiDuyet = 3), hệ thống sẽ tạm mở khóa có ghi nhật ký và tính lại mã kiểm tra (CRC/HMAC).</div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Đồng ý &amp; Cập nhật</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white fw-bold">Từ chối yêu cầu</div>
+                <div class="card-body">
+                    <form asp-action="TuChoi" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="maYC" value="@Model.MaYC" />
+                        <div class="mb-3">
+                            <label for="lyDoTuChoi" class="form-label">Lý do từ chối (bắt buộc)</label>
+                            <textarea id="lyDoTuChoi" name="lyDoTuChoi" class="form-control" rows="2" required placeholder="Nêu rõ căn cứ từ chối"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger">Xác nhận từ chối</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}

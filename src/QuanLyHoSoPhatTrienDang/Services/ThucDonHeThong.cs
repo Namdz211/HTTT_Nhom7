@@ -52,26 +52,26 @@ public static class ThucDonHeThong
         new("CBT10", "Hỗ trợ ra quyết định & ISR", "Kế hoạch phát triển Đảng", "KeHoach", "Index", true),
         new("CBT11", "Hỗ trợ ra quyết định & ISR", "Theo dõi kế hoạch – thực tế", "KeHoachThucTe", "Index", true),
         new("CBT12", "Hỗ trợ ra quyết định & ISR", "Cảnh báo thời hạn", "CanhBao", "Index", true),
-        new("CBT13", "Hỗ trợ ra quyết định & ISR", "Phân tích tổng hợp nguồn (I)", "Home", "DangXayDung"),
-        new("CBT14", "Hỗ trợ ra quyết định & ISR", "Yêu cầu thu thập bổ sung (R)", "Home", "DangXayDung"),
+        new("CBT13", "Hỗ trợ ra quyết định & ISR", "Phân tích tổng hợp nguồn (I)", "PhanTich", "Index", true),
+        new("CBT14", "Hỗ trợ ra quyết định & ISR", "Yêu cầu thu thập bổ sung (R)", "ThuThapBoSung", "Index", true),
 
         // Điều chỉnh dữ liệu (CBQ, CUY, CBT)
-        new("DC01", "Yêu cầu điều chỉnh", "Xử lý yêu cầu điều chỉnh", "Home", "DangXayDung"),
+        new("DC01", "Yêu cầu điều chỉnh", "Xử lý yêu cầu điều chỉnh", "YeuCauDieuChinh", "Index", true),
 
         // 5. Học viên (HVI)
-        new("HVI01", "Hồ sơ cá nhân (Học viên)", "Xem hồ sơ của tôi", "Home", "DangXayDung"),
-        new("HVI02", "Hồ sơ cá nhân (Học viên)", "Gửi yêu cầu điều chỉnh", "Home", "DangXayDung"),
-        new("HVI03", "Hồ sơ cá nhân (Học viên)", "Theo dõi tiến trình hồ sơ", "Home", "DangXayDung"),
+        new("HVI01", "Hồ sơ cá nhân (Học viên)", "Xem hồ sơ của tôi", "HoSoCuaToi", "Index", true),
+        new("HVI02", "Hồ sơ cá nhân (Học viên)", "Gửi yêu cầu điều chỉnh", "HoSoCuaToi", "GuiYeuCau", true),
+        new("HVI03", "Hồ sơ cá nhân (Học viên)", "Theo dõi tiến trình hồ sơ", "HoSoCuaToi", "TienTrinh", true),
 
         // 6. Quản trị hệ thống (QTR)
         new("QTR01", "Quản trị & Giám sát", "Quản lý tài khoản", "QuanTriTaiKhoan", "Index", true),
         new("QTR02", "Quản trị & Giám sát", "Phân quyền nhóm", "PhanQuyen", "Index", true),
         new("QTR03", "Quản trị & Giám sát", "Lịch sử đăng nhập", "LichSuDangNhap", "Index", true),
-        new("QTR04", "Quản trị & Giám sát", "Nhật ký thao tác", "Home", "DangXayDung"),
-        new("QTR05", "Quản trị & Giám sát", "Sao lưu / Phục hồi", "Home", "DangXayDung"),
-        new("QTR06", "Quản trị & Giám sát", "Giám sát sự kiện (S)", "Home", "DangXayDung"),
-        new("QTR07", "Quản trị & Giám sát", "Kiểm tra toàn vẹn dữ liệu", "Home", "DangXayDung"),
-        new("QTR08", "Quản trị & Giám sát", "Tác vụ định kỳ – Chạy ngay", "Home", "DangXayDung"),
+        new("QTR04", "Quản trị & Giám sát", "Nhật ký thao tác", "NhatKy", "Index", true),
+        new("QTR05", "Quản trị & Giám sát", "Sao lưu / Phục hồi", "SaoLuu", "Index", true),
+        new("QTR06", "Quản trị & Giám sát", "Giám sát sự kiện (S)", "GiamSat", "Index", true),
+        new("QTR07", "Quản trị & Giám sát", "Kiểm tra toàn vẹn dữ liệu", "NhatKy", "ToanVen", true),
+        new("QTR08", "Quản trị & Giám sát", "Tác vụ định kỳ – Chạy ngay", "TacVuDinhKy", "Index", true),
     ];
 
     public static IEnumerable<IGrouping<string, MucThucDon>> LayTheoQuyenXem(ISet<string> quyenXem) =>

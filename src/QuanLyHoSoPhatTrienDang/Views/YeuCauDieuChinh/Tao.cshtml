@@ -1,0 +1,55 @@
+@model QuanLyHoSoPhatTrienDang.Models.GuiYeuCauDieuChinhViewModel
+@{
+    ViewData["Title"] = "Tạo yêu cầu điều chỉnh dữ liệu";
+    var danhSachHv = ViewBag.HocVien as List<QuanLyHoSoPhatTrienDang.Models.HOCVIEN> ?? new();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Tạo yêu cầu điều chỉnh dữ liệu trong phạm vi đơn vị</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay lại danh sách</a>
+</div>
+
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+<div class="card shadow-sm" style="max-width: 720px;">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label asp-for="MaHV" class="form-label">Học viên</label>
+                <select asp-for="MaHV" class="form-select">
+                    <option value="">-- Chọn học viên --</option>
+                    @foreach (var hv in danhSachHv)
+                    {
+                        <option value="@hv.MaHV">@hv.MaHV - @hv.HoTen (@hv.DonVi)</option>
+                    }
+                </select>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="BangDuLieu" class="form-label">Bảng dữ liệu</label>
+                    <select asp-for="BangDuLieu" class="form-select">
+                        <option value="HOCVIEN">HOCVIEN</option>
+                        <option value="LYLICH">LYLICH</option>
+                        <option value="DONXIN">DONXIN</option>
+                        <option value="NQKETNAP">NQKETNAP</option>
+                        <option value="GIAYCNBD">GIAYCNBD</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="MaBanGhi" class="form-label">Mã bản ghi cần sửa</label>
+                    <input asp-for="MaBanGhi" class="form-control" placeholder="VD: HV000001 hoặc NQ..." />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TruongDuLieu" class="form-label">Tên cột dữ liệu</label>
+                <input asp-for="TruongDuLieu" class="form-control" placeholder="VD: HoTen, QueQuan, NoiDung..." />
+            </div>
+            <div class="mb-3">
+                <label asp-for="NoiDungDeNghi" class="form-label">Nội dung đề nghị điều chỉnh</label>
+                <textarea asp-for="NoiDungDeNghi" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu yêu cầu điều chỉnh</button>
+        </form>
+    </div>
+</div>

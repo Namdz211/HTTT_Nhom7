@@ -1,0 +1,80 @@
+@model List<(QuanLyHoSoPhatTrienDang.Models.YEUCAUDIEUCHINH Yc, QuanLyHoSoPhatTrienDang.Models.HOCVIEN Hv)>
+@{
+    ViewData["Title"] = "Quản lý yêu cầu điều chỉnh dữ liệu";
+    byte? trangThai = ViewBag.TrangThai;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-1">Yêu cầu điều chỉnh / đính chính dữ liệu</h2>
+        <p class="text-muted mb-0">Đảm bảo quyền được điều chỉnh dữ liệu cá nhân theo quy định bảo vệ dữ liệu; người gửi không được tự phê duyệt yêu cầu của mình.</p>
+    </div>
+    <a asp-action="Tao" class="btn btn-primary">+ Tạo yêu cầu hộ học viên</a>
+</div>
+
+@if (TempData["ThongBao"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
+
+<div class="btn-group mb-3" role="group">
+    <a asp-action="Index" class="btn btn-sm @(trangThai == null ? "btn-dark" : "btn-outline-dark")">Tất cả</a>
+    <a asp-action="Index" asp-route-trangThai="0" class="btn btn-sm @(trangThai == 0 ? "btn-warning" : "btn-outline-warning")">Chờ xử lý</a>
+    <a asp-action="Index" asp-route-trangThai="1" class="btn btn-sm @(trangThai == 1 ? "btn-success" : "btn-outline-success")">Đã đồng ý</a>
+    <a asp-action="Index" asp-route-trangThai="2" class="btn btn-sm @(trangThai == 2 ? "btn-danger" : "btn-outline-danger")">Đã từ chối</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã YC</th>
+                        <th>Học viên</th>
+                        <th>Bảng / Trường / Mã bản ghi</th>
+                        <th>Nội dung đề nghị</th>
+                        <th>Nguồn / Ngày gửi</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="7" class="text-center text-muted py-4">Không có yêu cầu điều chỉnh nào phù hợp bộ lọc.</td></tr>
+                    }
+                    @foreach (var (yc, hv) in Model)
+                    {
+                        <tr>
+                            <td><strong>#@yc.MaYC</strong></td>
+                            <td>@hv.HoTen<br /><small class="text-muted">@yc.MaHV (@hv.DonVi)</small></td>
+                            <td><code>@yc.BangDuLieu.@yc.TruongDuLieu</code><br /><small class="text-muted">Bản ghi: @yc.MaBanGhi</small></td>
+                            <td>@yc.NoiDungDeNghi</td>
+                            <td>@yc.NguonYeuCau<br /><small class="text-muted">@yc.NgayTao.ToString("dd/MM/yyyy HH:mm")</small></td>
+                            <td>
+                                @if (yc.TrangThai == 0)
+                                {
+                                    <span class="badge bg-warning text-dark">Chờ xử lý</span>
+                                }
+                                else if (yc.TrangThai == 1)
+                                {
+                                    <span class="badge bg-success">Đã đồng ý</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Từ chối</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="XuLy" asp-route-id="@yc.MaYC" class="btn btn-sm btn-outline-primary">
+                                    @(yc.TrangThai == 0 ? "Xử lý" : "Chi tiết")
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

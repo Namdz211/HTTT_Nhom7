@@ -1,0 +1,41 @@
+@model List<(YEUCAUDIEUCHINH Yc, HOCVIEN Hv)>
+@{
+    ViewData["Title"] = "Yêu cầu thu thập bổ sung (ISR – R)";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Yêu cầu thu thập, bổ sung thông tin (ISR – R)</h4>
+    <a asp-action="Tao" class="btn btn-danger btn-sm">+ Tạo yêu cầu thu thập</a>
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Mã YC</th><th>Học viên</th><th>Nguồn</th><th>Nội dung yêu cầu</th><th>Hạn trả lời</th><th>Trạng thái</th><th>Kết quả thu thập</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-muted py-3">Chưa có yêu cầu thu thập bổ sung nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td>#@r.Yc.MaYC</td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.Yc.MaHV)</td>
+                        <td><code>@r.Yc.NguonYeuCau</code></td>
+                        <td>@r.Yc.NoiDungDeNghi</td>
+                        <td>@(r.Yc.HanTraLoi?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td><span class="badge @(r.Yc.TrangThai == 1 ? "bg-success" : "bg-warning text-dark")">@(r.Yc.TrangThai == 1 ? "Đã thu thập" : "Đang chờ")</span></td>
+                        <td>@(r.Yc.KetQuaThuThap ?? "—")</td>
+                        <td class="text-end">
+                            <a asp-action="InPhieu" asp-route-id="@r.Yc.MaYC" class="btn btn-outline-dark btn-sm" target="_blank">In phiếu</a>
+                            @if (r.Yc.TrangThai != 1)
+                            {
+                                <form asp-action="GhiKetQua" method="post" class="d-inline-flex gap-1 align-items-center mt-1">
+                                    <input type="hidden" name="maYC" value="@r.Yc.MaYC" />
+                                    <input type="text" name="ketQuaThuThap" class="form-control form-control-sm" style="width:160px" placeholder="Nhập kết quả..." required />
+                                    <button class="btn btn-success btn-sm">Lưu KQ</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

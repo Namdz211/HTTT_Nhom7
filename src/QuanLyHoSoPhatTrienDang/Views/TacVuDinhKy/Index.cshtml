@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Tác vụ định kỳ – Chạy ngay";
+}
+<h4 class="mb-3">Bảng điều khiển tác vụ định kỳ (Chạy ngay)</h4>
+<div class="row g-3">
+    <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm h-100"><div class="card-body d-flex flex-column">
+            <h6>Quét cảnh báo thời hạn</h6>
+            <p class="small text-muted flex-grow-1">Kiểm tra hạn 60/30/30 ngày làm việc và độ lệch kế hoạch.</p>
+            <form asp-action="ChayCanhBao" method="post"><button class="btn btn-danger btn-sm w-100">Chạy ngay</button></form>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm h-100"><div class="card-body d-flex flex-column">
+            <h6>Quét giám sát ISR (S)</h6>
+            <p class="small text-muted flex-grow-1">Chấm điểm rủi ro truy cập bất thường, sai mật khẩu, sửa ngoài giờ.</p>
+            <form asp-action="ChayGiamSat" method="post"><button class="btn btn-warning btn-sm w-100">Chạy ngay</button></form>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm h-100"><div class="card-body d-flex flex-column">
+            <h6>Giới hạn lưu trữ 24 tháng</h6>
+            <p class="small text-muted flex-grow-1">Xóa trường nhạy cảm của hồ sơ không kết nạp quá 24 tháng (RT5).</p>
+            <form asp-action="ChayXoaLuuTru" method="post"><button class="btn btn-primary btn-sm w-100">Chạy ngay</button></form>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm h-100"><div class="card-body d-flex flex-column">
+            <h6>Sao lưu CSDL đầy đủ</h6>
+            <p class="small text-muted flex-grow-1">Tạo bản sao lưu <code>.bak</code> và ghi sự kiện giám sát.</p>
+            <form asp-action="ChaySaoLuu" method="post"><button class="btn btn-success btn-sm w-100">Sao lưu ngay</button></form>
+        </div></div>
+    </div>
+</div>

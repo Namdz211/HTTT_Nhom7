@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Tạo yêu cầu thu thập bổ sung";
+    var canhBao = ViewBag.CanhBao as List<CANHBAO> ?? [];
+    var hocVien = ViewBag.HocVien as List<HOCVIEN> ?? [];
+    long? maCbChon = ViewBag.MaCB as long?;
+    string? maHvChon = ViewBag.MaHV as string;
+}
+<h4 class="mb-3">Tạo yêu cầu thu thập bổ sung từ cảnh báo / cán bộ</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Cảnh báo liên quan (tùy chọn)</label>
+                    <select name="maCB" class="form-select">
+                        <option value="">-- Lập trực tiếp (CanBo) --</option>
+                        @foreach (var c in canhBao)
+                        {
+                            <option value="@c.MaCB" selected="@(maCbChon == c.MaCB)">#@c.MaCB [@c.LoaiCB] @c.MaHV - @c.NoiDung</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Học viên</label>
+                    <select name="maHV" class="form-select" required>
+                        <option value="">-- Chọn học viên --</option>
+                        @foreach (var hv in hocVien)
+                        {
+                            <option value="@hv.MaHV" selected="@(string.Equals(maHvChon, hv.MaHV, StringComparison.OrdinalIgnoreCase))">@hv.MaHV - @hv.HoTen (@hv.DonVi)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Hạn trả lời</label>
+                    <input type="date" name="hanTraLoi" value="@DateTime.Today.AddDays(7).ToString("yyyy-MM-dd")" class="form-control" required />
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Nội dung đề nghị thu thập, bổ sung</label>
+                    <textarea name="noiDung" rows="3" class="form-control" required placeholder="Đề nghị chi bộ / gia đình cung cấp bổ sung giấy tờ hoặc thông tin xác minh..."></textarea>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Tạo yêu cầu</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>

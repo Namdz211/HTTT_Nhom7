@@ -27,6 +27,7 @@
         @if (NguoiDung.DaDangNhap)
         {
             <div class="ms-auto d-flex align-items-center gap-3 text-white small flex-wrap">
+                <span id="trang-thai-mang" class="badge bg-success">Trực tuyến</span>
                 <span>
                     <strong>@NguoiDung.TenDangNhap</strong>
                     <span class="badge bg-light text-dark ms-1">@tenNhom</span>
@@ -102,6 +103,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/ngoaituyen.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

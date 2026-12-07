@@ -1,0 +1,24 @@
+@model YEUCAUDIEUCHINH
+@{
+    Layout = null;
+    var hv = (HOCVIEN)ViewBag.HocVien;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Phiếu đề nghị bổ sung hồ sơ #@Model.MaYC</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>@@media print { .no-print { display: none; } } body { font-family: "Times New Roman", serif; padding: 24px; }</style>
+</head>
+<body>
+    <div class="no-print mb-3"><button onclick="window.print()" class="btn btn-primary btn-sm">In phiếu đề nghị</button></div>
+    <div class="text-center mb-4">
+        <h4 class="text-uppercase fw-bold">Phiếu đề nghị thu thập, bổ sung thông tin hồ sơ</h4>
+        <p>Số phiếu: #@Model.MaYC | Ngày lập: @Model.NgayTao.ToString("dd/MM/yyyy") | Hạn trả lời: @(Model.HanTraLoi?.ToString("dd/MM/yyyy") ?? "—")</p>
+    </div>
+    <p><strong>Học viên:</strong> @hv.HoTen (@hv.MaHV) – Đơn vị: @hv.DonVi</p>
+    <p><strong>Nội dung đề nghị:</strong> @Model.NoiDungDeNghi</p>
+    <p><strong>Kết quả trả về:</strong> @(Model.KetQuaThuThap ?? "........................................................................")</p>
+</body>
+</html>

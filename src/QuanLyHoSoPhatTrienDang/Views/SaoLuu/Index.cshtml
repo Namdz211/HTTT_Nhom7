@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Sao lưu và phục hồi CSDL";
+    var cacTep = ViewBag.CacTep as List<TepSaoLuuThongTin> ?? [];
+    var lichSu = ViewBag.LichSu as List<SUKIENGIAMSAT> ?? [];
+}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <h4 class="mb-0">Sao lưu / Phục hồi cơ sở dữ liệu</h4>
+        <small class="text-muted">Thư mục sao lưu: <code>@ViewBag.ThuMuc</code></small>
+    </div>
+    <form asp-action="SaoLuuNgay" method="post"><button type="submit" class="btn btn-danger btn-sm">Sao lưu đầy đủ ngay</button></form>
+</div>
+
+<div class="alert alert-info small">
+    <strong>Lưu ý môi trường:</strong> SQL Server Express / LocalDB không hỗ trợ <code>BACKUP ... WITH ENCRYPTION</code> (đã ghi rõ trong <code>STATUS.md</code> và <code>MAU_THUAN.md</code>). Trên máy chủ sản xuất Standard/Enterprise sử dụng mẫu lệnh có mã hóa trong <code>db/saoluu.sql</code>.
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Các tệp sao lưu hiện có (@cacTep.Count)</div>
+            <table class="table table-sm mb-0 small">
+                <thead class="table-light"><tr><th>Tên tệp</th><th class="text-end">Dung lượng</th><th>Ngày tạo</th></tr></thead>
+                <tbody>
+                    @if (cacTep.Count == 0) { <tr><td colspan="3" class="text-center text-muted py-3">Chưa có tệp sao lưu nào.</td></tr> }
+                    @foreach (var t in cacTep)
+                    {
+                        <tr><td><code>@t.TenTep</code></td><td class="text-end">@((t.KichThuocByte / 1024.0 / 1024.0).ToString("0.00")) MB</td><td>@t.NgayTao.ToString("dd/MM/yyyy HH:mm")</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Nhật ký sự kiện sao lưu</div>
+            <table class="table table-sm mb-0 small">
+                <thead class="table-light"><tr><th>Thời gian</th><th>Người thực hiện</th><th>Mô tả</th></tr></thead>
+                <tbody>
+                    @if (lichSu.Count == 0) { <tr><td colspan="3" class="text-center text-muted py-3">Chưa có lịch sử sao lưu.</td></tr> }
+                    @foreach (var l in lichSu)
+                    {
+                        <tr><td>@l.ThoiGian?.ToString("dd/MM/yyyy HH:mm")</td><td><code>@l.MaND</code></td><td>@l.MoTa</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

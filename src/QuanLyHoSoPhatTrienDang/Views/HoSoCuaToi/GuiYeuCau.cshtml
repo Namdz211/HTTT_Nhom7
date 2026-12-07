@@ -1,0 +1,89 @@
+@model QuanLyHoSoPhatTrienDang.Models.GuiYeuCauDieuChinhViewModel
+@{
+    ViewData["Title"] = "Gửi yêu cầu điều chỉnh thông tin";
+    var lichSu = ViewBag.LichSu as List<QuanLyHoSoPhatTrienDang.Models.YEUCAUDIEUCHINH> ?? new();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Gửi yêu cầu điều chỉnh / đính chính dữ liệu</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay lại Hồ sơ của tôi</a>
+</div>
+
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light fw-bold">Phiếu đề nghị đính chính</div>
+            <div class="card-body">
+                <form asp-action="GuiYeuCau" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="MaHV" />
+                    <div class="mb-3">
+                        <label class="form-label">Mã học viên</label>
+                        <input class="form-control" value="@Model.MaHV" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="BangDuLieu" class="form-label">Bảng dữ liệu</label>
+                        <select asp-for="BangDuLieu" class="form-select">
+                            <option value="HOCVIEN">HOCVIEN (Thông tin học viên)</option>
+                            <option value="LYLICH">LYLICH (Lý lịch người xin vào Đảng)</option>
+                            <option value="DONXIN">DONXIN (Đơn xin vào Đảng)</option>
+                            <option value="GIAYCNBD">GIAYCNBD (Giấy chứng nhận bồi dưỡng)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="MaBanGhi" class="form-label">Mã bản ghi (VD: @Model.MaHV hoặc Số lý lịch)</label>
+                        <input asp-for="MaBanGhi" class="form-control" placeholder="VD: @Model.MaHV" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="TruongDuLieu" class="form-label">Trường dữ liệu cần sửa</label>
+                        <input asp-for="TruongDuLieu" class="form-control" placeholder="VD: HoTen, QueQuan, NoiO..." />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NoiDungDeNghi" class="form-label">Nội dung đề nghị điều chỉnh</label>
+                        <textarea asp-for="NoiDungDeNghi" class="form-control" rows="3" placeholder="Nêu rõ giá trị đúng và căn cứ đính chính"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Gửi yêu cầu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light fw-bold">Yêu cầu đã gửi gần đây</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Mã</th>
+                            <th>Bảng.Trường</th>
+                            <th>Đề nghị</th>
+                            <th>Trạng thái</th>
+                            <th>Lý do / Kết quả</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!lichSu.Any())
+                        {
+                            <tr><td colspan="5" class="text-center text-muted py-3">Chưa có yêu cầu nào.</td></tr>
+                        }
+                        @foreach (var item in lichSu)
+                        {
+                            <tr>
+                                <td>#@item.MaYC</td>
+                                <td><code>@item.BangDuLieu.@item.TruongDuLieu</code></td>
+                                <td>@item.NoiDungDeNghi</td>
+                                <td>
+                                    @(item.TrangThai == 0 ? "Chờ xử lý" : item.TrangThai == 1 ? "Đã đồng ý" : "Từ chối")
+                                </td>
+                                <td>@(item.LyDoTuChoi ?? item.KetQuaThuThap)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

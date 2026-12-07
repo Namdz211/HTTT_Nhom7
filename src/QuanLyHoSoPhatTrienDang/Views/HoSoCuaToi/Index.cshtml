@@ -1,0 +1,191 @@
+@model QuanLyHoSoPhatTrienDang.Models.HoSoCuaToiViewModel
+@{
+    ViewData["Title"] = "Hồ sơ của tôi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-1">Hồ sơ phát triển Đảng của tôi</h2>
+        <p class="text-muted mb-0">Thông tin cá nhân, kết quả rèn luyện và tiến độ hồ sơ (chế độ chỉ đọc — dữ liệu nhạy cảm được che theo quyền hạn).</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="TienTrinh" class="btn btn-outline-primary">Xem tiến trình 8 bước</a>
+        <a asp-action="GuiYeuCau" class="btn btn-primary">Gửi yêu cầu điều chỉnh</a>
+    </div>
+</div>
+
+@if (TempData["ThongBao"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-light fw-bold">1. Thông tin học viên</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Mã học viên</dt>
+                    <dd class="col-sm-8">@Model.HocVien.MaHV</dd>
+                    <dt class="col-sm-4">Họ và tên</dt>
+                    <dd class="col-sm-8">@Model.HocVien.HoTen</dd>
+                    <dt class="col-sm-4">Ngày sinh</dt>
+                    <dd class="col-sm-8">@Model.HocVien.NgaySinh.ToString("dd/MM/yyyy")</dd>
+                    <dt class="col-sm-4">Giới tính</dt>
+                    <dd class="col-sm-8">@Model.HocVien.GioiTinh</dd>
+                    <dt class="col-sm-4">Đơn vị / Lớp</dt>
+                    <dd class="col-sm-8">@Model.HocVien.DonVi / @Model.HocVien.Lop</dd>
+                    <dt class="col-sm-4">Ngày vào Đoàn</dt>
+                    <dd class="col-sm-8">@(Model.HocVien.NgayVaoDoan?.ToString("dd/MM/yyyy") ?? "Chưa có")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-light fw-bold">2. Tình trạng bồi dưỡng &amp; kết nạp</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Chứng nhận bồi dưỡng</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.GiayBoiDuong != null)
+                        {
+                            <span class="badge bg-success">Đã cấp (@Model.GiayBoiDuong.SoGiayCN)</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Chưa có</span>
+                        }
+                    </dd>
+                    <dt class="col-sm-5">Đơn xin vào Đảng</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.DonXin != null)
+                        {
+                            <span class="badge bg-info text-dark">Ngày làm đơn: @Model.DonXin.NgayLamDon.ToString("dd/MM/yyyy")</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Chưa nộp</span>
+                        }
+                    </dd>
+                    <dt class="col-sm-5">Lý lịch vào Đảng</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.LyLich != null)
+                        {
+                            <div>Số hiệu: <strong>@Model.LyLich.SoLyLich</strong></div>
+                            <small class="text-muted">Kết luận thẩm tra (đã che R*): @Model.LyLich.KetLuanThamTra</small>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Chưa khai</span>
+                        }
+                    </dd>
+                    <dt class="col-sm-5">Thông tin Đảng viên</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.DangVien != null)
+                        {
+                            <div>Chi bộ: <strong>@Model.DangVien.ChiBo</strong> (<span class="badge bg-danger">@(Model.DangVien.NgayChinhThuc.HasValue ? "Chính thức" : "Dự bị")</span>)</div>
+                            <div>Ngày vào Đảng: @(Model.DangVien.NgayVaoDang?.ToString("dd/MM/yyyy") ?? "-")</div>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Chưa kết nạp</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light fw-bold">3. Kết quả học tập và rèn luyện</div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-sm table-striped mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Năm học</th>
+                        <th>Học kỳ</th>
+                        <th>Điểm TB học kỳ</th>
+                        <th>Xếp loại học tập</th>
+                        <th>Xếp loại rèn luyện</th>
+                        <th>Khen thưởng</th>
+                        <th>Kỷ luật</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.KetQua.Any())
+                    {
+                        <tr><td colspan="7" class="text-center text-muted py-3">Chưa có kết quả học tập, rèn luyện.</td></tr>
+                    }
+                    @foreach (var kq in Model.KetQua)
+                    {
+                        <tr>
+                            <td>@kq.NamHoc</td>
+                            <td>@kq.HocKy</td>
+                            <td>@kq.DiemTB?.ToString("0.00")</td>
+                            <td>@kq.XepLoaiHT</td>
+                            <td>@kq.XepLoaiRL</td>
+                            <td>@kq.KhenThuong</td>
+                            <td>@(!string.IsNullOrWhiteSpace(kq.HinhThucKyLuat) ? "Có ghi nhận" : "Không")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center">
+        <span>4. Lịch sử yêu cầu điều chỉnh đã gửi</span>
+        <a asp-action="GuiYeuCau" class="btn btn-sm btn-outline-primary">+ Tạo yêu cầu mới</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã YC</th>
+                        <th>Bảng / Trường</th>
+                        <th>Nội dung đề nghị</th>
+                        <th>Ngày gửi</th>
+                        <th>Trạng thái</th>
+                        <th>Phản hồi / Kết quả</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.YeuCau.Any())
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-3">Bạn chưa gửi yêu cầu điều chỉnh nào.</td></tr>
+                    }
+                    @foreach (var yc in Model.YeuCau)
+                    {
+                        <tr>
+                            <td>#@yc.MaYC</td>
+                            <td><code>@yc.BangDuLieu.@yc.TruongDuLieu</code> (@yc.MaBanGhi)</td>
+                            <td>@yc.NoiDungDeNghi</td>
+                            <td>@yc.NgayTao.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @if (yc.TrangThai == 0)
+                                {
+                                    <span class="badge bg-warning text-dark">Chờ xử lý</span>
+                                }
+                                else if (yc.TrangThai == 1)
+                                {
+                                    <span class="badge bg-success">Đã cập nhật</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Từ chối</span>
+                                }
+                            </td>
+                            <td>@(yc.LyDoTuChoi ?? yc.KetQuaThuThap)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

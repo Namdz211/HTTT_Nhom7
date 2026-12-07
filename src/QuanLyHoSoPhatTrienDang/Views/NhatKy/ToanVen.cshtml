@@ -1,0 +1,60 @@
+@model ToanVenDuLieuViewModel
+@{
+    ViewData["Title"] = "Kiểm tra toàn vẹn dữ liệu";
+}
+<h4 class="mb-3">Kiểm tra toàn vẹn dữ liệu (Chuỗi băm &amp; MaKiemTra)</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">1. Chuỗi băm nhật ký thao tác (NHATKYTHAOTAC)</div>
+            <div class="card-body">
+                <p class="small text-muted">Kiểm tra liên kết <code>HashTruoc → HashDong = SHA-256(nội dung + HashTruoc)</code> toàn bảng, báo dòng đầu tiên sai lệch nếu bị sửa/xóa.</p>
+                <form asp-action="KiemTraChuoi" method="post">
+                    <button type="submit" class="btn btn-primary btn-sm">Kiểm tra chuỗi băm</button>
+                </form>
+                @if (Model.KetQuaChuoi != null)
+                {
+                    <div class="alert @(Model.KetQuaChuoi.ToanVen ? "alert-success" : "alert-danger") mt-3 mb-0">
+                        @if (Model.KetQuaChuoi.ToanVen)
+                        {
+                            <strong>Toàn vẹn!</strong> <span>Đã kiểm tra @Model.KetQuaChuoi.SoDongDaKiemTra dòng nhật ký.</span>
+                        }
+                        else
+                        {
+                            <strong>Phát hiện sai lệch tại dòng MaNK = @Model.KetQuaChuoi.MaNKSaiDauTien!</strong>
+                            <div>@Model.KetQuaChuoi.LyDo</div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">2. Mã kiểm tra 14 bảng giao dịch (MaKiemTra)</div>
+            <div class="card-body">
+                <p class="small text-muted">Tính lại SHA-256 trên các trường nghiệp vụ và đối chiếu với cột <code>MaKiemTra</code> của từng bản ghi.</p>
+                <form asp-action="KiemTraMaKiemTra" method="post">
+                    <button type="submit" class="btn btn-danger btn-sm">Quét toàn bộ 14 bảng</button>
+                </form>
+                @if (Model.KetQuaMaKiemTra != null)
+                {
+                    var tongSai = Model.KetQuaMaKiemTra.Values.Sum(v => v.Count);
+                    <div class="alert @(tongSai == 0 ? "alert-success" : "alert-danger") mt-3">
+                        @(tongSai == 0 ? "Tất cả 14 bảng giao dịch đều toàn vẹn!" : $"Phát hiện {tongSai} bản ghi sai lệch MaKiemTra.")
+                    </div>
+                    <table class="table table-sm mb-0 small">
+                        <thead><tr><th>Bảng</th><th>Kết quả</th></tr></thead>
+                        <tbody>
+                            @foreach (var kv in Model.KetQuaMaKiemTra)
+                            {
+                                <tr><td><code>@kv.Key</code></td><td>@(kv.Value.Count == 0 ? "Toàn vẹn" : $"Sai: {string.Join(", ", kv.Value)}")</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

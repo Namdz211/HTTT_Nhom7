@@ -1,0 +1,68 @@
+@model QuanLyHoSoPhatTrienDang.Services.TrangThaiHoSoKetQua
+@{
+    ViewData["Title"] = "Tiến trình phát triển Đảng";
+    var hv = ViewBag.HocVien as QuanLyHoSoPhatTrienDang.Models.HOCVIEN;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-1">Tiến trình phát triển Đảng (8 bước)</h2>
+        @if (hv != null)
+        {
+            <p class="text-muted mb-0">Học viên: <strong>@hv.HoTen</strong> (@hv.MaHV) — Trạng thái hiện tại: <span class="badge bg-primary">@Model.TrangThaiHienTai</span></p>
+        }
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay lại Hồ sơ của tôi</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="mb-3">
+            <div class="progress" style="height: 24px;">
+                @{
+                    var phanTram = (int)Math.Round(Model.BuocHienTai * 100.0 / 8.0);
+                }
+                <div class="progress-bar bg-success" role="progressbar" style="width: @phanTram%" aria-valuenow="@phanTram" aria-valuemin="0" aria-valuemax="100">
+                    Bước @Model.BuocHienTai / 8 (@phanTram%)
+                </div>
+            </div>
+        </div>
+
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 80px;">Bước</th>
+                    <th>Tên bước nghiệp vụ</th>
+                    <th style="width: 150px;">Tình trạng</th>
+                    <th style="width: 150px;">Ngày hoàn thành</th>
+                    <th>Ghi chú</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var moc in Model.CacMoc)
+                {
+                    <tr class="@(moc.DaHoanThanh ? "table-success" : (moc.Buoc == Model.BuocHienTai + 1 ? "table-warning" : ""))">
+                        <td class="text-center fw-bold">@moc.Buoc</td>
+                        <td>@moc.TenBuoc</td>
+                        <td>
+                            @if (moc.DaHoanThanh)
+                            {
+                                <span class="badge bg-success">Đã hoàn thành</span>
+                            }
+                            else if (moc.Buoc == Model.BuocHienTai + 1)
+                            {
+                                <span class="badge bg-warning text-dark">Đang thực hiện</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Chưa tới</span>
+                            }
+                        </td>
+                        <td>@(moc.NgayHoanThanh?.ToString("dd/MM/yyyy") ?? "-")</td>
+                        <td>@moc.GhiChu</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
