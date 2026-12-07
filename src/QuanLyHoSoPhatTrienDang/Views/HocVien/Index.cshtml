@@ -1,0 +1,111 @@
+@model TrangKetQua<HOCVIEN>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "Danh mục học viên";
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBQ01", HanhDongQuyen.Them);
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBQ01", HanhDongQuyen.Sua);
+    var duocXoa = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBQ01", HanhDongQuyen.Xoa);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="mb-0">Danh mục học viên (@Model.TongSo.ToString("N0"))</h4>
+    @if (duocThem)
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="NhapCsv" class="btn btn-outline-primary btn-sm">Nhập theo lô (CSV)</a>
+            <a asp-action="Tao" class="btn btn-danger btn-sm">+ Thêm học viên</a>
+        </div>
+    }
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small mb-1">Tìm theo mã, họ tên hoặc lớp</label>
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small mb-1">Đơn vị</label>
+            <select name="donVi" class="form-select form-select-sm">
+                <option value="">-- Tất cả trong phạm vi --</option>
+                @foreach (var dv in cacDonVi)
+                {
+                    <option value="@dv" selected="@(string.Equals((string?)ViewBag.DonVi, dv, StringComparison.OrdinalIgnoreCase))">@dv</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-1">
+            <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Tìm kiếm</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Đặt lại</a>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã HV</th>
+                    <th>Họ và tên</th>
+                    <th>Ngày sinh</th>
+                    <th>Giới tính</th>
+                    <th>Lớp</th>
+                    <th>Đơn vị</th>
+                    <th>Ngày vào Đoàn</th>
+                    @if (duocSua || duocXoa)
+                    {
+                        <th class="text-end">Thao tác</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var hv in Model.DanhSach)
+                {
+                    <tr>
+                        <td><code>@hv.MaHV</code></td>
+                        <td class="fw-semibold">@hv.HoTen</td>
+                        <td>@hv.NgaySinh.ToString("dd/MM/yyyy")</td>
+                        <td>@hv.GioiTinh</td>
+                        <td>@hv.Lop</td>
+                        <td>@hv.DonVi</td>
+                        <td>@(hv.NgayVaoDoan?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        @if (duocSua || duocXoa)
+                        {
+                            <td class="text-end">
+                                @if (duocSua)
+                                {
+                                    <a asp-action="Sua" asp-route-id="@hv.MaHV" class="btn btn-outline-primary btn-sm">Sửa</a>
+                                }
+                                @if (duocXoa)
+                                {
+                                    <form asp-action="Xoa" asp-route-id="@hv.MaHV" method="post" class="d-inline"
+                                          onsubmit="return confirm('Xác nhận xóa học viên @hv.MaHV?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
+                                    </form>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center small">
+        <span>Trang @Model.Trang / @Model.TongTrang</span>
+        <div class="btn-group btn-group-sm">
+            @if (Model.Trang > 1)
+            {
+                <a class="btn btn-outline-secondary" asp-action="Index" asp-route-trang="@(Model.Trang - 1)"
+                   asp-route-tuKhoa="@ViewBag.TuKhoa" asp-route-donVi="@ViewBag.DonVi">Trước</a>
+            }
+            @if (Model.Trang < Model.TongTrang)
+            {
+                <a class="btn btn-outline-secondary" asp-action="Index" asp-route-trang="@(Model.Trang + 1)"
+                   asp-route-tuKhoa="@ViewBag.TuKhoa" asp-route-donVi="@ViewBag.DonVi">Sau</a>
+            }
+        </div>
+    </div>
+</div>

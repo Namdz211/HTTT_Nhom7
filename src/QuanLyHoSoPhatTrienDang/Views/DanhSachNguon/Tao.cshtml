@@ -1,0 +1,104 @@
+@model LapDanhSachNguonViewModel
+@{
+    ViewData["Title"] = "1.2 Lập danh sách nguồn phát triển Đảng";
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+    var cacTieuChi = ViewBag.CacTieuChi as List<TIEUCHIXET> ?? [];
+}
+
+<h4 class="mb-3">1.2 Lập danh sách nguồn (Đề xuất từ tiêu chí)</h4>
+
+<form asp-action="Tao" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">Thông tin đợt xét & lọc ứng viên</div>
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-2">
+                    <label asp-for="SoDS" class="form-label"></label>
+                    <input asp-for="SoDS" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NgayLap" class="form-label"></label>
+                    <input asp-for="NgayLap" type="date" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NamHoc" class="form-label"></label>
+                    <input asp-for="NamHoc" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-1">
+                    <label asp-for="DotXet" class="form-label"></label>
+                    <input asp-for="DotXet" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="DonVi" class="form-label"></label>
+                    <select asp-for="DonVi" class="form-select form-select-sm">
+                        @foreach (var dv in cacDonVi)
+                        {
+                            <option value="@dv">@dv</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="MaTC" class="form-label"></label>
+                    <div class="input-group input-group-sm">
+                        <select asp-for="MaTC" class="form-select">
+                            @foreach (var tc in cacTieuChi)
+                            {
+                                <option value="@tc.MaTC">@tc.MaTC (@tc.NamHoc) - @tc.TenTieuChi</option>
+                            }
+                        </select>
+                        <button type="submit" name="hanhDong" value="Loc" class="btn btn-outline-primary">Lọc lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Ứng viên đạt tiêu chí và không còn kỷ luật (@Model.UngVien.Count học viên)</span>
+            <small class="text-muted">Hệ thống chỉ đề xuất thứ tự theo điểm; cán bộ tích chọn danh sách chính thức.</small>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width:40px">Chọn</th>
+                        <th>Mã HV</th>
+                        <th>Họ tên</th>
+                        <th>Lớp</th>
+                        <th>Điểm TB / NLCH / RL</th>
+                        <th>Đánh giá</th>
+                        <th>Đề xuất</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < Model.UngVien.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                <input class="form-check-input" asp-for="UngVien[i].Chon" />
+                                <input type="hidden" asp-for="UngVien[i].MaHV" />
+                                <input type="hidden" asp-for="UngVien[i].HoTen" />
+                                <input type="hidden" asp-for="UngVien[i].Lop" />
+                                <input type="hidden" asp-for="UngVien[i].DiemTB" />
+                                <input type="hidden" asp-for="UngVien[i].DiemNLCH" />
+                                <input type="hidden" asp-for="UngVien[i].XepLoaiRL" />
+                            </td>
+                            <td><code>@Model.UngVien[i].MaHV</code></td>
+                            <td class="fw-semibold">@Model.UngVien[i].HoTen</td>
+                            <td>@Model.UngVien[i].Lop</td>
+                            <td class="small">@Model.UngVien[i].DiemTB / @(Model.UngVien[i].DiemNLCH?.ToString("0.0") ?? "—") / @Model.UngVien[i].XepLoaiRL</td>
+                            <td><input asp-for="UngVien[i].DanhGia" class="form-control form-control-sm" /></td>
+                            <td><input asp-for="UngVien[i].DeXuat" class="form-control form-control-sm" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-white d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Lưu danh sách nguồn</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    </div>
+</form>

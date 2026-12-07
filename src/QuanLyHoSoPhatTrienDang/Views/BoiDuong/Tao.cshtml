@@ -1,0 +1,62 @@
+@model GIAYCNBD
+@{
+    ViewData["Title"] = "Ghi nhận giấy chứng nhận bồi dưỡng";
+    var ungVien = ViewBag.UngVien as List<HOCVIEN> ?? [];
+}
+
+<h4 class="mb-3">Ghi nhận kết quả bồi dưỡng nhận thức về Đảng</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="SoGiayCN" class="form-label"></label>
+                    <input asp-for="SoGiayCN" class="form-control" />
+                    <span asp-validation-for="SoGiayCN" class="text-danger small"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="MaHV" class="form-label">Học viên (đã nằm trong DS nguồn được thông qua)</label>
+                    <select asp-for="MaHV" class="form-select">
+                        <option value="">-- Chọn học viên --</option>
+                        @foreach (var hv in ungVien)
+                        {
+                            <option value="@hv.MaHV">@hv.MaHV - @hv.HoTen (@hv.Lop, @hv.DonVi)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="MaHV" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="TuNgay" class="form-label"></label>
+                    <input asp-for="TuNgay" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="DenNgay" class="form-label"></label>
+                    <input asp-for="DenNgay" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="NgayCap" class="form-label"></label>
+                    <input asp-for="NgayCap" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="XepLoai" class="form-label"></label>
+                    <select asp-for="XepLoai" class="form-select">
+                        <option value="Xuất sắc">Xuất sắc</option>
+                        <option value="Giỏi">Giỏi</option>
+                        <option value="Khá">Khá</option>
+                        <option value="Đạt">Đạt</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label asp-for="CoQuanCap" class="form-label"></label>
+                    <input asp-for="CoQuanCap" class="form-control" />
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu giấy chứng nhận</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

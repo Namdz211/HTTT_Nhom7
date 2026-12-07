@@ -1,0 +1,45 @@
+@model TIEUCHIXET
+@{
+    ViewData["Title"] = "Sửa tiêu chí xét";
+}
+<h4 class="mb-3">Cập nhật tiêu chí @Model.MaTC</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Sua" method="post">
+            <input type="hidden" asp-for="MaTC" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="NamHoc" class="form-label"></label>
+                    <input asp-for="NamHoc" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="NguongGiaTri" class="form-label"></label>
+                    <input asp-for="NguongGiaTri" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="HieuLucTu" class="form-label"></label>
+                    <input asp-for="HieuLucTu" type="date" class="form-control" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="TenTieuChi" class="form-label"></label>
+                    <input asp-for="TenTieuChi" class="form-control" />
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="BieuThuc" class="form-label"></label>
+                    <input asp-for="BieuThuc" class="form-control" />
+                    <span asp-validation-for="BieuThuc" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="VanBanCanCu" class="form-label"></label>
+                    <input asp-for="VanBanCanCu" class="form-control" />
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu thay đổi</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

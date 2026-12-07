@@ -19,14 +19,14 @@ public static class ThucDonHeThong
         new("HT01", "Tài khoản cá nhân", "Đổi mật khẩu", "TaiKhoan", "DoiMatKhau", true),
 
         // 2. Cán bộ quản lý học viên (CBQ)
-        new("CBQ01", "Quản lý học viên & Nguồn", "Danh mục học viên", "Home", "DangXayDung"),
-        new("CBQ02", "Quản lý học viên & Nguồn", "1.1 Kết quả học tập, rèn luyện", "Home", "DangXayDung"),
-        new("CBQ03", "Quản lý học viên & Nguồn", "1.2 Lập danh sách nguồn PTĐ", "Home", "DangXayDung"),
-        new("CBQ04", "Quản lý học viên & Nguồn", "1.4 Bồi dưỡng nhận thức về Đảng", "Home", "DangXayDung"),
+        new("CBQ01", "Quản lý học viên & Nguồn", "Danh mục học viên", "HocVien", "Index", true),
+        new("CBQ02", "Quản lý học viên & Nguồn", "1.1 Kết quả học tập, rèn luyện", "KetQuaHocTap", "Index", true),
+        new("CBQ03", "Quản lý học viên & Nguồn", "1.2 Lập danh sách nguồn PTĐ", "DanhSachNguon", "Index", true),
+        new("CBQ04", "Quản lý học viên & Nguồn", "1.4 Bồi dưỡng nhận thức về Đảng", "BoiDuong", "Index", true),
 
         // 3. Chi ủy (CUY)
-        new("CUY01", "Công tác Chi ủy", "Danh mục đảng viên", "Home", "DangXayDung"),
-        new("CUY02", "Công tác Chi ủy", "1.3 Xét thông qua DS nguồn", "Home", "DangXayDung"),
+        new("CUY01", "Công tác Chi ủy", "Danh mục đảng viên", "DangVien", "Index", true),
+        new("CUY02", "Công tác Chi ủy", "1.3 Xét thông qua DS nguồn", "DanhSachNguon", "Index", true),
         new("CUY03", "Công tác Chi ủy", "1.5 Tiếp nhận đơn xin vào Đảng", "Home", "DangXayDung"),
         new("CUY04", "Công tác Chi ủy", "1.6 Tiếp nhận lý lịch", "Home", "DangXayDung"),
         new("CUY05", "Công tác Chi ủy", "1.7 NQ giới thiệu đoàn viên ưu tú", "Home", "DangXayDung"),
@@ -40,7 +40,7 @@ public static class ThucDonHeThong
         new("CUY13", "Công tác Chi ủy", "3.4 NQ chi bộ công nhận chính thức", "Home", "DangXayDung"),
 
         // 4. Cán bộ tổ chức (CBT)
-        new("CBT01", "Cán bộ tổ chức & Thẩm tra", "Tiêu chí xét theo đợt", "Home", "DangXayDung"),
+        new("CBT01", "Cán bộ tổ chức & Thẩm tra", "Tiêu chí xét theo đợt", "TieuChi", "Index", true),
         new("CBT02", "Cán bộ tổ chức & Thẩm tra", "2.1 Phiếu thẩm tra xác minh", "Home", "DangXayDung"),
         new("CBT03", "Cán bộ tổ chức & Thẩm tra", "2.2 Kết luận thẩm tra lý lịch", "Home", "DangXayDung"),
         new("CBT04", "Cán bộ tổ chức & Thẩm tra", "2.5 Thẩm định hồ sơ kết nạp", "Home", "DangXayDung"),

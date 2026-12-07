@@ -1,0 +1,52 @@
+@model KetQuaHtrlViewModel
+@{
+    ViewData["Title"] = "Cập nhật kết quả học tập, rèn luyện";
+}
+
+<h4 class="mb-3">Cập nhật kết quả: @Model.MaHV – @Model.HoTen (@Model.NamHoc, HK @Model.HocKy)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Sua" method="post">
+            <input type="hidden" asp-for="MaHV" />
+            <input type="hidden" asp-for="NamHoc" />
+            <input type="hidden" asp-for="HocKy" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label asp-for="DiemTB" class="form-label"></label>
+                    <input asp-for="DiemTB" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="DiemNLCH" class="form-label"></label>
+                    <input asp-for="DiemNLCH" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="XepLoaiRL" class="form-label"></label>
+                    <select asp-for="XepLoaiRL" class="form-select">
+                        <option value="Tốt">Tốt</option>
+                        <option value="Khá">Khá</option>
+                        <option value="Trung bình">Trung bình</option>
+                        <option value="Yếu">Yếu</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="KhenThuong" class="form-label"></label>
+                    <input asp-for="KhenThuong" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="HinhThucKyLuat" class="form-label"></label>
+                    <input asp-for="HinhThucKyLuat" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="NgayHetKyLuat" class="form-label"></label>
+                    <input asp-for="NgayHetKyLuat" type="date" class="form-control" />
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu cập nhật</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

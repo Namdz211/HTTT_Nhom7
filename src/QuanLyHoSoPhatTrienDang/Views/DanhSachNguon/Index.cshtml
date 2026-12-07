@@ -1,0 +1,100 @@
+@model List<DSNGUON>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "Danh sách nguồn phát triển Đảng";
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+    var duocLap = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBQ03", HanhDongQuyen.Them);
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY02", HanhDongQuyen.Duyet);
+    var duocXoa = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBQ03", HanhDongQuyen.Xoa);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="mb-0">1.2 – 1.3 Danh sách nguồn phát triển Đảng</h4>
+    @if (duocLap)
+    {
+        <a asp-action="Tao" class="btn btn-danger btn-sm">+ Lập danh sách nguồn (Đề xuất tự động)</a>
+    }
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Năm học</label>
+            <input type="text" name="namHoc" value="@ViewBag.NamHoc" class="form-control form-control-sm" placeholder="2025-2026" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small mb-1">Đơn vị</label>
+            <select name="donVi" class="form-select form-select-sm">
+                <option value="">-- Tất cả trong phạm vi --</option>
+                @foreach (var dv in cacDonVi)
+                {
+                    <option value="@dv" selected="@(string.Equals((string?)ViewBag.DonVi, dv, StringComparison.OrdinalIgnoreCase))">@dv</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-1">
+            <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Lọc</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa lọc</a>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Số DS</th>
+                    <th>Đơn vị</th>
+                    <th>Năm học / Đợt</th>
+                    <th>Ngày lập</th>
+                    <th>Ngày thông qua</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-3">Chưa có danh sách nguồn nào.</td></tr>
+                }
+                @foreach (var ds in Model)
+                {
+                    <tr>
+                        <td><code>@ds.SoDS</code></td>
+                        <td class="fw-semibold">@ds.DonVi</td>
+                        <td>@ds.NamHoc (Đợt @(ds.DotXet ?? 1))</td>
+                        <td>@ds.NgayLap.ToString("dd/MM/yyyy")</td>
+                        <td>@(ds.NgayThongQua?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>
+                            @if (ds.TrangThaiDuyet == TrangThaiDuyet.DaDuyet)
+                            {
+                                <span class="badge bg-success">Đã thông qua – khóa</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-primary">@TrangThaiDuyet.Ten(ds.TrangThaiDuyet)</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="ChiTiet" asp-route-id="@ds.SoDS" class="btn btn-outline-secondary btn-sm">Chi tiết</a>
+                            <a asp-action="InThongBao" asp-route-id="@ds.SoDS" class="btn btn-outline-dark btn-sm" target="_blank">In thông báo</a>
+                            @if (duocDuyet && ds.TrangThaiDuyet != TrangThaiDuyet.DaDuyet)
+                            {
+                                <a asp-action="XetThongQua" asp-route-id="@ds.SoDS" class="btn btn-success btn-sm">1.3 Thông qua</a>
+                            }
+                            @if (duocXoa && ds.TrangThaiDuyet != TrangThaiDuyet.DaDuyet)
+                            {
+                                <form asp-action="Xoa" asp-route-id="@ds.SoDS" method="post" class="d-inline"
+                                      onsubmit="return confirm('Xóa danh sách @ds.SoDS?');">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

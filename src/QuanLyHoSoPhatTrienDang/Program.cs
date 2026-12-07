@@ -42,6 +42,15 @@ builder.Services.AddScoped<XacThucService>();
 builder.Services.AddScoped<PhanQuyenService>();
 builder.Services.AddScoped<PhamViService>();
 
+// Dịch vụ danh mục & nguồn phát triển Đảng (Bước 4 & 5)
+builder.Services.AddScoped<NhapLoCsvService>();
+builder.Services.AddScoped<HocVienService>();
+builder.Services.AddScoped<DangVienService>();
+builder.Services.AddScoped<XepLoaiService>();
+builder.Services.AddScoped<KetQuaHocTapService>();
+builder.Services.AddScoped<DeXuatNguonService>();
+builder.Services.AddScoped<BoiDuongService>();
+
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {

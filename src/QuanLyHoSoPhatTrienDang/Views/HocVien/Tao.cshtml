@@ -1,0 +1,60 @@
+@model HOCVIEN
+@{
+    ViewData["Title"] = "Thêm học viên";
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+}
+
+<h4 class="mb-3">Thêm học viên mới</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label asp-for="MaHV" class="form-label"></label>
+                    <input asp-for="MaHV" class="form-control" placeholder="Vd: HV003001" />
+                    <span asp-validation-for="MaHV" class="text-danger small"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="HoTen" class="form-label"></label>
+                    <input asp-for="HoTen" class="form-control" />
+                    <span asp-validation-for="HoTen" class="text-danger small"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NgaySinh" class="form-label"></label>
+                    <input asp-for="NgaySinh" type="date" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="GioiTinh" class="form-label"></label>
+                    <select asp-for="GioiTinh" class="form-select">
+                        <option value="Nam">Nam</option>
+                        <option value="Nữ">Nữ</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Lop" class="form-label"></label>
+                    <input asp-for="Lop" class="form-control" placeholder="Vd: K62-L01" />
+                    <span asp-validation-for="Lop" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="DonVi" class="form-label"></label>
+                    <select asp-for="DonVi" class="form-select">
+                        @foreach (var dv in cacDonVi)
+                        {
+                            <option value="@dv">@dv</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="NgayVaoDoan" class="form-label"></label>
+                    <input asp-for="NgayVaoDoan" type="date" class="form-control" />
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu học viên</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

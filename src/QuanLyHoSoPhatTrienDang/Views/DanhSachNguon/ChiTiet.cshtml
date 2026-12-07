@@ -1,0 +1,91 @@
+@model List<(CT_DSNGUON Ct, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    var ds = (DSNGUON)ViewBag.DanhSach;
+    ViewData["Title"] = $"Chi tiết DS nguồn {ds.SoDS}";
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBQ03", HanhDongQuyen.Sua) && ds.TrangThaiDuyet != TrangThaiDuyet.DaDuyet;
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY02", HanhDongQuyen.Duyet) && ds.TrangThaiDuyet != TrangThaiDuyet.DaDuyet;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <h4 class="mb-0">Danh sách nguồn: @ds.SoDS</h4>
+        <small class="text-muted">Đơn vị: @ds.DonVi | Năm học: @ds.NamHoc (Đợt @ds.DotXet) | Trạng thái: @TrangThaiDuyet.Ten(ds.TrangThaiDuyet)</small>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="InThongBao" asp-route-id="@ds.SoDS" class="btn btn-outline-dark btn-sm" target="_blank">In thông báo</a>
+        @if (duocDuyet)
+        {
+            <a asp-action="XetThongQua" asp-route-id="@ds.SoDS" class="btn btn-success btn-sm">1.3 Chi ủy xét thông qua</a>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Quay lại</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(ds.YKienChiBo))
+{
+    <div class="alert alert-success">
+        <strong>Ý kiến chi bộ (@ds.NgayThongQua?.ToString("dd/MM/yyyy")):</strong> @ds.YKienChiBo
+    </div>
+}
+
+<form asp-action="CapNhatChiTiet" method="post" class="card shadow-sm">
+    <input type="hidden" name="soDS" value="@ds.SoDS" />
+    <input type="hidden" name="soPhienBan" value="@ds.SoPhienBan" />
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>STT</th>
+                    <th>Mã HV</th>
+                    <th>Họ và tên</th>
+                    <th>Lớp</th>
+                    <th>Đánh giá của CBQL</th>
+                    <th>Đề xuất</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.Count; i++)
+                {
+                    var item = Model[i];
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td>
+                            <code>@item.Hv.MaHV</code>
+                            <input type="hidden" name="chiTiet[@i].MaHV" value="@item.Hv.MaHV" />
+                        </td>
+                        <td class="fw-semibold">@item.Hv.HoTen</td>
+                        <td>@item.Hv.Lop</td>
+                        <td>
+                            @if (duocSua)
+                            {
+                                <input name="chiTiet[@i].DanhGia" value="@item.Ct.DanhGia" class="form-control form-control-sm" />
+                            }
+                            else
+                            {
+                                @item.Ct.DanhGia
+                            }
+                        </td>
+                        <td>
+                            @if (duocSua)
+                            {
+                                <input name="chiTiet[@i].DeXuat" value="@item.Ct.DeXuat" class="form-control form-control-sm" />
+                            }
+                            else
+                            {
+                                @item.Ct.DeXuat
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (duocSua)
+    {
+        <div class="card-footer bg-white">
+            <button type="submit" class="btn btn-primary btn-sm">Lưu cập nhật chi tiết</button>
+        </div>
+    }
+</form>

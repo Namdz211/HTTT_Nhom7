@@ -1,0 +1,48 @@
+@model GIAYCNBD
+@{
+    ViewData["Title"] = $"Sửa giấy CNBD {Model.SoGiayCN}";
+}
+
+<h4 class="mb-3">Cập nhật giấy chứng nhận @Model.SoGiayCN (Học viên @Model.MaHV)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Sua" method="post">
+            <input type="hidden" asp-for="SoGiayCN" />
+            <input type="hidden" asp-for="MaHV" />
+            <input type="hidden" asp-for="SoPhienBan" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label asp-for="TuNgay" class="form-label"></label>
+                    <input asp-for="TuNgay" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="DenNgay" class="form-label"></label>
+                    <input asp-for="DenNgay" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="NgayCap" class="form-label"></label>
+                    <input asp-for="NgayCap" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="XepLoai" class="form-label"></label>
+                    <select asp-for="XepLoai" class="form-select">
+                        <option value="Xuất sắc">Xuất sắc</option>
+                        <option value="Giỏi">Giỏi</option>
+                        <option value="Khá">Khá</option>
+                        <option value="Đạt">Đạt</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label asp-for="CoQuanCap" class="form-label"></label>
+                    <input asp-for="CoQuanCap" class="form-control" />
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu thay đổi</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

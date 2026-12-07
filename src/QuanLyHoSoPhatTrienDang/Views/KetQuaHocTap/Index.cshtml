@@ -1,0 +1,130 @@
+@model TrangKetQua<KetQuaHtrlDong>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "1.1 Kết quả học tập, rèn luyện";
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBQ02", HanhDongQuyen.Them);
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBQ02", HanhDongQuyen.Sua);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="mb-0">1.1 Kết quả học tập, rèn luyện (@Model.TongSo.ToString("N0"))</h4>
+    @if (duocThem)
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="NhapCsv" class="btn btn-outline-primary btn-sm">Nhập từ phiếu điểm (CSV)</a>
+            <a asp-action="Tao" class="btn btn-danger btn-sm">+ Nhập kết quả</a>
+        </div>
+    }
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Mã HV / Họ tên</label>
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small mb-1">Năm học</label>
+            <input type="text" name="namHoc" value="@ViewBag.NamHoc" class="form-control form-control-sm" placeholder="2025-2026" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small mb-1">Học kỳ</label>
+            <select name="hocKy" class="form-select form-select-sm">
+                <option value="">-- Cả 2 --</option>
+                <option value="1" selected="@((byte?)ViewBag.HocKy == 1)">Học kỳ 1</option>
+                <option value="2" selected="@((byte?)ViewBag.HocKy == 2)">Học kỳ 2</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Đơn vị</label>
+            <select name="donVi" class="form-select form-select-sm">
+                <option value="">-- Tất cả trong phạm vi --</option>
+                @foreach (var dv in cacDonVi)
+                {
+                    <option value="@dv" selected="@(string.Equals((string?)ViewBag.DonVi, dv, StringComparison.OrdinalIgnoreCase))">@dv</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-1">
+            <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Lọc</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa</a>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã HV</th>
+                    <th>Họ tên</th>
+                    <th>Đơn vị</th>
+                    <th>Năm học / HK</th>
+                    <th>Điểm TB</th>
+                    <th>XL Học tập</th>
+                    <th>XL Rèn luyện</th>
+                    <th>Điểm NLCH</th>
+                    <th>Kỷ luật (đã giải mã)</th>
+                    @if (duocSua)
+                    {
+                        <th class="text-end">Thao tác</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.DanhSach)
+                {
+                    <tr>
+                        <td><code>@r.MaHV</code></td>
+                        <td class="fw-semibold">@r.HoTen</td>
+                        <td>@r.DonVi</td>
+                        <td>@r.NamHoc (HK @r.HocKy)</td>
+                        <td>@r.DiemTB?.ToString("0.00")</td>
+                        <td>@r.XepLoaiHT</td>
+                        <td>@r.XepLoaiRL</td>
+                        <td>@(r.DiemNLCH?.ToString("0.0") ?? "—") <span class="text-muted small">@r.XepLoaiNLCH</span></td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(r.HinhThucKyLuat) || r.NgayHetKyLuat.HasValue)
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    @(r.HinhThucKyLuat ?? "Có kỷ luật") @(r.NgayHetKyLuat.HasValue ? $"(đến {r.NgayHetKyLuat:dd/MM/yyyy})" : "")
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                        @if (duocSua)
+                        {
+                            <td class="text-end">
+                                <a asp-action="Sua" asp-route-maHV="@r.MaHV" asp-route-namHoc="@r.NamHoc" asp-route-hocKy="@r.HocKy"
+                                   class="btn btn-outline-primary btn-sm">Sửa / NLCH</a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center small">
+        <span>Trang @Model.Trang / @Model.TongTrang</span>
+        <div class="btn-group btn-group-sm">
+            @if (Model.Trang > 1)
+            {
+                <a class="btn btn-outline-secondary" asp-action="Index" asp-route-trang="@(Model.Trang - 1)"
+                   asp-route-tuKhoa="@ViewBag.TuKhoa" asp-route-namHoc="@ViewBag.NamHoc"
+                   asp-route-hocKy="@ViewBag.HocKy" asp-route-donVi="@ViewBag.DonVi">Trước</a>
+            }
+            @if (Model.Trang < Model.TongTrang)
+            {
+                <a class="btn btn-outline-secondary" asp-action="Index" asp-route-trang="@(Model.Trang + 1)"
+                   asp-route-tuKhoa="@ViewBag.TuKhoa" asp-route-namHoc="@ViewBag.NamHoc"
+                   asp-route-hocKy="@ViewBag.HocKy" asp-route-donVi="@ViewBag.DonVi">Sau</a>
+            }
+        </div>
+    </div>
+</div>

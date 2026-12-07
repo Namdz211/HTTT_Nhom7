@@ -1,0 +1,128 @@
+@model TrangKetQua<DANGVIEN>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "Danh mục đảng viên";
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY01", HanhDongQuyen.Them);
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY01", HanhDongQuyen.Sua);
+    var duocXoa = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY01", HanhDongQuyen.Xoa);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="mb-0">Danh mục đảng viên (@Model.TongSo.ToString("N0"))</h4>
+    @if (duocThem)
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="NhapCsv" class="btn btn-outline-primary btn-sm">Nhập theo lô (CSV)</a>
+            <a asp-action="Tao" class="btn btn-danger btn-sm">+ Thêm đảng viên</a>
+        </div>
+    }
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small mb-1">Tìm theo mã, họ tên, chức vụ</label>
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Chi bộ / Đơn vị</label>
+            <select name="chiBo" class="form-select form-select-sm">
+                <option value="">-- Tất cả trong phạm vi --</option>
+                @foreach (var dv in cacDonVi)
+                {
+                    <option value="@dv" selected="@(string.Equals((string?)ViewBag.ChiBo, dv, StringComparison.OrdinalIgnoreCase))">@dv</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small mb-1">Phân loại</label>
+            <select name="loai" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="ChinhThuc" selected="@((string?)ViewBag.Loai == "ChinhThuc")">Chính thức</option>
+                <option value="DuBi" selected="@((string?)ViewBag.Loai == "DuBi")">Dự bị</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-1">
+            <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Tìm kiếm</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Đặt lại</a>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã ĐV</th>
+                    <th>Họ và tên</th>
+                    <th>Chức vụ</th>
+                    <th>Chi bộ</th>
+                    <th>Ngày vào Đảng</th>
+                    <th>Ngày chính thức</th>
+                    <th>Mã HV</th>
+                    @if (duocSua || duocXoa)
+                    {
+                        <th class="text-end">Thao tác</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dv in Model.DanhSach)
+                {
+                    <tr>
+                        <td><code>@dv.MaDV</code></td>
+                        <td class="fw-semibold">@dv.HoTen</td>
+                        <td>@(dv.ChucVu ?? "—")</td>
+                        <td>@dv.ChiBo</td>
+                        <td>@(dv.NgayVaoDang?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>
+                            @if (dv.NgayChinhThuc.HasValue)
+                            {
+                                <span>@dv.NgayChinhThuc.Value.ToString("dd/MM/yyyy")</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Dự bị</span>
+                            }
+                        </td>
+                        <td>@(dv.MaHV ?? "—")</td>
+                        @if (duocSua || duocXoa)
+                        {
+                            <td class="text-end">
+                                @if (duocSua)
+                                {
+                                    <a asp-action="Sua" asp-route-id="@dv.MaDV" class="btn btn-outline-primary btn-sm">Sửa</a>
+                                }
+                                @if (duocXoa)
+                                {
+                                    <form asp-action="Xoa" asp-route-id="@dv.MaDV" method="post" class="d-inline"
+                                          onsubmit="return confirm('Xác nhận xóa đảng viên @dv.MaDV?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
+                                    </form>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center small">
+        <span>Trang @Model.Trang / @Model.TongTrang</span>
+        <div class="btn-group btn-group-sm">
+            @if (Model.Trang > 1)
+            {
+                <a class="btn btn-outline-secondary" asp-action="Index" asp-route-trang="@(Model.Trang - 1)"
+                   asp-route-tuKhoa="@ViewBag.TuKhoa" asp-route-chiBo="@ViewBag.ChiBo" asp-route-loai="@ViewBag.Loai">Trước</a>
+            }
+            @if (Model.Trang < Model.TongTrang)
+            {
+                <a class="btn btn-outline-secondary" asp-action="Index" asp-route-trang="@(Model.Trang + 1)"
+                   asp-route-tuKhoa="@ViewBag.TuKhoa" asp-route-chiBo="@ViewBag.ChiBo" asp-route-loai="@ViewBag.Loai">Sau</a>
+            }
+        </div>
+    </div>
+</div>

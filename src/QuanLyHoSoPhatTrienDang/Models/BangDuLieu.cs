@@ -1690,7 +1690,7 @@ public partial class TIEUCHIXET
 
     [StringLength(200, ErrorMessage = "{0} tối đa {1} ký tự")]
     [Display(Name = "Biểu thức kiểm tra (vd: DiemTB >= x AND DiemNLCH >= y AND XepLoaiRL = 'Tốt')")]
-    [Column(TypeName = "varchar(200)")]
+    [Column(TypeName = "nvarchar(200)")]
     public string? BieuThuc { get; set; }
 
     [Display(Name = "Ngưỡng do cấp có thẩm quyền ban hành")]

@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Nhập đảng viên theo lô (CSV)";
+    var kq = ViewBag.KetQua as KetQuaNhapLo;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Nhập danh sách đảng viên từ tệp CSV</h4>
+    <a asp-action="TaiMauCsv" class="btn btn-outline-secondary btn-sm">Tải tệp CSV mẫu</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <p class="small text-muted">
+            Cột theo thứ tự: <code>MaDV,HoTen,ChucVu,ChiBo,NgayVaoDang,NgayChinhThuc,MaHV</code> (UTF-8).
+        </p>
+        <form asp-action="NhapCsv" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+            <div class="row g-2 align-items-center">
+                <div class="col-md-6">
+                    <input type="file" name="tepCsv" accept=".csv" class="form-control" required />
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-danger">Tải lên và nhập</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (kq != null)
+{
+    <div class="card shadow-sm">
+        <div class="card-header bg-white fw-semibold">
+            Kết quả: Tổng @kq.TongDong dòng | Thành công: <span class="text-success">@kq.ThanhCong</span> | Lỗi: <span class="text-danger">@kq.SoLoi</span>
+        </div>
+        @if (kq.LoiDong.Count > 0)
+        {
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead class="table-light"><tr><th>Dòng</th><th>Chi tiết lỗi</th></tr></thead>
+                    <tbody>
+                        @foreach (var l in kq.LoiDong)
+                        {
+                            <tr><td class="fw-semibold text-danger">Dòng @l.SoDong</td><td>@l.NoiDungLoi</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+}

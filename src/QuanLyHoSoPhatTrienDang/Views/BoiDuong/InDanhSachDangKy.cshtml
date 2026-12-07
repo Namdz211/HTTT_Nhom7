@@ -1,0 +1,43 @@
+@model List<HOCVIEN>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Danh sách đăng ký học bồi dưỡng nhận thức về Đảng</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        @@media print { .no-print { display: none; } }
+        body { font-family: "Times New Roman", serif; padding: 24px; }
+    </style>
+</head>
+<body>
+    <div class="no-print mb-3">
+        <button onclick="window.print()" class="btn btn-primary btn-sm">In danh sách</button>
+    </div>
+    <div class="text-center mb-4">
+        <h4 class="text-uppercase fw-bold">Danh sách đăng ký học lớp bồi dưỡng nhận thức về Đảng</h4>
+        <p>Ngày lập: @DateTime.Today.ToString("dd/MM/yyyy")</p>
+    </div>
+    <table class="table table-bordered table-sm">
+        <thead>
+            <tr><th>STT</th><th>Mã HV</th><th>Họ và tên</th><th>Ngày sinh</th><th>Lớp</th><th>Đơn vị</th></tr>
+        </thead>
+        <tbody>
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@Model[i].MaHV</td>
+                    <td>@Model[i].HoTen</td>
+                    <td>@Model[i].NgaySinh.ToString("dd/MM/yyyy")</td>
+                    <td>@Model[i].Lop</td>
+                    <td>@Model[i].DonVi</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

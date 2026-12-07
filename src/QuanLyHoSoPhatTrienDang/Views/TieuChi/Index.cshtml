@@ -1,0 +1,69 @@
+@model List<TIEUCHIXET>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "Tiêu chí xét nguồn theo đợt";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT01", HanhDongQuyen.Them);
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT01", HanhDongQuyen.Sua);
+    var duocXoa = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT01", HanhDongQuyen.Xoa);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Tiêu chí xét nguồn phát triển Đảng</h4>
+    @if (duocThem)
+    {
+        <a asp-action="Tao" class="btn btn-danger btn-sm">+ Thêm tiêu chí</a>
+    }
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã TC</th>
+                    <th>Năm học</th>
+                    <th>Nội dung tiêu chí</th>
+                    <th>Biểu thức kiểm tra</th>
+                    <th>Ngưỡng</th>
+                    <th>Văn bản căn cứ</th>
+                    <th>Hiệu lực từ</th>
+                    @if (duocSua || duocXoa)
+                    {
+                        <th class="text-end">Thao tác</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tc in Model)
+                {
+                    <tr>
+                        <td><code>@tc.MaTC</code></td>
+                        <td>@tc.NamHoc</td>
+                        <td>@tc.TenTieuChi</td>
+                        <td><code>@tc.BieuThuc</code></td>
+                        <td>@(tc.NguongGiaTri?.ToString("0.00") ?? "—")</td>
+                        <td>@tc.VanBanCanCu</td>
+                        <td>@(tc.HieuLucTu?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        @if (duocSua || duocXoa)
+                        {
+                            <td class="text-end">
+                                @if (duocSua)
+                                {
+                                    <a asp-action="Sua" asp-route-id="@tc.MaTC" class="btn btn-outline-primary btn-sm">Sửa</a>
+                                }
+                                @if (duocXoa)
+                                {
+                                    <form asp-action="Xoa" asp-route-id="@tc.MaTC" method="post" class="d-inline"
+                                          onsubmit="return confirm('Xóa tiêu chí @tc.MaTC?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
+                                    </form>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

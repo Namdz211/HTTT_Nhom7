@@ -1,7 +1,7 @@
 # STATUS.md – Bảng đối chiếu chức năng – mô đun – trạng thái (theo cột của Bảng 11)
 
 Mỗi ô chỉ ghi **Đầy đủ / Một phần / Chưa làm** kèm lý do. "Đầy đủ" chỉ khi có test chạy xanh hoặc đã chạy tay được.
-Cập nhật: Bước 3 (07/12/2026).
+Cập nhật: Bước 5 (07/12/2026).
 
 ## Bảng 11 – theo mô đun
 
@@ -9,8 +9,8 @@ Cập nhật: Bước 3 (07/12/2026).
 |---|---|---|---|---|---|
 | 1. Đăng nhập – tài khoản | Đăng nhập, Đăng xuất, Đổi mật khẩu; Quản lý tài khoản, Lịch sử đăng nhập | NGUOIDUNG, LICHSUDANGNHAP | Đầy đủ: PBKDF2, khóa sau 5 lần sai, cookie HttpOnly 20 phút, chống CSRF, ghi LICHSUDANGNHAP & NHATKYTHAOTAC | Đầy đủ: `TaiKhoan`, `QuanTriTaiKhoan`, `LichSuDangNhap`, `_Layout` | Đã kiểm thử xanh (Bước 3) |
 | 2. Phân quyền | Phân quyền | NHOMNGUOIDUNG, QUYEN, PHANQUYEN | Đầy đủ: 5 nhóm, 44 quyền, bộ lọc `[Quyen]`, `PhamViService` lọc theo `PhamViDonVi` | Đầy đủ: `PhanQuyen` ma trận nhóm × quyền + thực đơn động theo nhóm | Đã kiểm thử 403 & lọc đơn vị (Bước 3) |
-| 3. Danh mục học viên, đảng viên | Danh mục học viên, Danh mục đảng viên | HOCVIEN, DANGVIEN | Một phần: bảng + 3.000 HV, 400 ĐV giả lập; chưa có xử lý | Chưa làm | Bước 4 |
-| 4. Nguồn phát triển Đảng | 1.1, 1.2, 1.3, 1.4 | KETQUAHTRL, DSNGUON, CT_DSNGUON, GIAYCNBD, TIEUCHIXET | Một phần: bảng, 12.000 dòng KETQUAHTRL, tiêu chí mẫu, trigger khóa; chưa có xử lý | Chưa làm | Bước 5 |
+| 3. Danh mục học viên, đảng viên | Danh mục học viên, Danh mục đảng viên | HOCVIEN, DANGVIEN | Đầy đủ: CRUD, lọc phạm vi đơn vị, nhập CSV báo lỗi từng dòng, chặn xóa HV đã có hồ sơ | Đầy đủ: `HocVien`, `DangVien` (tìm kiếm, phân trang, nhập CSV) | Đã kiểm thử xanh (Bước 4) |
+| 4. Nguồn phát triển Đảng | 1.1, 1.2, 1.3, 1.4 | KETQUAHTRL, DSNGUON, CT_DSNGUON, GIAYCNBD, TIEUCHIXET | Đầy đủ: `XepLoaiService`, `BieuThucTieuChi` an toàn, mã hóa `HinhThucKyLuat`, loại HV còn kỷ luật, duyệt 1.3 khóa DS, 1.4 đối chiếu DS nguồn | Đầy đủ: `TieuChi`, `KetQuaHocTap`, `DanhSachNguon`, `BoiDuong` + mẫu in | Đã kiểm thử xanh (Bước 5) |
 | 5. Hồ sơ xin vào Đảng | 1.5–1.8 | DONXIN, LYLICH, CT_LYLICH, NQGIOITHIEUDOAN, GIAYGT | Chưa làm: chỉ có bảng và trigger khóa | Chưa làm | Bước 6 |
 | 6. Thẩm tra lý lịch, tổng hợp ý kiến | 2.1, 2.2, 2.3 | LYLICH, PHIEUXACMINH, CT_PHIEUXACMINH, TONGHOPYKIEN | Chưa làm: chỉ có bảng và trigger khóa | Chưa làm | Bước 7 |
 | 7. Xét và quyết định kết nạp | 2.4–2.8 | NQKETNAP, NQDANGUYKN | Một phần: bảng, TyLeTanThanh (đã sửa lỗi tràn số), trigger khóa đã kiểm thử; chưa có xử lý | Chưa làm | Bước 8 |
@@ -28,3 +28,5 @@ Cập nhật: Bước 3 (07/12/2026).
 | 1 | Khung dự án, CSDL (schema + bosung + trigger + seed), Models, AppDbContext | Xanh | 6/6 xanh |
 | 2 | Nền tảng bảo mật (PBKDF2, AES-256-GCM, HMAC), chuỗi băm nhật ký, MaKiemTra, Ngày làm việc, GiaoDichServiceBase | Xanh | 11/11 xanh |
 | 3 | Mô đun 1 & 2: Đăng nhập, Tài khoản, Phân quyền `[Quyen]`, `PhamViService`, `_Layout` + thực đơn động | Xanh | 15/15 xanh |
+| 4 | Mô đun 3: Danh mục học viên, đảng viên (CRUD, phân trang, lọc đơn vị, nhập CSV báo lỗi từng dòng) | Xanh | 17/17 xanh |
+| 5 | Mô đun 4: Nguồn PTĐ 1.1–1.4 (`BieuThucTieuChi` an toàn, mã hóa kỷ luật, đề xuất nguồn, thông qua khóa 1.3, bồi dưỡng 1.4, mẫu in) | Xanh | 20/20 xanh |

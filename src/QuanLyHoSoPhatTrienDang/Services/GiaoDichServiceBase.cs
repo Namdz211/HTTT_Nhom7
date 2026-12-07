@@ -36,6 +36,15 @@ public class GiaoDichServiceBase(
         banGhi.MaKiemTra = MaKiemTraService.Tinh(bang, banGhi, cacDongCon, MaKiemTraService.BangConCua(bang));
     }
 
+    /// <summary>Kiểm tra sớm trước khi thay đổi thuộc tính của bản ghi đang được EF theo dõi.</summary>
+    public static void KiemTraCoTheSua(IBanGhiGiaoDich banGhi, int? soPhienBanGuiLen = null, bool choPhepMoKhoa = false)
+    {
+        if (!choPhepMoKhoa && banGhi.TrangThaiDuyet == TrangThaiDuyet.DaDuyet)
+            throw new BanGhiDaKhoa();
+        if (soPhienBanGuiLen.HasValue && banGhi.SoPhienBan != soPhienBanGuiLen.Value)
+            throw new XungDotPhienBan();
+    }
+
     /// <summary>Chuẩn bị trường kiểm soát khi sửa bản ghi giao dịch (chặn bản ghi đã khóa và kiểm tra SoPhienBan).</summary>
     public void ChuanBiSua(
         string bang,
@@ -44,10 +53,7 @@ public class GiaoDichServiceBase(
         IEnumerable<object>? cacDongCon = null,
         bool choPhepMoKhoa = false)
     {
-        if (!choPhepMoKhoa && banGhi.TrangThaiDuyet == TrangThaiDuyet.DaDuyet)
-            throw new BanGhiDaKhoa();
-        if (soPhienBanGuiLen.HasValue && banGhi.SoPhienBan != soPhienBanGuiLen.Value)
-            throw new XungDotPhienBan();
+        KiemTraCoTheSua(banGhi, soPhienBanGuiLen, choPhepMoKhoa);
 
         banGhi.NguoiSua = nguoiDung.MaND;
         banGhi.NgaySua = DateTime.Now;

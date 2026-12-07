@@ -256,9 +256,9 @@ GO
 -- ---------------------------------------------------------------------
 INSERT INTO TIEUCHIXET (MaTC, NamHoc, TenTieuChi, BieuThuc, NguongGiaTri, VanBanCanCu, HieuLucTu) VALUES
  ('TC2425-01', '2024-2025', N'Học tập khá trở lên, rèn luyện tốt, năng lực chỉ huy khá',
-  'DiemTB >= 7.0 AND DiemNLCH >= 6.5 AND XepLoaiRL = ''Tốt''', 7.00, N'HD 01-HD/ĐU ngày 01/9/2024 (giả lập)', '2024-09-01'),
+  N'DiemTB >= 7.0 AND DiemNLCH >= 6.5 AND XepLoaiRL = ''Tốt''', 7.00, N'HD 01-HD/ĐU ngày 01/9/2024 (giả lập)', '2024-09-01'),
  ('TC2526-01', '2025-2026', N'Học tập khá trở lên, rèn luyện tốt, năng lực chỉ huy khá',
-  'DiemTB >= 7.5 AND DiemNLCH >= 7.0 AND XepLoaiRL = ''Tốt''', 7.50, N'HD 02-HD/ĐU ngày 01/9/2025 (giả lập)', '2025-09-01');
+  N'DiemTB >= 7.5 AND DiemNLCH >= 7.0 AND XepLoaiRL = ''Tốt''', 7.50, N'HD 02-HD/ĐU ngày 01/9/2025 (giả lập)', '2025-09-01');
 GO
 
 -- ---------------------------------------------------------------------

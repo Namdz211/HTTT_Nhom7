@@ -1,0 +1,65 @@
+@model KetQuaHtrlViewModel
+@{
+    ViewData["Title"] = "Nhập kết quả học tập, rèn luyện";
+}
+
+<h4 class="mb-3">Nhập kết quả học tập, rèn luyện</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label asp-for="MaHV" class="form-label"></label>
+                    <input asp-for="MaHV" class="form-control" placeholder="Vd: HV000001" />
+                    <span asp-validation-for="MaHV" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="NamHoc" class="form-label"></label>
+                    <input asp-for="NamHoc" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="HocKy" class="form-label"></label>
+                    <select asp-for="HocKy" class="form-select">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="DiemTB" class="form-label"></label>
+                    <input asp-for="DiemTB" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="DiemNLCH" class="form-label"></label>
+                    <input asp-for="DiemNLCH" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="XepLoaiRL" class="form-label"></label>
+                    <select asp-for="XepLoaiRL" class="form-select">
+                        <option value="Tốt">Tốt</option>
+                        <option value="Khá">Khá</option>
+                        <option value="Trung bình">Trung bình</option>
+                        <option value="Yếu">Yếu</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="KhenThuong" class="form-label"></label>
+                    <input asp-for="KhenThuong" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="HinhThucKyLuat" class="form-label"></label>
+                    <input asp-for="HinhThucKyLuat" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="NgayHetKyLuat" class="form-label"></label>
+                    <input asp-for="NgayHetKyLuat" type="date" class="form-control" />
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu kết quả</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
