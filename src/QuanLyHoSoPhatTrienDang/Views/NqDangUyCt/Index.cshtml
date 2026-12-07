@@ -1,0 +1,37 @@
+@model List<(NQDANGUYCT DuCt, NQCHINHTHUC NqCt, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "3.5 – 3.6 Nghị quyết & QĐ công nhận chính thức";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT07", HanhDongQuyen.Them);
+    var duocQd = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT08", HanhDongQuyen.Sua);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">3.5 – 3.6 Nghị quyết Đảng ủy &amp; Quyết định công nhận chính thức</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Ghi nhận NQ Đảng ủy</a> }
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Số NQ ĐU</th><th>Số NQ CT</th><th>Đảng viên</th><th>Tán thành</th><th>Thẩm định</th><th>Số QĐ chính thức (3.6)</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-muted py-3">Chưa có nghị quyết Đảng ủy nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.DuCt.SoNQDUCT</code></td>
+                        <td><code>@r.DuCt.SoNQCT</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.Hv.MaHV)</td>
+                        <td>@r.DuCt.SoTanThanh/@r.DuCt.TongSoCapUy (@(r.DuCt.TyLeTanThanh?.ToString("P1") ?? "—"))</td>
+                        <td>@r.DuCt.KetQuaThamDinh</td>
+                        <td>@(r.DuCt.SoQDChinhThuc != null ? $"{r.DuCt.SoQDChinhThuc} ({r.DuCt.NgayQDChinhThuc:dd/MM/yyyy})" : "Chưa có QĐ")</td>
+                        <td><span class="badge @(r.DuCt.TrangThaiDuyet == 3 ? "bg-success" : "bg-primary")">@TrangThaiDuyet.Ten(r.DuCt.TrangThaiDuyet)</span></td>
+                        <td class="text-end">
+                            @if (duocQd && r.DuCt.TrangThaiDuyet != 3) { <a asp-action="QuyetDinh" asp-route-id="@r.DuCt.SoNQDUCT" class="btn btn-outline-success btn-sm">3.6 Ghi QĐ chính thức</a> }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

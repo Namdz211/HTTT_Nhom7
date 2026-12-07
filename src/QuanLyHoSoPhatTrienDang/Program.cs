@@ -59,6 +59,14 @@ builder.Services.AddScoped<HoSoVaoDangService>();
 builder.Services.AddScoped<ThamTraService>();
 builder.Services.AddScoped<KetNapService>();
 
+// Dịch vụ đảng viên dự bị/chính thức, báo cáo, hỗ trợ ra quyết định (Bước 9, 10, 11)
+builder.Services.AddScoped<ChinhThucService>();
+builder.Services.AddSingleton<GiaDanhService>();
+builder.Services.AddScoped<BaoCaoService>();
+builder.Services.AddScoped<KeHoachService>();
+builder.Services.AddScoped<CanhBaoService>();
+builder.Services.AddHostedService<QuetCanhBaoHostedService>();
+
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {

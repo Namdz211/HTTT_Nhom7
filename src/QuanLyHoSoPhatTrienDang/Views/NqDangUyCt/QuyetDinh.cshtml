@@ -1,0 +1,16 @@
+@model QuyetDinhChinhThucViewModel
+@{ ViewData["Title"] = $"3.6 Quyết định công nhận chính thức {Model.SoNQDUCT}"; }
+<h4 class="mb-3">3.6 Ghi nhận quyết định công nhận chính thức – @Model.HoTenHV (@Model.MaHV)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="QuyetDinh" method="post">
+            <input type="hidden" asp-for="SoNQDUCT" /><input type="hidden" asp-for="SoNQCT" /><input type="hidden" asp-for="MaHV" /><input type="hidden" asp-for="HoTenHV" /><input type="hidden" asp-for="SoPhienBan" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-6"><label asp-for="SoQDChinhThuc" class="form-label"></label><input asp-for="SoQDChinhThuc" class="form-control" /></div>
+                <div class="col-md-6"><label asp-for="NgayQDChinhThuc" class="form-label"></label><input asp-for="NgayQDChinhThuc" type="date" class="form-control" /></div>
+            </div>
+            <div class="mt-4 d-flex gap-2"><button type="submit" class="btn btn-success">Lưu QĐ &amp; Công nhận chính thức</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+        </form>
+    </div>
+</div>

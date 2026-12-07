@@ -1,0 +1,29 @@
+@model BaoCaoTongHopViewModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Báo cáo công tác phát triển Đảng - @Model.NamHoc</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>@@media print { .no-print { display: none; } } body { font-family: "Times New Roman", serif; padding: 24px; }</style>
+</head>
+<body>
+    <div class="no-print mb-3"><button onclick="window.print()" class="btn btn-primary btn-sm">In báo cáo</button></div>
+    <div class="text-center mb-4">
+        <h4 class="text-uppercase fw-bold">Báo cáo kết quả công tác phát triển Đảng</h4>
+        <p>Năm học: @Model.NamHoc – Ngày lập: @DateTime.Today.ToString("dd/MM/yyyy")</p>
+    </div>
+    <table class="table table-bordered table-sm">
+        <thead><tr><th>Đơn vị</th><th>Chỉ tiêu nguồn</th><th>Đã vào nguồn</th><th>Chỉ tiêu KN</th><th>Đã kết nạp</th><th>Công nhận CT</th></tr></thead>
+        <tbody>
+            @foreach (var d in Model.TheoDonVi)
+            {
+                <tr><td>@d.DonVi</td><td>@d.ChiTieuNguon</td><td>@d.SoTrongNguon</td><td>@d.ChiTieuKetNap</td><td>@d.SoKetNap</td><td>@d.SoChinhThuc</td></tr>
+            }
+        </tbody>
+    </table>
+    <p><strong>Hồ sơ tồn theo khâu:</strong> Thẩm tra: @Model.HoSoTon.ChoThamTra | Chi bộ KN: @Model.HoSoTon.ChoChiBoKetNap | Đảng ủy CS: @Model.HoSoTon.ChoDangUyCoSo | Chờ QĐ: @Model.HoSoTon.ChoQuyetDinhKetNap</p>
+    @if (!string.IsNullOrWhiteSpace(Model.YKienBaoCao)) { <p><strong>Ý kiến về báo cáo:</strong> @Model.YKienBaoCao</p> }
+</body>
+</html>

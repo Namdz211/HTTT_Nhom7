@@ -1,0 +1,76 @@
+@model List<LechKeHoachDong>
+@{
+    ViewData["Title"] = "Theo dõi kế hoạch – thực tế";
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+    var soSanh = ViewBag.SoSanhDonVi as List<SoSanhDonViDong> ?? [];
+    var ngayTinh = (DateTime)ViewBag.NgayTinh;
+}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <h4 class="mb-0">Theo dõi kế hoạch – thực tế (Hỗ trợ ra quyết định)</h4>
+        <small class="text-muted">Ngày tính toán: @ngayTinh.ToString("dd/MM/yyyy") | Hệ thống chỉ cảnh báo/đề xuất, không tự đổi kế hoạch.</small>
+    </div>
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3"><label class="form-label small mb-1">Mã kế hoạch</label><input type="text" name="maKH" value="@ViewBag.MaKH" class="form-control form-control-sm" placeholder="Vd: KH2026-D1" /></div>
+        <div class="col-md-3"><label class="form-label small mb-1">Năm học</label><input type="text" name="namHoc" value="@ViewBag.NamHoc" class="form-control form-control-sm" placeholder="2026-2027" /></div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Đơn vị</label>
+            <select name="donVi" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                @foreach (var dv in cacDonVi) { <option value="@dv" selected="@(string.Equals((string?)ViewBag.DonVi, dv, StringComparison.OrdinalIgnoreCase))">@dv</option> }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-1"><button class="btn btn-primary btn-sm flex-grow-1">Đối chiếu</button><a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa lọc</a></div>
+    </div>
+</form>
+
+@if (soSanh.Count > 0)
+{
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">Tỷ lệ hoàn thành chỉ tiêu kết nạp theo đơn vị</div>
+        <table class="table table-sm mb-0">
+            <thead class="table-light"><tr><th>Đơn vị</th><th class="text-end">Chỉ tiêu KN</th><th class="text-end">Đã kết nạp</th><th class="text-end">Tỷ lệ (%)</th><th>Đánh giá</th></tr></thead>
+            <tbody>
+                @foreach (var s in soSanh)
+                {
+                    <tr>
+                        <td>@s.DonVi</td>
+                        <td class="text-end">@s.ChiTieuKetNap</td>
+                        <td class="text-end">@s.DaKetNap</td>
+                        <td class="text-end fw-semibold">@s.TyLeHoanThanh%</td>
+                        <td>@if (s.CanhBaoCham) { <span class="badge bg-warning text-dark">Dưới 50% chỉ tiêu</span> } else { <span class="badge bg-success">Bình thường</span> }</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white fw-semibold">Độ lệch từng học viên theo mốc xét kết nạp</div>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+            <thead class="table-light"><tr><th>Mã KH</th><th>Mã HV</th><th>Họ tên</th><th>Mốc xét (KH)</th><th>Ngày xét (Thực tế)</th><th>Trạng thái</th><th class="text-end">Độ lệch (ngày)</th><th class="text-center">Mức CB</th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-muted py-3">Chưa có chi tiết kế hoạch nào.</td></tr> }
+                @foreach (var l in Model)
+                {
+                    var badge = l.MucCanhBao switch { 3 => "bg-danger", 2 => "bg-warning text-dark", 1 => "bg-info text-dark", _ => "bg-secondary" };
+                    <tr>
+                        <td><code>@l.MaKH</code></td>
+                        <td><code>@l.MaHV</code></td>
+                        <td class="fw-semibold">@l.HoTen</td>
+                        <td>@(l.MocXetKetNap?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@(l.NgayXetThucTe?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@l.TrangThai</td>
+                        <td class="text-end fw-semibold">@l.DoLechNgay</td>
+                        <td class="text-center"><span class="badge @badge">Mức @l.MucCanhBao</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+@model NQDANGUYCT
+@{
+    ViewData["Title"] = "Ghi nhận NQ Đảng ủy công nhận chính thức";
+    var nqCt = ViewBag.NqCt as IEnumerable<dynamic> ?? [];
+}
+<h4 class="mb-3">3.5 Ghi nhận nghị quyết Đảng ủy cơ sở công nhận chính thức (≥ 2/3)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3"><label asp-for="SoNQDUCT" class="form-label"></label><input asp-for="SoNQDUCT" class="form-control" /></div>
+                <div class="col-md-6">
+                    <label asp-for="SoNQCT" class="form-label">Nghị quyết chi bộ</label>
+                    <select asp-for="SoNQCT" class="form-select">
+                        <option value="">-- Chọn NQ chi bộ --</option>
+                        @foreach (var n in nqCt) { <option value="@n.SoNQCT">@n.SoNQCT - @n.HoTen (@n.MaHV)</option> }
+                    </select>
+                </div>
+                <div class="col-md-3"><label asp-for="NgayHop" class="form-label"></label><input asp-for="NgayHop" type="date" class="form-control" /></div>
+                <div class="col-md-3"><label asp-for="TongSoCapUy" class="form-label"></label><input asp-for="TongSoCapUy" class="form-control" /></div>
+                <div class="col-md-3"><label asp-for="SoCoMat" class="form-label"></label><input asp-for="SoCoMat" class="form-control" /></div>
+                <div class="col-md-3"><label asp-for="SoTanThanh" class="form-label"></label><input asp-for="SoTanThanh" class="form-control" /></div>
+                <div class="col-md-3"><label asp-for="KetQuaThamDinh" class="form-label"></label><input asp-for="KetQuaThamDinh" class="form-control" /></div>
+                <div class="col-12"><label asp-for="NoiDung" class="form-label"></label><textarea asp-for="NoiDung" rows="2" class="form-control"></textarea></div>
+            </div>
+            <div class="mt-4 d-flex gap-2"><button type="submit" class="btn btn-danger">Lưu nghị quyết</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+        </form>
+    </div>
+</div>

@@ -19,6 +19,7 @@ Nhóm dùng tài liệu này để sửa báo cáo cho khớp mã nguồn. Lý d
 | BS10 | Trigger khóa bảng con CT_DSNGUON, CT_LYLICH, CT_PHIEUXACMINH, CT_KEHOACHPTD khi bản ghi cha đã khóa | Bảng con không có TrangThaiDuyet (MAU_THUAN C5) | 4.3 |
 | BS11 | Trigger `TRG_CHIGHI_*` cấm UPDATE/DELETE trên NHATKYTHAOTAC, SUKIENGIAMSAT, LICHSUDANGNHAP; vai trò `role_ungdung` (DENY UPDATE, DELETE trên 3 bảng này), người dùng CSDL `ungdung` | Bảng 7, 6.3 (MAU_THUAN D3) | 4.2, 6.3 |
 | BS12 | Đổi `TIEUCHIXET.BieuThuc` sang `NVARCHAR(200) NULL` | Cột `VARCHAR(200)` làm `'Tốt'` biến thành `'T?t'` khi lưu | 3.3 TIEUCHIXET, 7.2 |
+| BS13 | View chỉ đọc `V_LECH_KEHOACH` | Đối chiếu mốc kế hoạch và ngày thực tế theo G8 | 7.1, 7.2 |
 | — | CSDL tạo với collation `Vietnamese_100_CI_AS` | Sắp xếp họ tên tiếng Việt đúng | 4.1.3 |
 
 ## 2. Quy ước (không đổi CSDL)

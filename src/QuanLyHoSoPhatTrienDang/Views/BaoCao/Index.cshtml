@@ -1,0 +1,58 @@
+@model BaoCaoTongHopViewModel
+@{
+    ViewData["Title"] = "3.7 Báo cáo kết quả công tác phát triển Đảng";
+}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="mb-0">3.7 Báo cáo, thống kê kết quả phát triển Đảng</h4>
+    <a asp-action="XuatCsvGiaDanh" asp-route-namHoc="@Model.NamHoc" class="btn btn-outline-primary btn-sm">Xuất CSV giả danh (HMAC)</a>
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Năm học</label>
+            <input type="text" name="namHoc" value="@Model.NamHoc" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Xem số liệu</button>
+        </div>
+    </div>
+</form>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-3"><div class="card card-body shadow-sm"><div class="small text-muted">Chờ thẩm tra lý lịch</div><div class="fs-4 fw-bold">@Model.HoSoTon.ChoThamTra</div></div></div>
+    <div class="col-md-3"><div class="card card-body shadow-sm"><div class="small text-muted">Chờ chi bộ xét kết nạp</div><div class="fs-4 fw-bold">@Model.HoSoTon.ChoChiBoKetNap</div></div></div>
+    <div class="col-md-3"><div class="card card-body shadow-sm"><div class="small text-muted">Chờ Đảng ủy cơ sở</div><div class="fs-4 fw-bold">@Model.HoSoTon.ChoDangUyCoSo</div></div></div>
+    <div class="col-md-3"><div class="card card-body shadow-sm"><div class="small text-muted">Chờ quyết định kết nạp</div><div class="fs-4 fw-bold">@Model.HoSoTon.ChoQuyetDinhKetNap</div></div></div>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-header bg-white fw-semibold">Thống kê theo đơn vị – Năm học @Model.NamHoc</div>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>Đơn vị</th><th class="text-end">Chỉ tiêu nguồn</th><th class="text-end">Đã vào nguồn</th><th class="text-end">Chỉ tiêu kết nạp</th><th class="text-end">Đã kết nạp</th><th class="text-end">Công nhận chính thức</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model.TheoDonVi)
+                {
+                    <tr>
+                        <td class="fw-semibold">@d.DonVi</td>
+                        <td class="text-end">@d.ChiTieuNguon</td>
+                        <td class="text-end">@d.SoTrongNguon</td>
+                        <td class="text-end">@d.ChiTieuKetNap</td>
+                        <td class="text-end">@d.SoKetNap</td>
+                        <td class="text-end">@d.SoChinhThuc</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<form asp-action="InBaoCao" method="post" target="_blank" class="card card-body shadow-sm">
+    <input type="hidden" name="namHoc" value="@Model.NamHoc" />
+    <label class="form-label fw-semibold">Ý kiến đánh giá / kiến nghị trong báo cáo</label>
+    <textarea name="yKienBaoCao" rows="3" class="form-control mb-3" placeholder="Nhận xét tiến độ, chất lượng nguồn, khó khăn vướng mắc...">@Model.YKienBaoCao</textarea>
+    <div><button type="submit" class="btn btn-danger btn-sm">Tạo bản in báo cáo (HTML)</button></div>
+</form>

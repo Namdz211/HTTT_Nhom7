@@ -1,7 +1,7 @@
 # STATUS.md – Bảng đối chiếu chức năng – mô đun – trạng thái (theo cột của Bảng 11)
 
 Mỗi ô chỉ ghi **Đầy đủ / Một phần / Chưa làm** kèm lý do. "Đầy đủ" chỉ khi có test chạy xanh hoặc đã chạy tay được.
-Cập nhật: Bước 8 (07/12/2026).
+Cập nhật: Bước 11 (07/12/2026).
 
 ## Bảng 11 – theo mô đun
 
@@ -14,9 +14,9 @@ Cập nhật: Bước 8 (07/12/2026).
 | 5. Hồ sơ xin vào Đảng | 1.5–1.8 | DONXIN, LYLICH, CT_LYLICH, NQGIOITHIEUDOAN, GIAYGT | Đầy đủ: kiểm tra GIAYCNBD/nguồn duyệt, mã hóa AES-GCM `LYLICH` & `CT_LYLICH`, ĐV chính thức + 12 tháng, `TrangThaiHoSoService` 8 bước | Đầy đủ: `DonXin`, `LyLich`, `NqGioiThieuDoan`, `GiayGioiThieu` + mẫu in | Đã kiểm thử xanh (Bước 6) |
 | 6. Thẩm tra lý lịch, tổng hợp ý kiến | 2.1, 2.2, 2.3 | LYLICH, PHIEUXACMINH, CT_PHIEUXACMINH, TONGHOPYKIEN | Đầy đủ: mã hóa `NoiDungXM`, kết luận thẩm tra, che R* (`CheDuLieuService`), tổng hợp ý kiến | Đầy đủ: `PhieuXacMinh` + mẫu in, `KetLuanThamTra`, `TongHopYKien` | Đã kiểm thử xanh (Bước 7) |
 | 7. Xét và quyết định kết nạp | 2.4–2.8 | NQKETNAP, NQDANGUYKN | Đầy đủ: biểu quyết ≥ 2/3, thẩm định, tệp quét ngoài `wwwroot`, hạn 60 ngày làm việc, tạo ĐV dự bị ở lễ kết nạp | Đầy đủ: `NqKetNap`, `NqDangUyKn` | Đã kiểm thử xanh 9.3 (Bước 8) |
-| 8. Đảng viên dự bị, công nhận chính thức | 3.1–3.6 | BANTUKD, BANNHANXET, TONGHOPYKIENDB, NQCHINHTHUC, NQDANGUYCT | Chưa làm: chỉ có bảng và trigger khóa | Chưa làm | Bước 9 |
-| 9. Báo cáo, thống kê | 3.7 | CT_DSNGUON, NQDANGUYKN, NQDANGUYCT, KEHOACHPTD | Chưa làm | Chưa làm | Bước 10 |
-| 10. Hỗ trợ ra quyết định | Kế hoạch PTĐ, Theo dõi KH–thực tế, Cảnh báo – thời hạn | KEHOACHPTD, CT_KEHOACHPTD, TIEUCHIXET, CANHBAO, DANHMUCNGAYLE, THAMSO | Chưa làm: bảng, tham số, ngày lễ 2026–2027 | Chưa làm | Bước 11 |
+| 8. Đảng viên dự bị, công nhận chính thức | 3.1–3.6 | BANTUKD, BANNHANXET, TONGHOPYKIENDB, NQCHINHTHUC, NQDANGUYCT | Đầy đủ: kiểm tra đủ 12 tháng dự bị, quan hệ 1–1 NQ, ≥ 2/3, hạn 30/30 ngày làm việc, cập nhật `NgayChinhThuc` | Đầy đủ: `BanTuKiemDiem`, `BanNhanXet`, `TongHopYKienDb`, `NqChinhThuc`, `NqDangUyCt` | Đã kiểm thử đủ 8 bước trạng thái (Bước 9) |
+| 9. Báo cáo, thống kê | 3.7 | CT_DSNGUON, NQDANGUYKN, NQDANGUYCT, KEHOACHPTD | Đầy đủ: tổng hợp theo đơn vị vs chỉ tiêu, hồ sơ tồn 4 khâu, giả danh hóa HMAC (`GiaDanhService`) | Đầy đủ: `BaoCao` + mẫu in HTML + xuất CSV giả danh | Đã kiểm thử xanh (Bước 10) |
+| 10. Hỗ trợ ra quyết định | Kế hoạch PTĐ, Theo dõi KH–thực tế, Cảnh báo – thời hạn | KEHOACHPTD, CT_KEHOACHPTD, TIEUCHIXET, CANHBAO, DANHMUCNGAYLE, THAMSO | Đầy đủ: `V_LECH_KEHOACH`, đối chiếu KH–thực tế, hạn 60/30/30, `QuetCanhBaoHostedService` chống trùng, `seed_ra_quyet_dinh.sql` | Đầy đủ: `KeHoach`, `KeHoachThucTe`, `CanhBao` (chạy quét ngay & xác nhận xử lý) | Tái hiện đúng 2 bảng 7.3 (Bước 11) |
 | 11. Nhật ký, giám sát (ISR) | Nhật ký thao tác, Sao lưu/phục hồi, Giám sát, Kiểm tra toàn vẹn | NHATKYTHAOTAC, SUKIENGIAMSAT | Một phần: đã có chuỗi băm `NhatKyService` (test phát hiện sửa dòng), `MaKiemTraService`, `GiaoDichServiceBase` và quyền SQL | Chưa làm | Bước 2, 12 |
 | 12. Quyền riêng tư | Xem hồ sơ của tôi, Theo dõi tiến trình, Gửi yêu cầu điều chỉnh; toàn hệ thống | LYLICH, CT_LYLICH, CT_PHIEUXACMINH, KETQUAHTRL, YEUCAUDIEUCHINH | Chưa làm: đã nới cột chứa bản mã, thêm trường YEUCAUDIEUCHINH | Chưa làm | Bước 2, 13 |
 
@@ -33,3 +33,6 @@ Cập nhật: Bước 8 (07/12/2026).
 | 6 | Mô đun 5: Hồ sơ xin vào Đảng 1.5–1.8 (mã hóa AES-GCM `LYLICH` & `CT_LYLICH`, ĐV chính thức 12 tháng, 8 bước trạng thái) | Xanh | 21/21 xanh |
 | 7 | Mô đun 6: Thẩm tra lý lịch & tổng hợp ý kiến 2.1–2.3 (mã hóa `NoiDungXM`, che R*, mẫu in phiếu xác minh) | Xanh | 22/22 xanh |
 | 8 | Mô đun 7: Xét & quyết định kết nạp 2.4–2.8 (≥ 2/3, tệp quét ngoài wwwroot, hạn 60 ngày, kịch bản 9.3, tạo ĐV dự bị) | Xanh | 23/23 xanh |
+| 9 | Mô đun 8: Đảng viên dự bị & công nhận chính thức 3.1–3.6 (12 tháng dự bị, luồng 8 bước/13 trạng thái) | Xanh | 24/24 xanh |
+| 10 | Mô đun 9: Báo cáo thống kê 3.7 (tổng hợp đơn vị, hồ sơ tồn 4 khâu, xuất CSV giả danh HMAC) | Xanh | 25/25 xanh |
+| 11 | Mô đun 10: Hỗ trợ ra quyết định (`V_LECH_KEHOACH`, cảnh báo chống trùng, `QuetCanhBaoHostedService`, tái hiện 7.3) | Xanh | 26/26 xanh |

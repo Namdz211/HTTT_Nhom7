@@ -1,0 +1,42 @@
+@model List<(CT_KEHOACHPTD Ct, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    var kh = (KEHOACHPTD)ViewBag.KeHoach;
+    ViewData["Title"] = $"Chi tiết kế hoạch {kh.MaKH}";
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT10", HanhDongQuyen.Duyet) && kh.TrangThaiDuyet != 3;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="mb-0">Kế hoạch @kh.MaKH – @kh.DonVi (@kh.NamHoc)</h4>
+        <small class="text-muted">Chỉ tiêu nguồn: @kh.ChiTieuNguon | Chỉ tiêu kết nạp: @kh.ChiTieuKetNap | Trạng thái: @TrangThaiDuyet.Ten(kh.TrangThaiDuyet)</small>
+    </div>
+    <div class="d-flex gap-2">
+        @if (duocDuyet)
+        {
+            <form asp-action="Duyet" method="post" class="d-inline"><input type="hidden" name="id" value="@kh.MaKH" /><button class="btn btn-success btn-sm">Cấp ủy duyệt khóa</button></form>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Quay lại</a>
+    </div>
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+            <thead class="table-light"><tr><th>Mã HV</th><th>Họ tên</th><th>Mốc bồi dưỡng</th><th>Mốc nộp HS</th><th>Mốc thẩm tra</th><th>Mốc xét KN</th><th>Mốc quyết định</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.Hv.MaHV</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen</td>
+                        <td>@(r.Ct.MocBoiDuong?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@(r.Ct.MocNopHoSo?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@(r.Ct.MocThamTra?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@(r.Ct.MocXetKetNap?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@(r.Ct.MocQuyetDinh?.ToString("dd/MM/yyyy") ?? "—")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

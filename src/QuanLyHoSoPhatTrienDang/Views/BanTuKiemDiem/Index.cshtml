@@ -1,0 +1,38 @@
+@model List<(BANTUKD Ban, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "3.1 Bản tự kiểm điểm đảng viên dự bị";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY10", HanhDongQuyen.Them);
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY10", HanhDongQuyen.Duyet);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">3.1 Bản tự kiểm điểm đảng viên dự bị (Đủ 12 tháng dự bị)</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Tiếp nhận bản tự kiểm điểm</a> }
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Số bản KĐ</th><th>Đảng viên dự bị</th><th>Ngày viết</th><th>Tự đánh giá</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="6" class="text-center text-muted py-3">Chưa có bản tự kiểm điểm nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.Ban.SoBanKD</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.Ban.MaHV)</td>
+                        <td>@r.Ban.NgayViet.ToString("dd/MM/yyyy")</td>
+                        <td>@r.Ban.TuDanhGia</td>
+                        <td><span class="badge @(r.Ban.TrangThaiDuyet == 3 ? "bg-success" : "bg-primary")">@TrangThaiDuyet.Ten(r.Ban.TrangThaiDuyet)</span></td>
+                        <td class="text-end">
+                            @if (duocDuyet && r.Ban.TrangThaiDuyet != 3)
+                            {
+                                <form asp-action="Duyet" method="post" class="d-inline"><input type="hidden" name="id" value="@r.Ban.SoBanKD" /><input type="hidden" name="soPhienBan" value="@r.Ban.SoPhienBan" /><button class="btn btn-outline-success btn-sm">Duyệt khóa</button></form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

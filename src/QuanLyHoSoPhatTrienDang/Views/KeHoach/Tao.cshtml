@@ -1,0 +1,55 @@
+@model LapKeHoachViewModel
+@{
+    ViewData["Title"] = "Lập kế hoạch phát triển Đảng";
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+}
+<h4 class="mb-3">Lập kế hoạch phát triển Đảng &amp; mốc tiến độ</h4>
+<form asp-action="Tao" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+    <div class="card shadow-sm mb-3">
+        <div class="card-body row g-3 align-items-end">
+            <div class="col-md-2"><label asp-for="MaKH" class="form-label"></label><input asp-for="MaKH" class="form-control form-control-sm" /></div>
+            <div class="col-md-2"><label asp-for="NamHoc" class="form-label"></label><input asp-for="NamHoc" class="form-control form-control-sm" /></div>
+            <div class="col-md-3">
+                <label asp-for="DonVi" class="form-label"></label>
+                <div class="input-group input-group-sm">
+                    <select asp-for="DonVi" class="form-select">
+                        @foreach (var dv in cacDonVi) { <option value="@dv">@dv</option> }
+                    </select>
+                    <button type="submit" name="hanhDong" value="TaiDonVi" class="btn btn-outline-primary">Tải HV</button>
+                </div>
+            </div>
+            <div class="col-md-2"><label asp-for="ChiTieuNguon" class="form-label"></label><input asp-for="ChiTieuNguon" class="form-control form-control-sm" /></div>
+            <div class="col-md-3"><label asp-for="ChiTieuKetNap" class="form-label"></label><input asp-for="ChiTieuKetNap" class="form-control form-control-sm" /></div>
+        </div>
+    </div>
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-sm mb-0 align-middle">
+                <thead class="table-light"><tr><th>Chọn</th><th>Mã HV</th><th>Họ tên</th><th>Mốc bồi dưỡng</th><th>Mốc nộp HS</th><th>Mốc thẩm tra</th><th>Mốc xét KN</th><th>Mốc QĐ</th></tr></thead>
+                <tbody>
+                    @for (var i = 0; i < Model.ChiTiet.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                <input class="form-check-input" asp-for="ChiTiet[i].Chon" />
+                                <input type="hidden" asp-for="ChiTiet[i].MaHV" /><input type="hidden" asp-for="ChiTiet[i].HoTen" />
+                            </td>
+                            <td><code>@Model.ChiTiet[i].MaHV</code></td>
+                            <td>@Model.ChiTiet[i].HoTen</td>
+                            <td><input asp-for="ChiTiet[i].MocBoiDuong" type="date" class="form-control form-control-sm" /></td>
+                            <td><input asp-for="ChiTiet[i].MocNopHoSo" type="date" class="form-control form-control-sm" /></td>
+                            <td><input asp-for="ChiTiet[i].MocThamTra" type="date" class="form-control form-control-sm" /></td>
+                            <td><input asp-for="ChiTiet[i].MocXetKetNap" type="date" class="form-control form-control-sm" /></td>
+                            <td><input asp-for="ChiTiet[i].MocQuyetDinh" type="date" class="form-control form-control-sm" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-white d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Lưu kế hoạch</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,107 @@
+@model List<CANHBAO>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "Cảnh báo và thời hạn theo quy định";
+    var thoiHan = ViewBag.ThoiHanQuyDinh as List<ThoiHanQuyDinhDong> ?? [];
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT12", HanhDongQuyen.Sua);
+    var duocQuet = duocSua || await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "QTR08", HanhDongQuyen.Sua);
+}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="mb-0">Cảnh báo và thời hạn theo quy định (60 / 30 / 30 ngày làm việc)</h4>
+    @if (duocQuet)
+    {
+        <form asp-action="ChayQuetNgay" method="post"><button type="submit" class="btn btn-danger btn-sm">Chạy quét cảnh báo ngay</button></form>
+    }
+</div>
+
+@if (thoiHan.Count > 0)
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white fw-semibold">Kiểm tra thời hạn quy định trên các hồ sơ đang mở</div>
+        <div class="table-responsive">
+            <table class="table table-sm mb-0">
+                <thead class="table-light"><tr><th>Mã HV</th><th>Họ tên</th><th>Khâu</th><th>Ngày bắt đầu</th><th class="text-end">Hạn (NLV)</th><th class="text-end">Đã qua (NLV)</th><th>Trạng thái</th><th class="text-center">Mức</th></tr></thead>
+                <tbody>
+                    @foreach (var t in thoiHan)
+                    {
+                        var badge = t.MucCanhBao switch { 3 => "bg-danger", 2 => "bg-warning text-dark", _ => "bg-secondary" };
+                        <tr>
+                            <td><code>@t.MaHV</code></td>
+                            <td>@t.HoTen</td>
+                            <td>@t.Khau</td>
+                            <td>@t.NgayBatDau.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end">@t.HanNgayLamViec</td>
+                            <td class="text-end fw-semibold">@t.DaQuaNgayLamViec</td>
+                            <td>@t.TrangThai</td>
+                            <td class="text-center"><span class="badge @badge">Mức @t.MucCanhBao</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Mức độ</label>
+            <select name="mucDo" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="3" selected="@((byte?)ViewBag.MucDo == 3)">Mức 3 (Quá hạn / &gt;30 ngày)</option>
+                <option value="2" selected="@((byte?)ViewBag.MucDo == 2)">Mức 2 (Sắp hết hạn)</option>
+                <option value="1" selected="@((byte?)ViewBag.MucDo == 1)">Mức 1 (Nhắc nhẹ)</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Loại cảnh báo</label>
+            <select name="loaiCB" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="TRE_HAN" selected="@((string?)ViewBag.LoaiCB == "TRE_HAN")">TRE_HAN</option>
+                <option value="LECH_KH" selected="@((string?)ViewBag.LoaiCB == "LECH_KH")">LECH_KH</option>
+                <option value="THIEU_HS" selected="@((string?)ViewBag.LoaiCB == "THIEU_HS")">THIEU_HS</option>
+                <option value="BAT_THUONG" selected="@((string?)ViewBag.LoaiCB == "BAT_THUONG")">BAT_THUONG</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Trạng thái</label>
+            <select name="trangThai" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="0" selected="@((byte?)ViewBag.TrangThai == 0)">Chưa xử lý</option>
+                <option value="1" selected="@((byte?)ViewBag.TrangThai == 1)">Đã xử lý</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-1"><button class="btn btn-primary btn-sm flex-grow-1">Lọc</button><a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa</a></div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Mã CB</th><th>Thời gian</th><th>Loại</th><th>Mức</th><th>Học viên</th><th>Nội dung</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-muted py-3">Không có cảnh báo nào.</td></tr> }
+                @foreach (var c in Model)
+                {
+                    var badge = c.MucDo switch { 3 => "bg-danger", 2 => "bg-warning text-dark", _ => "bg-info text-dark" };
+                    <tr>
+                        <td>@c.MaCB</td>
+                        <td>@c.NgayPhatSinh?.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td><code>@c.LoaiCB</code></td>
+                        <td><span class="badge @badge">Mức @c.MucDo</span></td>
+                        <td>@(c.MaHV ?? "—")</td>
+                        <td>@c.NoiDung</td>
+                        <td>@(c.TrangThai == 1 ? $"Đã xử lý ({c.MaNDXuLy})" : "Mới")</td>
+                        <td class="text-end">
+                            @if (duocSua && (c.TrangThai ?? 0) == 0)
+                            {
+                                <form asp-action="XacNhanXuLy" method="post" class="d-inline"><input type="hidden" name="id" value="@c.MaCB" /><button class="btn btn-outline-success btn-sm">Xác nhận xử lý</button></form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

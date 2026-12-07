@@ -1,0 +1,33 @@
+@model List<KEHOACHPTD>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "Kế hoạch phát triển Đảng";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT10", HanhDongQuyen.Them);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Kế hoạch phát triển Đảng (Phân hệ kế hoạch)</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Lập kế hoạch mới</a> }
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Mã KH</th><th>Năm học</th><th>Đơn vị</th><th class="text-end">Chỉ tiêu nguồn</th><th class="text-end">Chỉ tiêu kết nạp</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="7" class="text-center text-muted py-3">Chưa có kế hoạch nào.</td></tr> }
+                @foreach (var k in Model)
+                {
+                    <tr>
+                        <td><code>@k.MaKH</code></td>
+                        <td>@k.NamHoc</td>
+                        <td class="fw-semibold">@k.DonVi</td>
+                        <td class="text-end">@k.ChiTieuNguon</td>
+                        <td class="text-end">@k.ChiTieuKetNap</td>
+                        <td><span class="badge @(k.TrangThaiDuyet == 3 ? "bg-success" : "bg-primary")">@TrangThaiDuyet.Ten(k.TrangThaiDuyet)</span></td>
+                        <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@k.MaKH" class="btn btn-outline-secondary btn-sm">Chi tiết</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

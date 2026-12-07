@@ -118,3 +118,27 @@ GO
 -- BS12: Đổi TIEUCHIXET.BieuThuc sang NVARCHAR(200) để chứa chuỗi tiếng Việt có dấu (vd 'Tốt')
 ALTER TABLE TIEUCHIXET ALTER COLUMN BieuThuc NVARCHAR(200) NULL;
 GO
+
+-- BS13: View chỉ đọc V_LECH_KEHOACH nối kế hoạch và ngày thực tế theo quy tắc G8
+CREATE OR ALTER VIEW V_LECH_KEHOACH AS
+SELECT
+    kh.MaKH,
+    kh.NamHoc,
+    kh.DonVi,
+    kh.TrangThaiDuyet,
+    ct.MaHV,
+    hv.HoTen,
+    ct.MocBoiDuong,
+    (SELECT MAX(COALESCE(g.DenNgay, g.NgayCap)) FROM GIAYCNBD g WHERE g.MaHV = ct.MaHV) AS ThucTeBoiDuong,
+    ct.MocNopHoSo,
+    (SELECT MAX(d.NgayTiepNhan) FROM DONXIN d WHERE d.MaHV = ct.MaHV) AS ThucTeNopHoSo,
+    ct.MocThamTra,
+    (SELECT MAX(l.NgayThamTra) FROM LYLICH l WHERE l.MaHV = ct.MaHV) AS ThucTeThamTra,
+    ct.MocXetKetNap,
+    (SELECT MAX(n.NgayHop) FROM NQKETNAP n WHERE n.MaHV = ct.MaHV) AS ThucTeXetKetNap,
+    ct.MocQuyetDinh,
+    (SELECT MAX(du.NgayQDKetNap) FROM NQDANGUYKN du INNER JOIN NQKETNAP n ON du.SoNQ = n.SoNQ WHERE n.MaHV = ct.MaHV) AS ThucTeQuyetDinh
+FROM CT_KEHOACHPTD ct
+INNER JOIN KEHOACHPTD kh ON ct.MaKH = kh.MaKH
+INNER JOIN HOCVIEN hv ON ct.MaHV = hv.MaHV;
+GO

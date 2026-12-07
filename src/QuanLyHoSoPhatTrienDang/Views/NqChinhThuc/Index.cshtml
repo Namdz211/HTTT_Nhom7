@@ -1,0 +1,42 @@
+@model List<(NQCHINHTHUC NqCt, NQKETNAP NqKn, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "3.4 NQ chi bộ công nhận chính thức";
+    var tepQuet = (TepQuetService)ViewBag.TepQuet;
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY13", HanhDongQuyen.Them);
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY13", HanhDongQuyen.Duyet);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">3.4 Nghị quyết chi bộ đề nghị công nhận chính thức</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Ghi nhận NQ chi bộ (≥ 2/3)</a> }
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Số NQ CT</th><th>Số NQ KN</th><th>Đảng viên dự bị</th><th>Ngày họp</th><th>Biểu quyết</th><th>Tệp quét</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-muted py-3">Chưa có nghị quyết công nhận chính thức nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    var coTep = tepQuet.TimTep("NQCHINHTHUC", r.NqCt.SoNQCT) != null;
+                    <tr>
+                        <td><code>@r.NqCt.SoNQCT</code></td>
+                        <td><code>@r.NqCt.SoNQ</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.NqKn.MaHV)</td>
+                        <td>@r.NqCt.NgayHop.ToString("dd/MM/yyyy")</td>
+                        <td>@r.NqCt.SoTanThanh/@r.NqCt.TongSoDV (@(r.NqCt.TyLeTanThanh?.ToString("P1") ?? "—"))</td>
+                        <td>@if (coTep) { <a asp-action="TaiTep" asp-route-id="@r.NqCt.SoNQCT" class="btn btn-outline-dark btn-sm">Tải tệp</a> } else { <span class="text-muted small">—</span> }</td>
+                        <td><span class="badge @(r.NqCt.TrangThaiDuyet == 3 ? "bg-success" : "bg-primary")">@TrangThaiDuyet.Ten(r.NqCt.TrangThaiDuyet)</span></td>
+                        <td class="text-end">
+                            @if (duocDuyet && r.NqCt.TrangThaiDuyet != 3)
+                            {
+                                <form asp-action="Duyet" method="post" class="d-inline"><input type="hidden" name="id" value="@r.NqCt.SoNQCT" /><input type="hidden" name="soPhienBan" value="@r.NqCt.SoPhienBan" /><button class="btn btn-outline-success btn-sm">Duyệt khóa</button></form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
