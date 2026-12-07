@@ -1,0 +1,38 @@
+@model List<(PHIEUXACMINH Phieu, string MaHV, string HoTenHV)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "2.1 Phiếu thẩm tra xác minh bổ sung";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT02", HanhDongQuyen.Them);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">2.1 Phiếu thẩm tra xác minh bổ sung</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Lập phiếu xác minh</a> }
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Số phiếu</th><th>Số lý lịch</th><th>Học viên</th><th>Ngày XM</th><th>Cán bộ XM</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="7" class="text-center text-muted py-3">Chưa có phiếu xác minh nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.Phieu.SoPhieuXM</code></td>
+                        <td><code>@r.Phieu.SoLyLich</code></td>
+                        <td class="fw-semibold">@r.HoTenHV (@r.MaHV)</td>
+                        <td>@r.Phieu.NgayXacMinh.ToString("dd/MM/yyyy")</td>
+                        <td>@r.Phieu.NguoiXacMinh</td>
+                        <td><span class="badge @(r.Phieu.TrangThaiDuyet == 3 ? "bg-success" : "bg-primary")">@TrangThaiDuyet.Ten(r.Phieu.TrangThaiDuyet)</span></td>
+                        <td class="text-end">
+                            <a asp-action="ChiTiet" asp-route-id="@r.Phieu.SoPhieuXM" class="btn btn-outline-secondary btn-sm">Chi tiết</a>
+                            <a asp-action="InPhieu" asp-route-id="@r.Phieu.SoPhieuXM" class="btn btn-outline-dark btn-sm" target="_blank">In phiếu</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

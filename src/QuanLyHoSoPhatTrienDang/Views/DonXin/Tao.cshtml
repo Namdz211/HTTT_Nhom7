@@ -1,0 +1,46 @@
+@model DONXIN
+@{
+    ViewData["Title"] = "Tiếp nhận đơn xin vào Đảng";
+    var hocVien = ViewBag.HocVien as List<HOCVIEN> ?? [];
+}
+<h4 class="mb-3">1.5 Tiếp nhận đơn xin vào Đảng</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label asp-for="SoDon" class="form-label"></label>
+                    <input asp-for="SoDon" class="form-control" />
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="MaHV" class="form-label">Học viên (đã có GIAYCNBD)</label>
+                    <select asp-for="MaHV" class="form-select">
+                        <option value="">-- Chọn học viên --</option>
+                        @foreach (var hv in hocVien) { <option value="@hv.MaHV">@hv.MaHV - @hv.HoTen (@hv.DonVi)</option> }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NgayLamDon" class="form-label"></label>
+                    <input asp-for="NgayLamDon" type="date" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NgayTiepNhan" class="form-label"></label>
+                    <input asp-for="NgayTiepNhan" type="date" class="form-control" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="NhanThuc" class="form-label"></label>
+                    <textarea asp-for="NhanThuc" rows="3" class="form-control"></textarea>
+                </div>
+                <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" name="CoBanSaoCCCD" value="true" checked="@(Model.CoBanSaoCCCD == true)" /><label class="form-check-label">Có bản sao CCCD</label></div></div>
+                <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" name="CoBanSaoKhaiSinh" value="true" checked="@(Model.CoBanSaoKhaiSinh == true)" /><label class="form-check-label">Có bản sao giấy khai sinh</label></div></div>
+                <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" name="CoPhieuTTDauVao" value="true" checked="@(Model.CoPhieuTTDauVao == true)" /><label class="form-check-label">Có phiếu thẩm tra đầu vào</label></div></div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu đơn xin vào Đảng</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

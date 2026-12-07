@@ -1,0 +1,28 @@
+@model LeKetNapViewModel
+@{
+    ViewData["Title"] = $"2.8 Lễ kết nạp {Model.SoNQ}";
+    var dangVien = ViewBag.DangVien as List<DANGVIEN> ?? [];
+}
+<h4 class="mb-3">2.8 Ghi nhận lễ kết nạp – @Model.HoTenHV (@Model.MaHV)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="LeKetNap" method="post">
+            <input type="hidden" asp-for="SoNQ" /><input type="hidden" asp-for="MaHV" /><input type="hidden" asp-for="HoTenHV" /><input type="hidden" asp-for="SoPhienBan" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-4"><label asp-for="NgayLeKetNap" class="form-label"></label><input asp-for="NgayLeKetNap" type="date" class="form-control" /></div>
+                <div class="col-md-8">
+                    <label asp-for="MaDVGiupDo" class="form-label"></label>
+                    <select asp-for="MaDVGiupDo" class="form-select">
+                        <option value="">-- Chọn đảng viên chính thức giúp đỡ --</option>
+                        @foreach (var dv in dangVien) { <option value="@dv.MaDV">@dv.MaDV - @dv.HoTen (@dv.ChucVu)</option> }
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success">Xác nhận lễ kết nạp &amp; Tạo ĐV dự bị</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>

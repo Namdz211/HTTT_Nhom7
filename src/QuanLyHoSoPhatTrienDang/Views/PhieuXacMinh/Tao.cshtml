@@ -1,0 +1,45 @@
+@model PhieuXacMinhNhapViewModel
+@{
+    ViewData["Title"] = "Lập phiếu thẩm tra xác minh";
+    var lyLich = ViewBag.LyLich as IEnumerable<dynamic> ?? [];
+}
+<h4 class="mb-3">2.1 Lập phiếu thẩm tra xác minh (Nội dung xác minh được mã hóa AES-GCM)</h4>
+<form asp-action="Tao" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+    <div class="card shadow-sm mb-3">
+        <div class="card-body row g-3">
+            <div class="col-md-3"><label asp-for="SoPhieuXM" class="form-label"></label><input asp-for="SoPhieuXM" class="form-control" /></div>
+            <div class="col-md-5">
+                <label asp-for="SoLyLich" class="form-label"></label>
+                <select asp-for="SoLyLich" class="form-select">
+                    <option value="">-- Chọn lý lịch --</option>
+                    @foreach (var l in lyLich) { <option value="@l.SoLyLich">@l.SoLyLich - @l.HoTen (@l.MaHV)</option> }
+                </select>
+            </div>
+            <div class="col-md-4"><label asp-for="NgayXacMinh" class="form-label"></label><input asp-for="NgayXacMinh" type="date" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="NguoiXacMinh" class="form-label"></label><input asp-for="NguoiXacMinh" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="DiaDiem" class="form-label"></label><input asp-for="DiaDiem" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="NguoiCungCap" class="form-label"></label><input asp-for="NguoiCungCap" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="ChucVuNguoiCC" class="form-label"></label><input asp-for="ChucVuNguoiCC" class="form-control" /></div>
+            <div class="col-md-8"><label asp-for="YKienXacNhan" class="form-label"></label><input asp-for="YKienXacNhan" class="form-control" /></div>
+        </div>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-header bg-white fw-semibold">Chi tiết xác minh thân nhân</div>
+        <div class="card-body">
+            @for (var i = 0; i < Model.ChiTiet.Count; i++)
+            {
+                <div class="row g-2 mb-2">
+                    <div class="col-md-3"><input name="ChiTiet[@i].HoTenTN" class="form-control form-control-sm" placeholder="Họ tên thân nhân" /></div>
+                    <div class="col-md-2"><input name="ChiTiet[@i].QuanHe" class="form-control form-control-sm" placeholder="Quan hệ" /></div>
+                    <div class="col-md-4"><input name="ChiTiet[@i].NoiDungXM" class="form-control form-control-sm" placeholder="Nội dung xác minh (mã hóa)" /></div>
+                    <div class="col-md-3"><input name="ChiTiet[@i].KetQuaXM" class="form-control form-control-sm" placeholder="Kết quả (Rõ ràng / Cần xác minh tiếp)" /></div>
+                </div>
+            }
+        </div>
+        <div class="card-footer bg-white d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Lưu phiếu xác minh</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    </div>
+</form>

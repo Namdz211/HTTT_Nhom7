@@ -51,6 +51,14 @@ builder.Services.AddScoped<KetQuaHocTapService>();
 builder.Services.AddScoped<DeXuatNguonService>();
 builder.Services.AddScoped<BoiDuongService>();
 
+// Dịch vụ hồ sơ xin vào Đảng, thẩm tra, xét kết nạp (Bước 6, 7, 8)
+builder.Services.AddScoped<TrangThaiHoSoService>();
+builder.Services.AddScoped<CheDuLieuService>();
+builder.Services.AddSingleton<TepQuetService>();
+builder.Services.AddScoped<HoSoVaoDangService>();
+builder.Services.AddScoped<ThamTraService>();
+builder.Services.AddScoped<KetNapService>();
+
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {

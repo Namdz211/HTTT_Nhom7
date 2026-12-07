@@ -1,0 +1,78 @@
+@model LyLichNhapViewModel
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = $"Lý lịch {Model.SoLyLich}";
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY04", HanhDongQuyen.Sua) && Model.TrangThaiDuyet != 3;
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY04", HanhDongQuyen.Duyet) && Model.TrangThaiDuyet != 3;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <h4 class="mb-0">Lý lịch @Model.SoLyLich – @Model.HoTenHV (@Model.MaHV)</h4>
+        <small class="text-muted">Đơn vị: @Model.DonViHV | Trạng thái: @TrangThaiDuyet.Ten(Model.TrangThaiDuyet)</small>
+    </div>
+    <div class="d-flex gap-2">
+        @if (duocDuyet)
+        {
+            <form asp-action="Duyet" method="post" class="d-inline">
+                <input type="hidden" name="id" value="@Model.SoLyLich" />
+                <input type="hidden" name="soPhienBan" value="@Model.SoPhienBan" />
+                <button type="submit" class="btn btn-success btn-sm">Duyệt & Khóa lý lịch</button>
+            </form>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Quay lại</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.KetLuanThamTra))
+{
+    <div class="alert alert-info">
+        <strong>Kết luận thẩm tra (@Model.NgayThamTra?.ToString("dd/MM/yyyy")):</strong> @Model.KetLuanThamTra
+    </div>
+}
+
+<form asp-action="Sua" method="post">
+    <input type="hidden" asp-for="SoLyLich" />
+    <input type="hidden" asp-for="MaHV" />
+    <input type="hidden" asp-for="SoPhienBan" />
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">Thông tin bản thân (đã giải mã khi hiển thị)</div>
+        <div class="card-body row g-3">
+            <div class="col-md-3"><label asp-for="NgayKhai" class="form-label"></label><input asp-for="NgayKhai" type="date" class="form-control" readonly="@(!duocSua)" /></div>
+            <div class="col-md-3"><label asp-for="DanToc" class="form-label"></label><input asp-for="DanToc" class="form-control" readonly="@(!duocSua)" /></div>
+            <div class="col-md-3"><label asp-for="TonGiao" class="form-label"></label><input asp-for="TonGiao" class="form-control" readonly="@(!duocSua)" /></div>
+            <div class="col-md-3"><label asp-for="TrinhDoHocVan" class="form-label"></label><input asp-for="TrinhDoHocVan" class="form-control" readonly="@(!duocSua)" /></div>
+            <div class="col-md-6"><label asp-for="QueQuan" class="form-label"></label><input asp-for="QueQuan" class="form-control" readonly="@(!duocSua)" /></div>
+            <div class="col-md-6"><label asp-for="NoiO" class="form-label"></label><input asp-for="NoiO" class="form-control" readonly="@(!duocSua)" /></div>
+            <div class="col-12"><label asp-for="LichSuBanThan" class="form-label"></label><textarea asp-for="LichSuBanThan" rows="3" class="form-control" readonly="@(!duocSua)"></textarea></div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white fw-semibold">Danh sách thân nhân (@Model.ThanNhan.Count người)</div>
+        <div class="table-responsive">
+            <table class="table table-sm mb-0">
+                <thead class="table-light"><tr><th>STT</th><th>Họ tên</th><th>Quan hệ</th><th>Năm sinh</th><th>Tôn giáo</th><th>Nơi ở</th><th>Lịch sử chính trị</th></tr></thead>
+                <tbody>
+                    @for (var i = 0; i < Model.ThanNhan.Count; i++)
+                    {
+                        <tr>
+                            <td>@Model.ThanNhan[i].STT</td>
+                            <td><input name="ThanNhan[@i].HoTenTN" value="@Model.ThanNhan[i].HoTenTN" class="form-control form-control-sm" readonly="@(!duocSua)" /></td>
+                            <td><input name="ThanNhan[@i].QuanHe" value="@Model.ThanNhan[i].QuanHe" class="form-control form-control-sm" readonly="@(!duocSua)" /></td>
+                            <td><input name="ThanNhan[@i].NamSinh" value="@Model.ThanNhan[i].NamSinh" class="form-control form-control-sm" readonly="@(!duocSua)" /></td>
+                            <td><input name="ThanNhan[@i].TonGiaoTN" value="@Model.ThanNhan[i].TonGiaoTN" class="form-control form-control-sm" readonly="@(!duocSua)" /></td>
+                            <td><input name="ThanNhan[@i].NoiO" value="@Model.ThanNhan[i].NoiO" class="form-control form-control-sm" readonly="@(!duocSua)" /></td>
+                            <td><input name="ThanNhan[@i].LichSuChinhTri" value="@Model.ThanNhan[i].LichSuChinhTri" class="form-control form-control-sm" readonly="@(!duocSua)" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (duocSua)
+        {
+            <div class="card-footer bg-white"><button type="submit" class="btn btn-danger btn-sm">Lưu cập nhật lý lịch</button></div>
+        }
+    </div>
+</form>

@@ -1,0 +1,29 @@
+@model NQKETNAP
+@{
+    ViewData["Title"] = "Ghi nhận NQ chi bộ kết nạp";
+    var hocVien = ViewBag.HocVien as List<HOCVIEN> ?? [];
+}
+<h4 class="mb-3">2.4 Ghi nhận nghị quyết chi bộ đề nghị kết nạp (Yêu cầu ≥ 2/3)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3"><label asp-for="SoNQ" class="form-label"></label><input asp-for="SoNQ" class="form-control" /></div>
+                <div class="col-md-6">
+                    <label asp-for="MaHV" class="form-label"></label>
+                    <select asp-for="MaHV" class="form-select">
+                        <option value="">-- Chọn học viên --</option>
+                        @foreach (var hv in hocVien) { <option value="@hv.MaHV">@hv.MaHV - @hv.HoTen (@hv.DonVi)</option> }
+                    </select>
+                </div>
+                <div class="col-md-3"><label asp-for="NgayHop" class="form-label"></label><input asp-for="NgayHop" type="date" class="form-control" /></div>
+                <div class="col-md-4"><label asp-for="TongSoDV" class="form-label"></label><input asp-for="TongSoDV" class="form-control" /></div>
+                <div class="col-md-4"><label asp-for="SoCoMat" class="form-label"></label><input asp-for="SoCoMat" class="form-control" /></div>
+                <div class="col-md-4"><label asp-for="SoTanThanh" class="form-label"></label><input asp-for="SoTanThanh" class="form-control" /></div>
+                <div class="col-12"><label asp-for="NoiDung" class="form-label"></label><textarea asp-for="NoiDung" rows="3" class="form-control"></textarea></div>
+            </div>
+            <div class="mt-4 d-flex gap-2"><button type="submit" class="btn btn-danger">Lưu nghị quyết</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+        </form>
+    </div>
+</div>

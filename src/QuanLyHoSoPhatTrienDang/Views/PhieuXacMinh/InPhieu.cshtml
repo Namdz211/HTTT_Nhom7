@@ -1,0 +1,27 @@
+@model PhieuXacMinhNhapViewModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Phiếu xác minh lý lịch - @Model.SoPhieuXM</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>@@media print { .no-print { display: none; } } body { font-family: "Times New Roman", serif; padding: 24px; }</style>
+</head>
+<body>
+    <div class="no-print mb-3"><button onclick="window.print()" class="btn btn-primary btn-sm">In phiếu xác minh</button></div>
+    <div class="text-center mb-4">
+        <h4 class="text-uppercase fw-bold">Phiếu thẩm tra xác minh lý lịch người xin vào Đảng</h4>
+        <p>Số phiếu: @Model.SoPhieuXM | Số lý lịch: @Model.SoLyLich | Ngày: @Model.NgayXacMinh.ToString("dd/MM/yyyy")</p>
+    </div>
+    <p><strong>Người xin vào Đảng:</strong> @Model.HoTenHV (@Model.MaHV)</p>
+    <p><strong>Cán bộ xác minh:</strong> @Model.NguoiXacMinh | <strong>Địa điểm:</strong> @Model.DiaDiem</p>
+    <table class="table table-bordered table-sm mt-3">
+        <thead><tr><th>STT</th><th>Họ tên thân nhân</th><th>Quan hệ</th><th>Nội dung xác minh</th><th>Kết quả</th></tr></thead>
+        <tbody>
+            @foreach (var c in Model.ChiTiet) { <tr><td>@c.STT</td><td>@c.HoTenTN</td><td>@c.QuanHe</td><td>@c.NoiDungXM</td><td>@c.KetQuaXM</td></tr> }
+        </tbody>
+    </table>
+    <p class="mt-3"><strong>Ý kiến xác nhận của cơ quan/địa phương:</strong> @Model.YKienXacNhan</p>
+</body>
+</html>

@@ -1,0 +1,44 @@
+@model PhieuXacMinhNhapViewModel
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = $"Phiếu xác minh {Model.SoPhieuXM}";
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT02", HanhDongQuyen.Duyet) && Model.TrangThaiDuyet != 3;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="mb-0">Phiếu xác minh @Model.SoPhieuXM – @Model.HoTenHV (@Model.MaHV)</h4>
+        <small class="text-muted">Lý lịch: @Model.SoLyLich | Trạng thái: @TrangThaiDuyet.Ten(Model.TrangThaiDuyet)</small>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="InPhieu" asp-route-id="@Model.SoPhieuXM" class="btn btn-outline-dark btn-sm" target="_blank">In phiếu</a>
+        @if (duocDuyet)
+        {
+            <form asp-action="Duyet" method="post" class="d-inline">
+                <input type="hidden" name="id" value="@Model.SoPhieuXM" />
+                <input type="hidden" name="soPhienBan" value="@Model.SoPhienBan" />
+                <button type="submit" class="btn btn-success btn-sm">Duyệt khóa phiếu</button>
+            </form>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Quay lại</a>
+    </div>
+</div>
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <p><strong>Ngày xác minh:</strong> @Model.NgayXacMinh.ToString("dd/MM/yyyy") | <strong>Địa điểm:</strong> @Model.DiaDiem</p>
+        <p><strong>Người xác minh:</strong> @Model.NguoiXacMinh | <strong>Người cung cấp:</strong> @Model.NguoiCungCap (@Model.ChucVuNguoiCC)</p>
+        <p class="mb-0"><strong>Ý kiến xác nhận:</strong> @Model.YKienXacNhan</p>
+    </div>
+</div>
+<div class="card shadow-sm">
+    <div class="card-header bg-white fw-semibold">Chi tiết nội dung xác minh (đã giải mã)</div>
+    <table class="table table-sm mb-0">
+        <thead class="table-light"><tr><th>STT</th><th>Họ tên thân nhân</th><th>Quan hệ</th><th>Nội dung xác minh</th><th>Kết quả</th></tr></thead>
+        <tbody>
+            @foreach (var c in Model.ChiTiet)
+            {
+                <tr><td>@c.STT</td><td>@c.HoTenTN</td><td>@c.QuanHe</td><td>@c.NoiDungXM</td><td>@c.KetQuaXM</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

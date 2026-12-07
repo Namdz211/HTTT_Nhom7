@@ -1,0 +1,34 @@
+@model List<(GIAYGT Giay, HOCVIEN Hv, DANGVIEN Dv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "1.8 Lập giấy giới thiệu người vào Đảng";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY06", HanhDongQuyen.Them);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">1.8 Giấy giới thiệu người xin vào Đảng</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Lập giấy giới thiệu</a> }
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Số giấy GT</th><th>Học viên</th><th>Đảng viên giới thiệu</th><th>Ngày lập</th><th>Cùng học tập từ</th><th class="text-end">Mẫu in</th></tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="6" class="text-center text-muted py-3">Chưa có giấy giới thiệu nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.Giay.SoGiayGT</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.Giay.MaHV)</td>
+                        <td>@r.Dv.HoTen (@r.Giay.MaDV)</td>
+                        <td>@r.Giay.NgayLap.ToString("dd/MM/yyyy")</td>
+                        <td>@(r.Giay.NgayCungHocTap?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td class="text-end"><a asp-action="InHoSoDeNghi" asp-route-maHV="@r.Giay.MaHV" class="btn btn-outline-dark btn-sm" target="_blank">In HS đề nghị thẩm tra</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

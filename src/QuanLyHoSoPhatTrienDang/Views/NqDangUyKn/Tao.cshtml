@@ -1,0 +1,30 @@
+@model NQDANGUYKN
+@{
+    ViewData["Title"] = "Ghi nhận NQ Đảng ủy kết nạp";
+    var nqCb = ViewBag.NqChiBo as IEnumerable<dynamic> ?? [];
+}
+<h4 class="mb-3">2.6 Ghi nhận nghị quyết Đảng ủy cơ sở (≥ 2/3 cấp ủy viên)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3"><label asp-for="SoNQDU" class="form-label"></label><input asp-for="SoNQDU" class="form-control" /></div>
+                <div class="col-md-5">
+                    <label asp-for="SoNQ" class="form-label">NQ chi bộ đã thẩm định Đạt</label>
+                    <select asp-for="SoNQ" class="form-select">
+                        <option value="">-- Chọn nghị quyết chi bộ --</option>
+                        @foreach (var n in nqCb) { <option value="@n.SoNQ">@n.SoNQ - @n.HoTen (@n.MaHV)</option> }
+                    </select>
+                </div>
+                <div class="col-md-4"><label asp-for="NgayHop" class="form-label"></label><input asp-for="NgayHop" type="date" class="form-control" /></div>
+                <div class="col-md-4"><label asp-for="TongSoCapUy" class="form-label"></label><input asp-for="TongSoCapUy" class="form-control" /></div>
+                <div class="col-md-4"><label asp-for="SoCoMat" class="form-label"></label><input asp-for="SoCoMat" class="form-control" /></div>
+                <div class="col-md-4"><label asp-for="SoTanThanh" class="form-label"></label><input asp-for="SoTanThanh" class="form-control" /></div>
+                <div class="col-md-6"><label class="form-label">Bản quét nghị quyết (PDF/JPG/PNG ≤ 10MB, lưu ngoài wwwroot)</label><input type="file" name="tepQuetFile" class="form-control" /></div>
+                <div class="col-12"><label asp-for="NoiDung" class="form-label"></label><textarea asp-for="NoiDung" rows="2" class="form-control"></textarea></div>
+            </div>
+            <div class="mt-4 d-flex gap-2"><button type="submit" class="btn btn-danger">Lưu nghị quyết Đảng ủy</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+        </form>
+    </div>
+</div>

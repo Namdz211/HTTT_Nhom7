@@ -1,0 +1,76 @@
+@model LyLichNhapViewModel
+@{
+    ViewData["Title"] = "Tiếp nhận lý lịch người xin vào Đảng";
+    var hocVien = ViewBag.HocVien as List<HOCVIEN> ?? [];
+}
+<h4 class="mb-3">1.6 Tiếp nhận lý lịch (Tự động mã hóa AES-256-GCM)</h4>
+<form asp-action="Tao" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">Phần I – Thông tin bản thân</div>
+        <div class="card-body row g-3">
+            <div class="col-md-3"><label asp-for="SoLyLich" class="form-label"></label><input asp-for="SoLyLich" class="form-control" /></div>
+            <div class="col-md-6">
+                <label asp-for="MaHV" class="form-label"></label>
+                <select asp-for="MaHV" class="form-select">
+                    <option value="">-- Chọn học viên --</option>
+                    @foreach (var hv in hocVien) { <option value="@hv.MaHV">@hv.MaHV - @hv.HoTen (@hv.DonVi)</option> }
+                </select>
+            </div>
+            <div class="col-md-3"><label asp-for="NgayKhai" class="form-label"></label><input asp-for="NgayKhai" type="date" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="DanToc" class="form-label"></label><input asp-for="DanToc" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="TonGiao" class="form-label"></label><input asp-for="TonGiao" class="form-control" /></div>
+            <div class="col-md-6"><label asp-for="TrinhDoHocVan" class="form-label"></label><input asp-for="TrinhDoHocVan" class="form-control" /></div>
+            <div class="col-md-6"><label asp-for="QueQuan" class="form-label"></label><input asp-for="QueQuan" class="form-control" /></div>
+            <div class="col-md-6"><label asp-for="NoiO" class="form-label"></label><input asp-for="NoiO" class="form-control" /></div>
+            <div class="col-12"><label asp-for="LichSuBanThan" class="form-label"></label><textarea asp-for="LichSuBanThan" rows="3" class="form-control"></textarea></div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Phần II – Thông tin thân nhân (Tôn giáo, Nơi ở, Lịch sử chính trị sẽ được mã hóa)</span>
+            <button type="button" class="btn btn-outline-primary btn-sm" onclick="themThanNhan()">+ Thêm thân nhân</button>
+        </div>
+        <div class="card-body" id="ds-than-nhan">
+            @for (var i = 0; i < Model.ThanNhan.Count; i++)
+            {
+                <div class="border rounded p-2 mb-2 row g-2 dong-tn">
+                    <div class="col-md-3"><input name="ThanNhan[@i].HoTenTN" value="@Model.ThanNhan[i].HoTenTN" class="form-control form-control-sm" placeholder="Họ tên thân nhân" /></div>
+                    <div class="col-md-2"><input name="ThanNhan[@i].QuanHe" value="@Model.ThanNhan[i].QuanHe" class="form-control form-control-sm" placeholder="Quan hệ (Bố/Mẹ...)" /></div>
+                    <div class="col-md-1"><input name="ThanNhan[@i].NamSinh" value="@Model.ThanNhan[i].NamSinh" class="form-control form-control-sm" placeholder="Năm sinh" /></div>
+                    <div class="col-md-3"><input name="ThanNhan[@i].NgheNghiep" value="@Model.ThanNhan[i].NgheNghiep" class="form-control form-control-sm" placeholder="Nghề nghiệp" /></div>
+                    <div class="col-md-3"><input name="ThanNhan[@i].TonGiaoTN" value="@Model.ThanNhan[i].TonGiaoTN" class="form-control form-control-sm" placeholder="Tôn giáo (mã hóa)" /></div>
+                    <div class="col-md-4"><input name="ThanNhan[@i].QueQuanTN" value="@Model.ThanNhan[i].QueQuanTN" class="form-control form-control-sm" placeholder="Quê quán" /></div>
+                    <div class="col-md-4"><input name="ThanNhan[@i].NoiO" value="@Model.ThanNhan[i].NoiO" class="form-control form-control-sm" placeholder="Nơi ở (mã hóa)" /></div>
+                    <div class="col-md-4"><input name="ThanNhan[@i].LichSuChinhTri" value="@Model.ThanNhan[i].LichSuChinhTri" class="form-control form-control-sm" placeholder="Lịch sử chính trị (mã hóa)" /></div>
+                </div>
+            }
+        </div>
+        <div class="card-footer bg-white d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Lưu lý lịch & Mã hóa</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function themThanNhan() {
+            var wrap = document.getElementById('ds-than-nhan');
+            var idx = wrap.querySelectorAll('.dong-tn').length;
+            var html = `<div class="border rounded p-2 mb-2 row g-2 dong-tn">
+                <div class="col-md-3"><input name="ThanNhan[${idx}].HoTenTN" class="form-control form-control-sm" placeholder="Họ tên thân nhân" /></div>
+                <div class="col-md-2"><input name="ThanNhan[${idx}].QuanHe" class="form-control form-control-sm" placeholder="Quan hệ" /></div>
+                <div class="col-md-1"><input name="ThanNhan[${idx}].NamSinh" class="form-control form-control-sm" placeholder="Năm sinh" /></div>
+                <div class="col-md-3"><input name="ThanNhan[${idx}].NgheNghiep" class="form-control form-control-sm" placeholder="Nghề nghiệp" /></div>
+                <div class="col-md-3"><input name="ThanNhan[${idx}].TonGiaoTN" class="form-control form-control-sm" placeholder="Tôn giáo (mã hóa)" /></div>
+                <div class="col-md-4"><input name="ThanNhan[${idx}].QueQuanTN" class="form-control form-control-sm" placeholder="Quê quán" /></div>
+                <div class="col-md-4"><input name="ThanNhan[${idx}].NoiO" class="form-control form-control-sm" placeholder="Nơi ở (mã hóa)" /></div>
+                <div class="col-md-4"><input name="ThanNhan[${idx}].LichSuChinhTri" class="form-control form-control-sm" placeholder="Lịch sử chính trị (mã hóa)" /></div>
+            </div>`;
+            wrap.insertAdjacentHTML('beforeend', html);
+        }
+    </script>
+}

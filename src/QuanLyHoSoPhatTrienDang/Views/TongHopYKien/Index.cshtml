@@ -1,0 +1,45 @@
+@model List<(TONGHOPYKIEN Ban, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "2.3 Tổng hợp ý kiến nhận xét";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY07", HanhDongQuyen.Them);
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY07", HanhDongQuyen.Duyet);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">2.3 Tổng hợp ý kiến nhận xét đối với người xin vào Đảng</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Lập bản tổng hợp</a> }
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Số bản TH</th><th>Học viên</th><th>Đoàn thể</th><th>Tán thành</th><th>Ngày TH</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="7" class="text-center text-muted py-3">Chưa có bản tổng hợp nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.Ban.SoBanTH</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.Ban.MaHV)</td>
+                        <td>@r.Ban.ToChucDoanThe</td>
+                        <td>@r.Ban.SoTanThanh/@r.Ban.SoThamGia</td>
+                        <td>@r.Ban.NgayTongHop.ToString("dd/MM/yyyy")</td>
+                        <td><span class="badge @(r.Ban.TrangThaiDuyet == 3 ? "bg-success" : "bg-primary")">@TrangThaiDuyet.Ten(r.Ban.TrangThaiDuyet)</span></td>
+                        <td class="text-end">
+                            @if (duocDuyet && r.Ban.TrangThaiDuyet != 3)
+                            {
+                                <form asp-action="Duyet" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@r.Ban.SoBanTH" />
+                                    <input type="hidden" name="soPhienBan" value="@r.Ban.SoPhienBan" />
+                                    <button type="submit" class="btn btn-outline-success btn-sm">Duyệt khóa</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

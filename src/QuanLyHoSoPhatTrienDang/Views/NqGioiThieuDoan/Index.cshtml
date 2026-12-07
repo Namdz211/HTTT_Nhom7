@@ -1,0 +1,45 @@
+@model List<(NQGIOITHIEUDOAN Nq, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "1.7 Nghị quyết giới thiệu đoàn viên ưu tú";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY05", HanhDongQuyen.Them);
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY05", HanhDongQuyen.Duyet);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">1.7 Nghị quyết giới thiệu đoàn viên ưu tú</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Tiếp nhận NQ Đoàn</a> }
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Số NQ</th><th>Học viên</th><th>Tổ chức Đoàn</th><th>Ngày họp</th><th>Tán thành</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="7" class="text-center text-muted py-3">Chưa có nghị quyết Đoàn nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.Nq.SoNQDoan</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.Nq.MaHV)</td>
+                        <td>@r.Nq.ToChucDoan</td>
+                        <td>@r.Nq.NgayHop.ToString("dd/MM/yyyy")</td>
+                        <td>@r.Nq.SoTanThanh/@r.Nq.TongSoUyVien (@(r.Nq.TyLeTanThanh?.ToString("P1") ?? "—"))</td>
+                        <td><span class="badge @(r.Nq.TrangThaiDuyet == 3 ? "bg-success" : "bg-primary")">@TrangThaiDuyet.Ten(r.Nq.TrangThaiDuyet)</span></td>
+                        <td class="text-end">
+                            @if (duocDuyet && r.Nq.TrangThaiDuyet != 3)
+                            {
+                                <form asp-action="Duyet" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@r.Nq.SoNQDoan" />
+                                    <input type="hidden" name="soPhienBan" value="@r.Nq.SoPhienBan" />
+                                    <button type="submit" class="btn btn-outline-success btn-sm">Duyệt khóa</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+@model KetLuanThamTraViewModel
+@{ ViewData["Title"] = $"Kết luận thẩm tra {Model.SoLyLich}"; }
+<h4 class="mb-3">2.2 Ghi kết luận thẩm tra – @Model.HoTenHV (@Model.MaHV)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="CapNhat" method="post">
+            <input type="hidden" asp-for="SoLyLich" />
+            <input type="hidden" asp-for="MaHV" />
+            <input type="hidden" asp-for="HoTenHV" />
+            <input type="hidden" asp-for="DonViHV" />
+            <input type="hidden" asp-for="SoPhienBan" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-4"><label asp-for="NgayThamTra" class="form-label"></label><input asp-for="NgayThamTra" type="date" class="form-control" /></div>
+                <div class="col-12"><label asp-for="KetLuanThamTra" class="form-label"></label><textarea asp-for="KetLuanThamTra" rows="4" class="form-control"></textarea></div>
+            </div>
+            <div class="mt-4 d-flex gap-2"><button type="submit" class="btn btn-danger">Lưu kết luận thẩm tra</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+        </form>
+    </div>
+</div>

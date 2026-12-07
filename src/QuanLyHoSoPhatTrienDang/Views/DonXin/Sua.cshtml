@@ -1,0 +1,25 @@
+@model DONXIN
+@{ ViewData["Title"] = $"Sửa đơn {Model.SoDon}"; }
+<h4 class="mb-3">Cập nhật đơn @Model.SoDon (Học viên @Model.MaHV)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Sua" method="post">
+            <input type="hidden" asp-for="SoDon" />
+            <input type="hidden" asp-for="MaHV" />
+            <input type="hidden" asp-for="SoPhienBan" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-4"><label asp-for="NgayLamDon" class="form-label"></label><input asp-for="NgayLamDon" type="date" class="form-control" /></div>
+                <div class="col-md-4"><label asp-for="NgayTiepNhan" class="form-label"></label><input asp-for="NgayTiepNhan" type="date" class="form-control" /></div>
+                <div class="col-12"><label asp-for="NhanThuc" class="form-label"></label><textarea asp-for="NhanThuc" rows="3" class="form-control"></textarea></div>
+                <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" name="CoBanSaoCCCD" value="true" checked="@(Model.CoBanSaoCCCD == true)" /><label class="form-check-label">Có bản sao CCCD</label></div></div>
+                <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" name="CoBanSaoKhaiSinh" value="true" checked="@(Model.CoBanSaoKhaiSinh == true)" /><label class="form-check-label">Có bản sao giấy khai sinh</label></div></div>
+                <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" name="CoPhieuTTDauVao" value="true" checked="@(Model.CoPhieuTTDauVao == true)" /><label class="form-check-label">Có phiếu thẩm tra đầu vào</label></div></div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu thay đổi</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>

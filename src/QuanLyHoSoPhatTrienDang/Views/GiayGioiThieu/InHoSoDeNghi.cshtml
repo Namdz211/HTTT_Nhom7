@@ -1,0 +1,27 @@
+@model HOCVIEN
+@{
+    Layout = null;
+    var don = ViewBag.Don as DONXIN;
+    var ll = ViewBag.LyLich as LYLICH;
+    var gts = ViewBag.GiayGt as List<GIAYGT> ?? [];
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Hồ sơ đề nghị thẩm tra lý lịch - @Model.MaHV</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>@@media print { .no-print { display: none; } } body { font-family: "Times New Roman", serif; padding: 24px; }</style>
+</head>
+<body>
+    <div class="no-print mb-3"><button onclick="window.print()" class="btn btn-primary btn-sm">In hồ sơ</button></div>
+    <div class="text-center mb-4">
+        <h6 class="text-uppercase">Chi bộ: @Model.DonVi</h6>
+        <h4 class="text-uppercase fw-bold">Hồ sơ đề nghị thẩm tra lý lịch người xin vào Đảng</h4>
+    </div>
+    <p><strong>Họ và tên:</strong> @Model.HoTen (@Model.MaHV) &nbsp;|&nbsp; <strong>Ngày sinh:</strong> @Model.NgaySinh.ToString("dd/MM/yyyy") &nbsp;|&nbsp; <strong>Lớp:</strong> @Model.Lop</p>
+    <p><strong>Đơn xin vào Đảng:</strong> @(don != null ? $"{don.SoDon} (ngày {don.NgayLamDon:dd/MM/yyyy})" : "Chưa có")</p>
+    <p><strong>Lý lịch người xin vào Đảng:</strong> @(ll != null ? $"{ll.SoLyLich} (ngày khai {ll.NgayKhai:dd/MM/yyyy})" : "Chưa có")</p>
+    <p><strong>Giấy giới thiệu của đảng viên:</strong> @(gts.Count > 0 ? string.Join(", ", gts.Select(g => $"{g.SoGiayGT} ({g.MaDV})")) : "Chưa có")</p>
+</body>
+</html>

@@ -1,0 +1,38 @@
+@model GIAYGT
+@{
+    ViewData["Title"] = "Lập giấy giới thiệu người vào Đảng";
+    var hocVien = ViewBag.HocVien as List<HOCVIEN> ?? [];
+    var dangVien = ViewBag.DangVien as List<DANGVIEN> ?? [];
+}
+<h4 class="mb-3">1.8 Lập giấy giới thiệu (ĐV chính thức &amp; cùng học tập ≥ 12 tháng)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Tao" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-3"><label asp-for="SoGiayGT" class="form-label"></label><input asp-for="SoGiayGT" class="form-control" /></div>
+                <div class="col-md-5">
+                    <label asp-for="MaHV" class="form-label"></label>
+                    <select asp-for="MaHV" class="form-select">
+                        <option value="">-- Chọn học viên --</option>
+                        @foreach (var hv in hocVien) { <option value="@hv.MaHV">@hv.MaHV - @hv.HoTen (@hv.DonVi)</option> }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="MaDV" class="form-label">Đảng viên chính thức giới thiệu</label>
+                    <select asp-for="MaDV" class="form-select">
+                        <option value="">-- Chọn đảng viên --</option>
+                        @foreach (var dv in dangVien) { <option value="@dv.MaDV">@dv.MaDV - @dv.HoTen (@dv.ChucVu)</option> }
+                    </select>
+                </div>
+                <div class="col-md-3"><label asp-for="NgayLap" class="form-label"></label><input asp-for="NgayLap" type="date" class="form-control" /></div>
+                <div class="col-md-3"><label asp-for="NgayCungHocTap" class="form-label"></label><input asp-for="NgayCungHocTap" type="date" class="form-control" /></div>
+                <div class="col-md-6"><label asp-for="DacDiemLyLich" class="form-label"></label><input asp-for="DacDiemLyLich" class="form-control" /></div>
+                <div class="col-md-6"><label asp-for="UuDiem" class="form-label"></label><textarea asp-for="UuDiem" rows="2" class="form-control"></textarea></div>
+                <div class="col-md-6"><label asp-for="KhuyetDiem" class="form-label"></label><textarea asp-for="KhuyetDiem" rows="2" class="form-control"></textarea></div>
+                <div class="col-12"><label asp-for="YKienGioiThieu" class="form-label"></label><textarea asp-for="YKienGioiThieu" rows="2" class="form-control"></textarea></div>
+            </div>
+            <div class="mt-4 d-flex gap-2"><button type="submit" class="btn btn-danger">Lưu giấy giới thiệu</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+        </form>
+    </div>
+</div>

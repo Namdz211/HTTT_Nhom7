@@ -1,0 +1,36 @@
+@model List<(LYLICH LyLich, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "2.2 Kết luận thẩm tra lý lịch";
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CBT03", HanhDongQuyen.Sua);
+}
+<h4 class="mb-3">2.2 Kết luận thẩm tra lý lịch</h4>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Số lý lịch</th><th>Học viên</th><th>Đơn vị</th><th>Ngày thẩm tra</th><th>Kết luận thẩm tra</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="6" class="text-center text-muted py-3">Chưa có hồ sơ lý lịch nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.LyLich.SoLyLich</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.LyLich.MaHV)</td>
+                        <td>@r.Hv.DonVi</td>
+                        <td>@(r.LyLich.NgayThamTra?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@(r.LyLich.KetLuanThamTra ?? "Chưa kết luận")</td>
+                        <td class="text-end">
+                            @if (duocSua && r.LyLich.TrangThaiDuyet != 3)
+                            {
+                                <a asp-action="CapNhat" asp-route-id="@r.LyLich.SoLyLich" class="btn btn-outline-primary btn-sm">Ghi kết luận</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

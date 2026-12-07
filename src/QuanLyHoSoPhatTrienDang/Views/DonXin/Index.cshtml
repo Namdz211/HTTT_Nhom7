@@ -1,0 +1,53 @@
+@model List<(DONXIN Don, HOCVIEN Hv)>
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    ViewData["Title"] = "1.5 Tiếp nhận đơn xin vào Đảng";
+    var duocThem = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY03", HanhDongQuyen.Them);
+    var duocSua = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY03", HanhDongQuyen.Sua);
+    var duocDuyet = await PhanQuyen.CoQuyenAsync(NguoiDung.MaNhom, "CUY03", HanhDongQuyen.Duyet);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">1.5 Đơn xin vào Đảng</h4>
+    @if (duocThem) { <a asp-action="Tao" class="btn btn-danger btn-sm">+ Tiếp nhận đơn xin vào Đảng</a> }
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Số đơn</th><th>Học viên</th><th>Đơn vị</th><th>Ngày làm đơn</th><th>Ngày tiếp nhận</th><th>Giấy tờ đủ</th><th>Trạng thái</th><th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-muted py-3">Chưa có đơn xin vào Đảng nào.</td></tr> }
+                @foreach (var r in Model)
+                {
+                    var duGiayTo = r.Don.CoBanSaoCCCD == true && r.Don.CoBanSaoKhaiSinh == true && r.Don.CoPhieuTTDauVao == true;
+                    <tr>
+                        <td><code>@r.Don.SoDon</code></td>
+                        <td class="fw-semibold">@r.Hv.HoTen (@r.Don.MaHV)</td>
+                        <td>@r.Hv.DonVi</td>
+                        <td>@r.Don.NgayLamDon.ToString("dd/MM/yyyy")</td>
+                        <td>@(r.Don.NgayTiepNhan?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td><span class="badge @(duGiayTo ? "bg-success" : "bg-warning text-dark")">@(duGiayTo ? "Đủ" : "Thiếu giấy tờ")</span></td>
+                        <td><span class="badge @(r.Don.TrangThaiDuyet == 3 ? "bg-success" : "bg-primary")">@TrangThaiDuyet.Ten(r.Don.TrangThaiDuyet)</span></td>
+                        <td class="text-end">
+                            @if (duocSua && r.Don.TrangThaiDuyet != 3) { <a asp-action="Sua" asp-route-id="@r.Don.SoDon" class="btn btn-outline-primary btn-sm">Sửa</a> }
+                            @if (duocDuyet && r.Don.TrangThaiDuyet != 3)
+                            {
+                                <form asp-action="Duyet" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@r.Don.SoDon" />
+                                    <input type="hidden" name="soPhienBan" value="@r.Don.SoPhienBan" />
+                                    <button type="submit" class="btn btn-outline-success btn-sm">Duyệt khóa</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

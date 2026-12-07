@@ -1,0 +1,21 @@
+@model ThamDinhKetNapViewModel
+@{ ViewData["Title"] = $"2.5 Thẩm định {Model.SoNQ}"; }
+<h4 class="mb-3">2.5 Thẩm định hồ sơ đề nghị kết nạp – @Model.HoTenHV (@Model.MaHV)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p><strong>Tỷ lệ tán thành chi bộ:</strong> @(Model.TyLeTanThanh?.ToString("P1") ?? "—") | <strong>Đủ 5 thành phần hồ sơ:</strong> @(Model.DuDieuKien ? "Đủ" : "Chưa đủ")</p>
+        <form asp-action="ThamDinh" method="post">
+            <input type="hidden" asp-for="SoNQ" /><input type="hidden" asp-for="MaHV" /><input type="hidden" asp-for="HoTenHV" /><input type="hidden" asp-for="SoPhienBan" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="KetQuaThamDinh" class="form-label"></label>
+                <select asp-for="KetQuaThamDinh" class="form-select">
+                    <option value="Đạt">Đạt</option>
+                    <option value="Yêu cầu bổ sung hồ sơ">Yêu cầu bổ sung hồ sơ</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-danger">Lưu kết quả thẩm định</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>

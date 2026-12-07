@@ -1,0 +1,16 @@
+@model QuyetDinhKetNapViewModel
+@{ ViewData["Title"] = $"2.7 Quyết định kết nạp {Model.SoNQDU}"; }
+<h4 class="mb-3">2.7 Ghi nhận quyết định kết nạp – @Model.HoTenHV (@Model.MaHV)</h4>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="QuyetDinh" method="post">
+            <input type="hidden" asp-for="SoNQDU" /><input type="hidden" asp-for="SoNQ" /><input type="hidden" asp-for="MaHV" /><input type="hidden" asp-for="HoTenHV" /><input type="hidden" asp-for="SoPhienBan" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-6"><label asp-for="SoQDKetNap" class="form-label"></label><input asp-for="SoQDKetNap" class="form-control" /></div>
+                <div class="col-md-6"><label asp-for="NgayQDKetNap" class="form-label"></label><input asp-for="NgayQDKetNap" type="date" class="form-control" /></div>
+            </div>
+            <div class="mt-4 d-flex gap-2"><button type="submit" class="btn btn-success">Lưu quyết định &amp; Khóa NQ</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+        </form>
+    </div>
+</div>
