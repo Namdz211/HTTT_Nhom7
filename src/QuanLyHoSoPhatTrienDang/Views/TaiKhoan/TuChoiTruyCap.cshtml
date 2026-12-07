@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Không có quyền truy cập";
+    var thongBao = ViewData["ThongBao"] as string ?? "Bạn không có quyền truy cập chức năng này.";
+}
+
+<div class="card border-danger shadow-sm">
+    <div class="card-header bg-danger text-white fw-semibold">403 – Từ chối truy cập</div>
+    <div class="card-body">
+        <p class="mb-3">@thongBao</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">Quay về trang chủ</a>
+    </div>
+</div>

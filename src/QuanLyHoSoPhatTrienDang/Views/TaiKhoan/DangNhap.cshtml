@@ -1,0 +1,69 @@
+@model DangNhapViewModel
+@{
+    ViewData["Title"] = "Đăng nhập hệ thống";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-danger text-white py-3">
+                <h5 class="mb-0">Đăng nhập hệ thống</h5>
+                <small>Quản lý hồ sơ phát triển Đảng – Học viện Kỹ thuật Quân sự</small>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="DangNhap" method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="TenDangNhap" class="form-label fw-semibold"></label>
+                        <input asp-for="TenDangNhap" class="form-control" autocomplete="username" autofocus />
+                        <span asp-validation-for="TenDangNhap" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MatKhau" class="form-label fw-semibold"></label>
+                        <input asp-for="MatKhau" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 fw-semibold">Đăng nhập</button>
+                </form>
+            </div>
+            <div class="card-footer bg-light small text-muted">
+                Tài khoản bị tạm khóa sau 5 lần nhập sai liên tiếp. Phiên làm việc tự động hết hạn sau 20 phút không hoạt động.
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-5 mt-4 mt-md-0">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white fw-semibold">Tài khoản mẫu (dữ liệu giả lập demo)</div>
+            <div class="card-body p-0">
+                <table class="table table-sm table-striped mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tên đăng nhập</th>
+                            <th>Nhóm người dùng</th>
+                            <th>Phạm vi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>cbq01</code> / <code>cbq02</code></td><td>Cán bộ quản lý học viên</td><td>Đại đội 1 / 2</td></tr>
+                        <tr><td><code>chiuy01</code> / <code>chiuy02</code></td><td>Chi ủy</td><td>Đại đội 1 / 2</td></tr>
+                        <tr><td><code>cbt01</code></td><td>Cán bộ tổ chức</td><td>Toàn Học viện</td></tr>
+                        <tr><td><code>hocvien01</code> / <code>hocvien02</code></td><td>Học viên</td><td>HV000001 / HV000151</td></tr>
+                        <tr><td><code>quantri</code></td><td>Quản trị hệ thống</td><td>Toàn Học viện</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer bg-white small text-muted">
+                Mật khẩu mẫu xem trong tài liệu <code>README.md</code>.
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

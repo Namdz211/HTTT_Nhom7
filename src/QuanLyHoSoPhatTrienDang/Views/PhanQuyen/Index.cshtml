@@ -1,0 +1,60 @@
+@model PhanQuyenNhomViewModel
+@{
+    ViewData["Title"] = "Phân quyền theo nhóm";
+}
+
+<h4 class="mb-3">Ma trận phân quyền theo nhóm người dùng</h4>
+
+<ul class="nav nav-tabs mb-3">
+    @foreach (var nhom in Model.CacNhom)
+    {
+        var active = string.Equals(nhom.MaNhom.Trim(), Model.MaNhom.Trim(), StringComparison.OrdinalIgnoreCase);
+        <li class="nav-item">
+            <a class="nav-link @(active ? "active fw-semibold" : "")"
+               asp-action="Index" asp-route-maNhom="@nhom.MaNhom.Trim()">
+                @nhom.TenNhom (@nhom.MaNhom.Trim())
+            </a>
+        </li>
+    }
+</ul>
+
+<form asp-action="Luu" method="post" class="card shadow-sm">
+    <input type="hidden" asp-for="MaNhom" />
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã quyền</th>
+                    <th>Tên chức năng</th>
+                    <th class="text-center">Xem (R)</th>
+                    <th class="text-center">Thêm (C)</th>
+                    <th class="text-center">Sửa (E)</th>
+                    <th class="text-center">Xóa (D)</th>
+                    <th class="text-center">Duyệt</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.DongQuyen.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            <code>@Model.DongQuyen[i].MaQuyen</code>
+                            <input type="hidden" asp-for="DongQuyen[i].MaQuyen" />
+                            <input type="hidden" asp-for="DongQuyen[i].TenQuyen" />
+                        </td>
+                        <td>@Model.DongQuyen[i].TenQuyen</td>
+                        <td class="text-center"><input class="form-check-input" asp-for="DongQuyen[i].Xem" /></td>
+                        <td class="text-center"><input class="form-check-input" asp-for="DongQuyen[i].Them" /></td>
+                        <td class="text-center"><input class="form-check-input" asp-for="DongQuyen[i].Sua" /></td>
+                        <td class="text-center"><input class="form-check-input" asp-for="DongQuyen[i].Xoa" /></td>
+                        <td class="text-center"><input class="form-check-input" asp-for="DongQuyen[i].Duyet" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+        <span class="small text-muted">Tổng: @Model.DongQuyen.Count chức năng</span>
+        <button type="submit" class="btn btn-danger">Lưu phân quyền nhóm @Model.MaNhom</button>
+    </div>
+</form>

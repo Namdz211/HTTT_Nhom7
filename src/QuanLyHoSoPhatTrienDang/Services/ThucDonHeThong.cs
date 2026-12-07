@@ -1,0 +1,80 @@
+namespace QuanLyHoSoPhatTrienDang.Services;
+
+public record MucThucDon(
+    string MaQuyen,
+    string NhomMuc,
+    string Nhan,
+    string Controller,
+    string Action,
+    bool DaXayDung = false);
+
+/// <summary>
+/// Cấu trúc 6 nhóm thực đơn đúng Bảng 6 và BO_SUNG (mỗi nhóm chỉ thấy mục có quyền Xem).
+/// </summary>
+public static class ThucDonHeThong
+{
+    public static readonly IReadOnlyList<MucThucDon> TatCa =
+    [
+        // 1. Dùng chung
+        new("HT01", "Tài khoản cá nhân", "Đổi mật khẩu", "TaiKhoan", "DoiMatKhau", true),
+
+        // 2. Cán bộ quản lý học viên (CBQ)
+        new("CBQ01", "Quản lý học viên & Nguồn", "Danh mục học viên", "Home", "DangXayDung"),
+        new("CBQ02", "Quản lý học viên & Nguồn", "1.1 Kết quả học tập, rèn luyện", "Home", "DangXayDung"),
+        new("CBQ03", "Quản lý học viên & Nguồn", "1.2 Lập danh sách nguồn PTĐ", "Home", "DangXayDung"),
+        new("CBQ04", "Quản lý học viên & Nguồn", "1.4 Bồi dưỡng nhận thức về Đảng", "Home", "DangXayDung"),
+
+        // 3. Chi ủy (CUY)
+        new("CUY01", "Công tác Chi ủy", "Danh mục đảng viên", "Home", "DangXayDung"),
+        new("CUY02", "Công tác Chi ủy", "1.3 Xét thông qua DS nguồn", "Home", "DangXayDung"),
+        new("CUY03", "Công tác Chi ủy", "1.5 Tiếp nhận đơn xin vào Đảng", "Home", "DangXayDung"),
+        new("CUY04", "Công tác Chi ủy", "1.6 Tiếp nhận lý lịch", "Home", "DangXayDung"),
+        new("CUY05", "Công tác Chi ủy", "1.7 NQ giới thiệu đoàn viên ưu tú", "Home", "DangXayDung"),
+        new("CUY06", "Công tác Chi ủy", "1.8 Lập giấy giới thiệu", "Home", "DangXayDung"),
+        new("CUY07", "Công tác Chi ủy", "2.3 Tổng hợp ý kiến kết nạp", "Home", "DangXayDung"),
+        new("CUY08", "Công tác Chi ủy", "2.4 NQ chi bộ đề nghị kết nạp", "Home", "DangXayDung"),
+        new("CUY09", "Công tác Chi ủy", "2.8 Ghi nhận lễ kết nạp", "Home", "DangXayDung"),
+        new("CUY10", "Công tác Chi ủy", "3.1 Bản tự kiểm điểm dự bị", "Home", "DangXayDung"),
+        new("CUY11", "Công tác Chi ủy", "3.2 Bản nhận xét ĐV dự bị", "Home", "DangXayDung"),
+        new("CUY12", "Công tác Chi ủy", "3.3 Tổng hợp ý kiến ĐV dự bị", "Home", "DangXayDung"),
+        new("CUY13", "Công tác Chi ủy", "3.4 NQ chi bộ công nhận chính thức", "Home", "DangXayDung"),
+
+        // 4. Cán bộ tổ chức (CBT)
+        new("CBT01", "Cán bộ tổ chức & Thẩm tra", "Tiêu chí xét theo đợt", "Home", "DangXayDung"),
+        new("CBT02", "Cán bộ tổ chức & Thẩm tra", "2.1 Phiếu thẩm tra xác minh", "Home", "DangXayDung"),
+        new("CBT03", "Cán bộ tổ chức & Thẩm tra", "2.2 Kết luận thẩm tra lý lịch", "Home", "DangXayDung"),
+        new("CBT04", "Cán bộ tổ chức & Thẩm tra", "2.5 Thẩm định hồ sơ kết nạp", "Home", "DangXayDung"),
+        new("CBT05", "Cán bộ tổ chức & Thẩm tra", "2.6 NQ Đảng ủy kết nạp", "Home", "DangXayDung"),
+        new("CBT06", "Cán bộ tổ chức & Thẩm tra", "2.7 Quyết định kết nạp", "Home", "DangXayDung"),
+        new("CBT07", "Cán bộ tổ chức & Thẩm tra", "3.5 NQ Đảng ủy chính thức", "Home", "DangXayDung"),
+        new("CBT08", "Cán bộ tổ chức & Thẩm tra", "3.6 Quyết định công nhận chính thức", "Home", "DangXayDung"),
+        new("CBT09", "Cán bộ tổ chức & Thẩm tra", "3.7 Báo cáo kết quả PTĐ", "Home", "DangXayDung"),
+        new("CBT10", "Hỗ trợ ra quyết định & ISR", "Kế hoạch phát triển Đảng", "Home", "DangXayDung"),
+        new("CBT11", "Hỗ trợ ra quyết định & ISR", "Theo dõi kế hoạch – thực tế", "Home", "DangXayDung"),
+        new("CBT12", "Hỗ trợ ra quyết định & ISR", "Cảnh báo thời hạn", "Home", "DangXayDung"),
+        new("CBT13", "Hỗ trợ ra quyết định & ISR", "Phân tích tổng hợp nguồn (I)", "Home", "DangXayDung"),
+        new("CBT14", "Hỗ trợ ra quyết định & ISR", "Yêu cầu thu thập bổ sung (R)", "Home", "DangXayDung"),
+
+        // Điều chỉnh dữ liệu (CBQ, CUY, CBT)
+        new("DC01", "Yêu cầu điều chỉnh", "Xử lý yêu cầu điều chỉnh", "Home", "DangXayDung"),
+
+        // 5. Học viên (HVI)
+        new("HVI01", "Hồ sơ cá nhân (Học viên)", "Xem hồ sơ của tôi", "Home", "DangXayDung"),
+        new("HVI02", "Hồ sơ cá nhân (Học viên)", "Gửi yêu cầu điều chỉnh", "Home", "DangXayDung"),
+        new("HVI03", "Hồ sơ cá nhân (Học viên)", "Theo dõi tiến trình hồ sơ", "Home", "DangXayDung"),
+
+        // 6. Quản trị hệ thống (QTR)
+        new("QTR01", "Quản trị & Giám sát", "Quản lý tài khoản", "QuanTriTaiKhoan", "Index", true),
+        new("QTR02", "Quản trị & Giám sát", "Phân quyền nhóm", "PhanQuyen", "Index", true),
+        new("QTR03", "Quản trị & Giám sát", "Lịch sử đăng nhập", "LichSuDangNhap", "Index", true),
+        new("QTR04", "Quản trị & Giám sát", "Nhật ký thao tác", "Home", "DangXayDung"),
+        new("QTR05", "Quản trị & Giám sát", "Sao lưu / Phục hồi", "Home", "DangXayDung"),
+        new("QTR06", "Quản trị & Giám sát", "Giám sát sự kiện (S)", "Home", "DangXayDung"),
+        new("QTR07", "Quản trị & Giám sát", "Kiểm tra toàn vẹn dữ liệu", "Home", "DangXayDung"),
+        new("QTR08", "Quản trị & Giám sát", "Tác vụ định kỳ – Chạy ngay", "Home", "DangXayDung"),
+    ];
+
+    public static IEnumerable<IGrouping<string, MucThucDon>> LayTheoQuyenXem(ISet<string> quyenXem) =>
+        TatCa.Where(m => quyenXem.Contains(m.MaQuyen))
+             .GroupBy(m => m.NhomMuc);
+}

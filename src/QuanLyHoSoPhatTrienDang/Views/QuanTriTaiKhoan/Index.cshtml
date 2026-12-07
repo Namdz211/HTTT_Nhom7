@@ -1,0 +1,115 @@
+@model List<NGUOIDUNG>
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+    var cacNhom = ViewBag.CacNhom as List<NHOMNGUOIDUNG> ?? [];
+    var tenNhomDict = cacNhom.ToDictionary(n => n.MaNhom.Trim(), n => n.TenNhom);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4 class="mb-0">Quản lý tài khoản người dùng</h4>
+    <a asp-action="Tao" class="btn btn-danger btn-sm">+ Thêm tài khoản</a>
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small mb-1">Tìm kiếm</label>
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" placeholder="Tên đăng nhập hoặc mã ND..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Nhóm người dùng</label>
+            <select name="maNhom" class="form-select form-select-sm">
+                <option value="">-- Tất cả nhóm --</option>
+                @foreach (var n in cacNhom)
+                {
+                    <option value="@n.MaNhom" selected="@(string.Equals((string?)ViewBag.MaNhom, n.MaNhom, StringComparison.OrdinalIgnoreCase))">
+                        @n.MaNhom - @n.TenNhom
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Trạng thái</label>
+            <select name="trangThai" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="0" selected="@((byte?)ViewBag.TrangThai == 0)">Hoạt động</option>
+                <option value="1" selected="@((byte?)ViewBag.TrangThai == 1)">Khóa</option>
+                <option value="2" selected="@((byte?)ViewBag.TrangThai == 2)">Tạm khóa (sai 5 lần)</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-1">
+            <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Lọc</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa lọc</a>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover table-sm align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã ND</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Nhóm</th>
+                    <th>Phạm vi đơn vị</th>
+                    <th>Mã HV</th>
+                    <th>Sai mật khẩu</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    var tenNhom = tenNhomDict.TryGetValue(u.MaNhom.Trim(), out var tn) ? tn : u.MaNhom;
+                    <tr>
+                        <td><code>@u.MaND</code></td>
+                        <td class="fw-semibold">@u.TenDangNhap</td>
+                        <td>@tenNhom (@u.MaNhom)</td>
+                        <td>@(u.PhamViDonVi ?? "Toàn Học viện")</td>
+                        <td>@(u.MaHV ?? "—")</td>
+                        <td>@(u.SoLanSai ?? 0)</td>
+                        <td>
+                            @if (u.TrangThai == 0)
+                            {
+                                <span class="badge bg-success">Hoạt động</span>
+                            }
+                            else if (u.TrangThai == 2)
+                            {
+                                <span class="badge bg-warning text-dark">Tạm khóa</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Đã khóa</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (u.MaND != QuanLyHoSoPhatTrienDang.Services.NguoiDungHeThong.Ma)
+                            {
+                                <a asp-action="Sua" asp-route-id="@u.MaND" class="btn btn-outline-primary btn-sm">Sửa</a>
+                                <form asp-action="DoiTrangThai" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@u.MaND" />
+                                    @if (u.TrangThai == 0)
+                                    {
+                                        <input type="hidden" name="trangThai" value="1" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Khóa</button>
+                                    }
+                                    else
+                                    {
+                                        <input type="hidden" name="trangThai" value="0" />
+                                        <button type="submit" class="btn btn-outline-success btn-sm">Mở khóa</button>
+                                    }
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Hệ thống</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,46 +1,104 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using QuanLyHoSoPhatTrienDang.Services
+@inject INguoiDungHienTai NguoiDung
+@inject PhanQuyenService PhanQuyen
+@{
+    var quyenXem = NguoiDung.DaDangNhap
+        ? await PhanQuyen.LayMaQuyenXemAsync(NguoiDung.MaNhom)
+        : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    var nhomThucDon = ThucDonHeThong.LayTheoQuyenXem(quyenXem).ToList();
+    var controllerHienTai = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var actionHienTai = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var tenNhom = User.FindFirst(NguoiDungWeb.ClaimTenNhom)?.Value ?? NguoiDung.MaNhom;
+}
+<!DOCTYPE html>
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - QuanLyHoSoPhatTrienDang</title>
+    <title>@ViewData["Title"] - Quản lý hồ sơ phát triển Đảng</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/QuanLyHoSoPhatTrienDang.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">QuanLyHoSoPhatTrienDang</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
+    <header class="navbar navbar-expand-lg navbar-dark topbar-hv shadow-sm px-3">
+        <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">
+            Quản lý hồ sơ phát triển Đảng
+        </a>
+        @if (NguoiDung.DaDangNhap)
+        {
+            <div class="ms-auto d-flex align-items-center gap-3 text-white small flex-wrap">
+                <span>
+                    <strong>@NguoiDung.TenDangNhap</strong>
+                    <span class="badge bg-light text-dark ms-1">@tenNhom</span>
+                    <span class="badge bg-warning text-dark ms-1">@(NguoiDung.PhamViDonVi ?? "Toàn Học viện")</span>
+                </span>
+                <a class="btn btn-sm btn-outline-light" asp-controller="TaiKhoan" asp-action="DoiMatKhau">Đổi mật khẩu</a>
+                <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-light text-danger fw-semibold">Đăng xuất</button>
+                </form>
             </div>
-        </nav>
+        }
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+    <div class="d-flex flex-column flex-lg-row">
+        @if (NguoiDung.DaDangNhap)
+        {
+            <aside class="sidebar-hv flex-shrink-0">
+                <nav class="nav flex-column py-2">
+                    <a class="nav-link @(controllerHienTai == "Home" && actionHienTai == "Index" ? "active" : "")"
+                       asp-controller="Home" asp-action="Index">
+                        Trang chủ tổng quan
+                    </a>
+                    @foreach (var nhom in nhomThucDon)
+                    {
+                        <div class="nhom-muc">@nhom.Key</div>
+                        @foreach (var muc in nhom)
+                        {
+                            var dangChon = muc.DaXayDung &&
+                                string.Equals(controllerHienTai, muc.Controller, StringComparison.OrdinalIgnoreCase) &&
+                                string.Equals(actionHienTai, muc.Action, StringComparison.OrdinalIgnoreCase);
+
+                            if (muc.DaXayDung)
+                            {
+                                <a class="nav-link @(dangChon ? "active" : "")"
+                                   asp-controller="@muc.Controller" asp-action="@muc.Action">
+                                    @muc.Nhan
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="nav-link text-muted d-flex justify-content-between align-items-center"
+                                   asp-controller="Home" asp-action="DangXayDung"
+                                   asp-route-ma="@muc.MaQuyen" asp-route-ten="@muc.Nhan">
+                                    <span>@muc.Nhan</span>
+                                    <span class="badge bg-secondary-subtle text-secondary">Đang XD</span>
+                                </a>
+                            }
+                        }
+                    }
+                </nav>
+            </aside>
+        }
+
+        <main class="flex-grow-1 p-3 p-md-4">
+            @if (TempData["ThongBao"] is string tb)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @tb
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Loi"] is string loi)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @loi
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - QuanLyHoSoPhatTrienDang - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

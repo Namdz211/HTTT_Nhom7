@@ -1,0 +1,70 @@
+@model TaiKhoanFormViewModel
+@{
+    ViewData["Title"] = "Sửa tài khoản";
+    var cacNhom = ViewBag.CacNhom as List<NHOMNGUOIDUNG> ?? [];
+    var cacDonVi = ViewBag.CacDonVi as List<string> ?? [];
+}
+
+<h4 class="mb-3">Cập nhật tài khoản @Model.MaND</h4>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Sua" asp-route-id="@Model.MaND" method="post">
+            <input type="hidden" asp-for="MaND" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="TenDangNhap" class="form-label"></label>
+                    <input asp-for="TenDangNhap" class="form-control" />
+                    <span asp-validation-for="TenDangNhap" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="MatKhauMoi" class="form-label">Đặt lại mật khẩu (để trống nếu giữ nguyên)</label>
+                    <input asp-for="MatKhauMoi" class="form-control" />
+                    <span asp-validation-for="MatKhauMoi" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="TrangThai" class="form-label"></label>
+                    <select asp-for="TrangThai" class="form-select">
+                        <option value="0">Hoạt động</option>
+                        <option value="1">Khóa</option>
+                        <option value="2">Tạm khóa</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="MaNhom" class="form-label"></label>
+                    <select asp-for="MaNhom" class="form-select">
+                        @foreach (var n in cacNhom)
+                        {
+                            <option value="@n.MaNhom">@n.MaNhom - @n.TenNhom</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="PhamViDonVi" class="form-label"></label>
+                    <select asp-for="PhamViDonVi" class="form-select">
+                        <option value="">-- Toàn Học viện (CBT / QTR) --</option>
+                        @foreach (var dv in cacDonVi)
+                        {
+                            <option value="@dv">@dv</option>
+                        }
+                    </select>
+                    <span asp-validation-for="PhamViDonVi" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="MaHV" class="form-label"></label>
+                    <input asp-for="MaHV" class="form-control" />
+                    <span asp-validation-for="MaHV" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Lưu thay đổi</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,14 +1,14 @@
 # STATUS.md – Bảng đối chiếu chức năng – mô đun – trạng thái (theo cột của Bảng 11)
 
 Mỗi ô chỉ ghi **Đầy đủ / Một phần / Chưa làm** kèm lý do. "Đầy đủ" chỉ khi có test chạy xanh hoặc đã chạy tay được.
-Cập nhật: Bước 1 (07/12/2026).
+Cập nhật: Bước 3 (07/12/2026).
 
 ## Bảng 11 – theo mô đun
 
 | Mô đun | Chức năng / mục đơn chọn | Bảng dữ liệu | Dữ liệu và xử lý | Giao diện | Ghi chú |
 |---|---|---|---|---|---|
-| 1. Đăng nhập – tài khoản | Đăng nhập, Đăng xuất, Đổi mật khẩu; Quản lý tài khoản, Lịch sử đăng nhập | NGUOIDUNG, LICHSUDANGNHAP | Một phần: bảng, trigger chỉ-ghi LICHSUDANGNHAP, tài khoản mẫu; chưa có xử lý đăng nhập | Chưa làm | Bước 3 |
-| 2. Phân quyền | Phân quyền | NHOMNGUOIDUNG, QUYEN, PHANQUYEN | Một phần: 5 nhóm, 44 quyền, 97 dòng phân quyền theo Bảng 8; chưa thực thi | Chưa làm | Bước 3 |
+| 1. Đăng nhập – tài khoản | Đăng nhập, Đăng xuất, Đổi mật khẩu; Quản lý tài khoản, Lịch sử đăng nhập | NGUOIDUNG, LICHSUDANGNHAP | Đầy đủ: PBKDF2, khóa sau 5 lần sai, cookie HttpOnly 20 phút, chống CSRF, ghi LICHSUDANGNHAP & NHATKYTHAOTAC | Đầy đủ: `TaiKhoan`, `QuanTriTaiKhoan`, `LichSuDangNhap`, `_Layout` | Đã kiểm thử xanh (Bước 3) |
+| 2. Phân quyền | Phân quyền | NHOMNGUOIDUNG, QUYEN, PHANQUYEN | Đầy đủ: 5 nhóm, 44 quyền, bộ lọc `[Quyen]`, `PhamViService` lọc theo `PhamViDonVi` | Đầy đủ: `PhanQuyen` ma trận nhóm × quyền + thực đơn động theo nhóm | Đã kiểm thử 403 & lọc đơn vị (Bước 3) |
 | 3. Danh mục học viên, đảng viên | Danh mục học viên, Danh mục đảng viên | HOCVIEN, DANGVIEN | Một phần: bảng + 3.000 HV, 400 ĐV giả lập; chưa có xử lý | Chưa làm | Bước 4 |
 | 4. Nguồn phát triển Đảng | 1.1, 1.2, 1.3, 1.4 | KETQUAHTRL, DSNGUON, CT_DSNGUON, GIAYCNBD, TIEUCHIXET | Một phần: bảng, 12.000 dòng KETQUAHTRL, tiêu chí mẫu, trigger khóa; chưa có xử lý | Chưa làm | Bước 5 |
 | 5. Hồ sơ xin vào Đảng | 1.5–1.8 | DONXIN, LYLICH, CT_LYLICH, NQGIOITHIEUDOAN, GIAYGT | Chưa làm: chỉ có bảng và trigger khóa | Chưa làm | Bước 6 |
@@ -17,7 +17,7 @@ Cập nhật: Bước 1 (07/12/2026).
 | 8. Đảng viên dự bị, công nhận chính thức | 3.1–3.6 | BANTUKD, BANNHANXET, TONGHOPYKIENDB, NQCHINHTHUC, NQDANGUYCT | Chưa làm: chỉ có bảng và trigger khóa | Chưa làm | Bước 9 |
 | 9. Báo cáo, thống kê | 3.7 | CT_DSNGUON, NQDANGUYKN, NQDANGUYCT, KEHOACHPTD | Chưa làm | Chưa làm | Bước 10 |
 | 10. Hỗ trợ ra quyết định | Kế hoạch PTĐ, Theo dõi KH–thực tế, Cảnh báo – thời hạn | KEHOACHPTD, CT_KEHOACHPTD, TIEUCHIXET, CANHBAO, DANHMUCNGAYLE, THAMSO | Chưa làm: bảng, tham số, ngày lễ 2026–2027 | Chưa làm | Bước 11 |
-| 11. Nhật ký, giám sát (ISR) | Nhật ký thao tác, Sao lưu/phục hồi, Giám sát, Kiểm tra toàn vẹn | NHATKYTHAOTAC, SUKIENGIAMSAT | Một phần: bảng, trigger chỉ-ghi và quyền SQL `role_ungdung` đã kiểm thử; chưa có chuỗi băm | Chưa làm | Bước 2, 12 |
+| 11. Nhật ký, giám sát (ISR) | Nhật ký thao tác, Sao lưu/phục hồi, Giám sát, Kiểm tra toàn vẹn | NHATKYTHAOTAC, SUKIENGIAMSAT | Một phần: đã có chuỗi băm `NhatKyService` (test phát hiện sửa dòng), `MaKiemTraService`, `GiaoDichServiceBase` và quyền SQL | Chưa làm | Bước 2, 12 |
 | 12. Quyền riêng tư | Xem hồ sơ của tôi, Theo dõi tiến trình, Gửi yêu cầu điều chỉnh; toàn hệ thống | LYLICH, CT_LYLICH, CT_PHIEUXACMINH, KETQUAHTRL, YEUCAUDIEUCHINH | Chưa làm: đã nới cột chứa bản mã, thêm trường YEUCAUDIEUCHINH | Chưa làm | Bước 2, 13 |
 
 ## Lịch sử các bước
@@ -26,3 +26,5 @@ Cập nhật: Bước 1 (07/12/2026).
 |---|---|---|---|
 | 0 | Đọc tài liệu, MAU_THUAN.md, PLAN.md | — | — |
 | 1 | Khung dự án, CSDL (schema + bosung + trigger + seed), Models, AppDbContext | Xanh | 6/6 xanh |
+| 2 | Nền tảng bảo mật (PBKDF2, AES-256-GCM, HMAC), chuỗi băm nhật ký, MaKiemTra, Ngày làm việc, GiaoDichServiceBase | Xanh | 11/11 xanh |
+| 3 | Mô đun 1 & 2: Đăng nhập, Tài khoản, Phân quyền `[Quyen]`, `PhamViService`, `_Layout` + thực đơn động | Xanh | 15/15 xanh |

@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = ViewBag.TenChucNang ?? "Đang xây dựng";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-warning-subtle fw-semibold">
+        Chức năng đang xây dựng @(ViewBag.MaQuyen != null ? $"[{ViewBag.MaQuyen}]" : "")
+    </div>
+    <div class="card-body">
+        <h5>@ViewBag.TenChucNang</h5>
+        <p class="text-muted mb-3">
+            Mục này đã được cấp quyền trong thực đơn của nhóm bạn và đang được hoàn thiện ở các bước tiếp theo trong kế hoạch triển khai.
+        </p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">Về trang chủ</a>
+    </div>
+</div>

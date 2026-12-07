@@ -1,8 +1,94 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model TongQuanViewModel
+@using QuanLyHoSoPhatTrienDang.Services
+@inject INguoiDungHienTai NguoiDung
+@{
+    ViewData["Title"] = "Trang chủ tổng quan";
+    var tenNhom = User.FindFirst(NguoiDungWeb.ClaimTenNhom)?.Value ?? NguoiDung.MaNhom;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <h4 class="mb-0">Tổng quan hệ thống</h4>
+        <small class="text-muted">Nhóm: @tenNhom | Phạm vi: @(NguoiDung.PhamViDonVi ?? "Toàn Học viện")</small>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card card-stat shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small">Học viên trong phạm vi</div>
+                <div class="fs-3 fw-bold text-danger">@Model.SoHocVien.ToString("N0")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card card-stat shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small">Đảng viên trong phạm vi</div>
+                <div class="fs-3 fw-bold text-primary">@Model.SoDangVien.ToString("N0")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card card-stat shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small">Tiêu chí xét nguồn</div>
+                <div class="fs-3 fw-bold text-success">@Model.SoTieuChi</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card card-stat shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small">Cảnh báo chưa xử lý (Mức 3: @Model.SoCanhBaoMuc3)</div>
+                <div class="fs-3 fw-bold @(Model.SoCanhBaoMuc3 > 0 ? "text-danger" : "text-secondary")">
+                    @Model.SoCanhBaoChuaXuLy
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.CanhBaoMuc3.Count > 0)
+{
+    <div class="card border-danger shadow-sm mb-4">
+        <div class="card-header bg-danger text-white fw-semibold">
+            Cảnh báo mức 3 (quá hạn / lệch > 30 ngày)
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ngày</th>
+                        <th>Loại</th>
+                        <th>Học viên</th>
+                        <th>Nội dung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cb in Model.CanhBaoMuc3)
+                    {
+                        <tr>
+                            <td>@cb.NgayPhatSinh?.ToString("dd/MM/yyyy")</td>
+                            <td><span class="badge bg-danger">@cb.LoaiCB</span></td>
+                            <td>@cb.MaHV</td>
+                            <td>@cb.NoiDung</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white fw-semibold">Hướng dẫn sử dụng nhanh</div>
+    <div class="card-body">
+        <p class="mb-2">Thực đơn bên trái hiển thị các chức năng được cấp quyền cho nhóm <strong>@tenNhom</strong> theo đúng thiết kế kiểm soát.</p>
+        <ul class="mb-0 small text-muted">
+            <li>Mọi dữ liệu danh sách đều được lọc tự động theo phạm vi đơn vị <strong>@(NguoiDung.PhamViDonVi ?? "Toàn Học viện")</strong> ở tầng xử lý.</li>
+            <li>Nhật ký thao tác lưu vết không thể sửa/xóa; bản ghi đã duyệt sẽ được khóa tự động ở cả tầng ứng dụng và trigger SQL Server.</li>
+        </ul>
+    </div>
 </div>

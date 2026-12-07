@@ -1,0 +1,102 @@
+@model LichSuDangNhapFilterViewModel
+@{
+    ViewData["Title"] = "Lịch sử đăng nhập";
+}
+
+<h4 class="mb-3">Lịch sử đăng nhập hệ thống</h4>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Tên đăng nhập / Mã ND / IP</label>
+            <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small mb-1">Kết quả</label>
+            <select name="ketQua" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="1" selected="@(Model.KetQua == 1)">Thành công</option>
+                <option value="0" selected="@(Model.KetQua == 0)">Thất bại</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small mb-1">Từ ngày</label>
+            <input type="date" name="tuNgay" value="@Model.TuNgay?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small mb-1">Đến ngày</label>
+            <input type="date" name="denNgay" value="@Model.DenNgay?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-3 d-flex gap-1">
+            <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Lọc</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Đặt lại</a>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã LS</th>
+                    <th>Thời gian</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Nhóm</th>
+                    <th>Địa chỉ máy</th>
+                    <th>Kết quả</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DanhSach.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-3">Chưa có bản ghi phù hợp.</td></tr>
+                }
+                else
+                {
+                    foreach (var ls in Model.DanhSach)
+                    {
+                        <tr>
+                            <td>@ls.MaLS</td>
+                            <td>@ls.ThoiGian.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                            <td class="fw-semibold">@ls.TenDangNhap <span class="text-muted small">(@ls.MaND)</span></td>
+                            <td>@ls.MaNhom</td>
+                            <td><code>@(ls.DiaChiMay ?? "—")</code></td>
+                            <td>
+                                @if (ls.KetQua == 1)
+                                {
+                                    <span class="badge bg-success">Thành công</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Thất bại</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center small">
+        <span>Tổng: @Model.TongSo lượt | Trang @Model.Trang / @Model.TongTrang</span>
+        <div class="btn-group btn-group-sm">
+            @if (Model.Trang > 1)
+            {
+                <a class="btn btn-outline-secondary"
+                   asp-action="Index" asp-route-trang="@(Model.Trang - 1)"
+                   asp-route-tuKhoa="@Model.TuKhoa" asp-route-ketQua="@Model.KetQua"
+                   asp-route-tuNgay="@Model.TuNgay?.ToString("yyyy-MM-dd")"
+                   asp-route-denNgay="@Model.DenNgay?.ToString("yyyy-MM-dd")">Trước</a>
+            }
+            @if (Model.Trang < Model.TongTrang)
+            {
+                <a class="btn btn-outline-secondary"
+                   asp-action="Index" asp-route-trang="@(Model.Trang + 1)"
+                   asp-route-tuKhoa="@Model.TuKhoa" asp-route-ketQua="@Model.KetQua"
+                   asp-route-tuNgay="@Model.TuNgay?.ToString("yyyy-MM-dd")"
+                   asp-route-denNgay="@Model.DenNgay?.ToString("yyyy-MM-dd")">Sau</a>
+            }
+        </div>
+    </div>
+</div>
